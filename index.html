@@ -144,7 +144,7 @@ body{padding-bottom:100px}
 .wleg{display:flex;gap:6px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}.wleg span{padding:3px 10px;border-radius:999px;font-weight:700;font-size:12px}
 .crbox{position:relative;background:#0b0813;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:8px;display:flex;justify-content:center}.crbox canvas{display:block}
 .cmult{position:absolute;top:10px;left:0;right:0;text-align:center;font-size:44px;font-weight:800;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6);pointer-events:none}.cmult.crashed{color:var(--hot)}.cmult.cashed{color:var(--ok)}
-#cGo.cash{background:var(--ok);color:#06210f}
+#cGo:disabled{opacity:.6}.csub{position:absolute;top:62px;left:0;right:0;text-align:center;color:var(--mu);font-weight:600;font-size:14px;pointer-events:none}#cGo.cash{background:var(--ok);color:#06210f}
 .dbox{background:#0b0813;border:1px solid var(--line);border-radius:14px;padding:18px 16px;margin-bottom:10px;text-align:center}.dnum{font-size:64px;font-weight:800;line-height:1}.dnum.ok{color:var(--ok)}.dnum.bad{color:var(--hot)}
 .dbar{position:relative;height:14px;border-radius:7px;background:#5a1630;margin-top:16px;overflow:visible}#dwin{position:absolute;top:0;bottom:0;background:var(--ok);border-radius:7px}#dmark{position:absolute;top:-6px;width:4px;height:26px;background:#fff;border-radius:2px;left:50%;transition:left .3s;box-shadow:0 0 6px #fff}
 .tabs.dt button{font-size:13px}
@@ -1051,67 +1051,78 @@ async function whSpin() {
   }, 5700);
 }
 
-// =============== NDEGE (crash) ===============
-let cr = {}, crHist = [];
+// =============== NDEGE (crash) - LIVE ===============
+let cr = {};
 const crM = t => Math.floor(Math.exp(.09 * t) * 100) / 100;
+const crNow = () => Date.now() + cr.off;
 function gCrash() {
-  cr = {id: null, state: 'idle', t0: 0, end: null, poll: false, stake: 0, dpr: Math.min(2, window.devicePixelRatio || 1)};
+  cr = {S: null, off: 0, busy: false, dpr: Math.min(2, window.devicePixelRatio || 1), txt: '', hs: '', doneId: null};
   $('#cgame').innerHTML = cHead('crash') + `
-    <div class="crbox"><canvas id="ccv"></canvas><div class="cmult" id="cm">1.00x</div></div>
-    <div id="cres" class="rres">Weka dau kisha bonyeza ANZA</div>
+    <div class="crbox"><canvas id="ccv"></canvas><div class="cmult" id="cm">--</div><div class="csub" id="csub"></div></div>
+    <div id="cres" class="rres">Inaunganisha...</div>
     <div class="rhist" id="chs"></div>
     ${stakeUI('cstake', 1000)}
     <label for="cauto">Toa kiotomatiki kwa (hiari)</label><input id="cauto" type="number" step="0.01" min="1.01" inputmode="decimal" placeholder="mfano 2.00">
-    <button class="btn" id="cGo">ANZA</button>`;
+    <button class="btn" id="cGo" disabled>...</button>
+    <h2 style="font-size:16px;margin:18px 0 6px">Wachezaji <span id="cpn" class="note"></span></h2><div id="cpl"></div>`;
   const cv = $('#ccv'), w = Math.min(360, cv.parentElement.clientWidth || 320); cv.style.width = w + 'px'; cv.style.height = Math.round(w * .6) + 'px';
   cv.width = Math.round(w * cr.dpr); cv.height = Math.round(w * .6 * cr.dpr);
-  $('#cGo').onclick = crAction; crHistPaint(); crDraw(0); cRaf = requestAnimationFrame(crFrame);
-  sb.rpc('c_crash_active').then(({data}) => { if (data && $('#ccv') && cr.state === 'idle') { cr.id = data.id; cr.stake = data.stake; cr.t0 = performance.now() - data.t * 1000; crFly(); } });
-}
-function crHistPaint() { $('#chs').innerHTML = crHist.slice(0, 12).map(x => `<span class="rn ${x >= 2 ? 'g' : 'b'}" style="width:auto;padding:0 8px;border-radius:12px">${x.toFixed(2)}x</span>`).join(''); }
-function crFly() {
-  cr.state = 'fly'; $('#cGo').textContent = 'TOA PESA'; $('#cGo').disabled = false; $('#cGo').classList.add('cash'); $('#cres').className = 'rres'; $('#cres').textContent = 'Ndege inapaa...';
-  clearInterval(cr.iv); cr.iv = setInterval(crPoll, 300); cT.push(cr.iv);
-}
-async function crAction() {
-  if (cr.state === 'fly') return crCash();
-  if (cr.state === 'start') return;
-  const s = +$('#cstake').value; if (!okStake(s)) return; const a = $('#cauto').value;
-  cr.state = 'start'; $('#cGo').disabled = true;
-  const {data, error} = await sb.rpc('c_crash_start', {p_stake: s, p_auto: a ? +a : null});
-  if (error) { cr.state = 'idle'; $('#cGo').disabled = false; return toast(error.message); }
-  refreshBal(); cr.id = data.id; cr.stake = s; cr.end = null; cr.t0 = performance.now(); crFly();
+  $('#cGo').onclick = crAction; crDraw(0); crPoll(); cRaf = requestAnimationFrame(crFrame);
 }
 async function crPoll() {
-  if (cr.poll || cr.state !== 'fly') return; cr.poll = true;
-  const {data, error} = await sb.rpc('c_crash_step', {p_id: cr.id, p_cash: false}); cr.poll = false;
-  if (error || cr.state !== 'fly') return;
-  if (data.status === 'run') { const t0 = performance.now() - data.t * 1000; if (Math.abs(t0 - cr.t0) > 150) cr.t0 = t0; } else crEnd(data);
+  if (!$('#ccv')) return;
+  const t0 = Date.now(), {data, error} = await sb.rpc('c_live_state');
+  if (!$('#ccv')) return;
+  if (error || !data) { $('#cres').className = 'rres bad'; $('#cres').textContent = 'Hitilafu: ' + (error ? error.message : 'hakuna data'); }
+  else { cr.off = data.now_ms - (t0 + Date.now()) / 2; cr.S = data; crPaintLists(data); }
+  const fl = cr.S && cr.S.crash == null && crNow() >= cr.S.start_ms;
+  cDelay(crPoll, fl ? 400 : 800);
 }
-async function crCash() {
-  if (cr.state !== 'fly') return; $('#cGo').disabled = true; cr.poll = true;
-  const {data, error} = await sb.rpc('c_crash_step', {p_id: cr.id, p_cash: true}); cr.poll = false;
-  if (error) { $('#cGo').disabled = false; return toast(error.message); }
-  if (data.status === 'run') { $('#cGo').disabled = false; return; }
-  crEnd(data);
+function crPaintLists(S) {
+  const hs = JSON.stringify(S.history); if (hs !== cr.hs) { cr.hs = hs; $('#chs').innerHTML = S.history.map(x => `<span class="rn ${x >= 2 ? 'g' : 'b'}" style="width:auto;padding:0 8px;border-radius:12px">${(+x).toFixed(2)}x</span>`).join(''); }
+  $('#cpn').textContent = `(${S.n} · TZS ${fmt(S.total)})`;
+  $('#cpl').innerHTML = S.players.map(p => `<div class="row"><span>${esc(p.n)}</span><span>TZS ${fmt(p.stake)}</span><b class="${p.x ? 'won' : ''}">${p.x ? (+p.x).toFixed(2) + 'x' : (S.crash != null ? '<span class="lost">✕</span>' : '…')}</b></div>`).join('') || '<p class="note">Bado hakuna dau.</p>';
 }
-function crEnd(d) {
-  clearInterval(cr.iv); const won = d.status === 'won', el = $('#cres');
-  cr.end = {point: +d.point, cashed: won ? +d.cashed : null, t: Math.log(Math.max(1, won ? +d.cashed : +d.point)) / .09};
-  $('#cGo').classList.remove('cash'); $('#cGo').textContent = 'ANZA'; $('#cGo').disabled = false;
-  if (won) { cr.state = 'after'; el.className = 'rres ok'; el.textContent = `✅ Umetoa @ ${(+d.cashed).toFixed(2)}x · Umeshinda ${mTZS(d.payout)}`; cr.afterT = performance.now(); }
-  else { cr.state = 'idle'; el.className = 'rres bad'; el.textContent = `💥 Ndege imeanguka @ ${(+d.point).toFixed(2)}x · Umepoteza ${mTZS(cr.stake)}`; }
-  crHist.unshift(+d.point); crHistPaint(); refreshBal(); loadCHist();
-}
-function crFrame(ts) {
-  const cv = $('#ccv'); if (!cv) return; let t = 0, crashed = false, m;
-  if (cr.state === 'fly') { t = (performance.now() - cr.t0) / 1000; }
-  else if (cr.end) {
-    if (cr.state === 'after') { t = Math.max(cr.end.t, (performance.now() - cr.t0) / 1000); if (crM(t) >= cr.end.point) { t = Math.log(cr.end.point) / .09; crashed = true; cr.state = 'idle'; } }
-    else { t = Math.log(Math.max(1, cr.end.point)) / .09; crashed = true; }
+async function crAction() {
+  const S = cr.S; if (cr.busy || !S || S.crash != null) return; const now = crNow();
+  if (now >= S.start_ms) {
+    if (!S.my || S.my.payout != null) return; cr.busy = true;
+    const {data, error} = await sb.rpc('c_live_cashout'); cr.busy = false;
+    if (error) return toast(error.message);
+    S.my.payout = data.payout; S.my.cash_mult = data.mult || null; refreshBal(); loadCHist();
+  } else {
+    if (S.my) return; const s = +$('#cstake').value; if (!okStake(s)) return; const a = $('#cauto').value; cr.busy = true;
+    const {error} = await sb.rpc('c_live_bet', {p_stake: s, p_auto: a ? +a : null}); cr.busy = false;
+    if (error) return toast(error.message);
+    S.my = {stake: s, auto: a ? +a : null, payout: null, cash_mult: null}; refreshBal();
   }
-  m = crM(t); if (crashed && cr.end) m = cr.end.point;
-  const el = $('#cm'); el.textContent = m.toFixed(2) + 'x'; el.className = 'cmult' + (crashed ? ' crashed' : cr.state === 'after' ? ' cashed' : '');
+}
+function crFrame() {
+  const cv = $('#ccv'); if (!cv) return; const S = cr.S; let t = 0, crashed = false, m = 1, ph = 'wait', now = crNow();
+  if (S) {
+    if (S.crash != null) { ph = 'end'; m = +S.crash; t = Math.log(Math.max(1, m)) / .09; crashed = true; }
+    else if (now < S.start_ms) ph = 'bet';
+    else { ph = 'fly'; t = (now - S.start_ms) / 1000; m = crM(t); }
+  }
+  const my = S && S.my, won = my && my.payout > 0, el = $('#cm');
+  el.textContent = ph === 'bet' ? Math.max(0, (S.start_ms - now) / 1000).toFixed(1) + 's' : ph === 'wait' ? '--' : m.toFixed(2) + 'x';
+  el.className = 'cmult' + (crashed ? ' crashed' : won ? ' cashed' : '');
+  $('#csub').textContent = ph === 'bet' ? 'Weka dau, ndege inaanza' : ph === 'end' ? 'Ndege imeanguka' : '';
+  let txt, cls = 'rres', bt, dis = true, cash = false;
+  if (ph === 'bet') { txt = my ? `Dau lako limewekwa: TZS ${fmt(my.stake)}` : 'Weka dau kabla ndege haijaanza'; bt = my ? 'DAU LIMEWEKWA' : 'WEKA DAU'; dis = !!my || cr.busy; }
+  else if (ph === 'fly') {
+    if (my && my.payout == null) { txt = 'Ndege inapaa...'; bt = `TOA PESA ${mTZS(my.stake * m)}`; dis = cr.busy; cash = true; }
+    else if (won) { txt = `✅ Umetoa @ ${(+my.cash_mult).toFixed(2)}x · Umeshinda ${mTZS(my.payout)}`; cls += ' ok'; bt = 'UMETOA'; }
+    else { txt = 'Ndege inapaa...'; bt = 'SUBIRI RAUNDI INAYOFUATA'; }
+  } else if (ph === 'end') {
+    if (won) { txt = `✅ Umetoa @ ${(+my.cash_mult).toFixed(2)}x · Umeshinda ${mTZS(my.payout)}`; cls += ' ok'; }
+    else if (my) { txt = `💥 Imeanguka @ ${m.toFixed(2)}x · Umepoteza ${mTZS(my.stake)}`; cls += ' bad'; }
+    else txt = `💥 Imeanguka @ ${m.toFixed(2)}x`;
+    bt = 'RAUNDI INAYOFUATA INAKUJA...';
+    if (cr.doneId !== S.id) { cr.doneId = S.id; refreshBal(); loadCHist(); }
+  } else { txt = 'Inaunganisha...'; bt = '...'; }
+  if (txt !== cr.txt) { cr.txt = txt; const r = $('#cres'); r.className = cls; r.textContent = txt; }
+  const b = $('#cGo'); if (b.textContent !== bt) b.textContent = bt; b.disabled = dis; b.classList.toggle('cash', cash);
   crDraw(t, crashed); cRaf = requestAnimationFrame(crFrame);
 }
 function crDraw(t, crashed) {
@@ -1125,7 +1136,7 @@ function crDraw(t, crashed) {
   g.lineTo(X(t), H - 22); g.lineTo(X(0), H - 22); g.closePath(); const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, crashed ? 'rgba(255,61,113,.35)' : 'rgba(255,184,0,.3)'); gr.addColorStop(1, 'rgba(255,184,0,0)'); g.fillStyle = gr; g.fill();
   const px = X(t), py = Y(mm), slope = Math.atan2(Y(Math.exp(.09 * (t + .2))) - py, X(t + .2) - px);
   g.save(); g.translate(px, py); g.font = '28px serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  if (crashed) { g.fillText('💥', 0, 0); } else { g.rotate(Math.max(-1, slope) + Math.PI / 4 * 0); g.fillText('✈️', 0, 0); }
+  if (crashed) { g.fillText('💥', 0, 0); } else { g.rotate(Math.max(-1, slope)); g.fillText('✈️', 0, 0); }
   g.restore();
 }
 
