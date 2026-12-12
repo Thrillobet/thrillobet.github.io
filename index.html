@@ -115,7 +115,7 @@ body{padding-bottom:100px}
 .chero{background:linear-gradient(135deg,#7b2ff7,#ff3d71);border-radius:16px;padding:16px;margin-bottom:14px}.chero b{font-size:24px;display:block}.chero p{margin:2px 0 0;opacity:.9;font-size:14px}
 .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
 .gc{position:relative;overflow:hidden;border:0;border-radius:16px;padding:14px;text-align:left;color:#fff;font:inherit;cursor:pointer;min-height:132px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .12s}
-.gc:active{transform:scale(.97)}.gc .gi{position:absolute;top:8px;right:10px;font-size:44px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}.gc b{font-size:19px}.gc small{font-size:12px;opacity:.9;line-height:1.3;margin-top:2px}
+.gc:active{transform:scale(.97)}.gc .gi{position:absolute;top:10px;right:12px;line-height:0;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}.gc .gi svg{width:60px;height:60px}.gc:first-child .gi svg{width:72px;height:72px}.gc b{font-size:19px}.gc small{font-size:12px;opacity:.9;line-height:1.3;margin-top:2px}
 .gc:first-child{grid-column:1/-1}
 .rwrap{display:flex;justify-content:center;margin-bottom:8px}.rwrap canvas{border-radius:50%;box-shadow:0 10px 30px rgba(0,0,0,.55)}
 .rres{min-height:28px;text-align:center;font-weight:700;margin:6px 0 10px;color:var(--mu);display:flex;align-items:center;justify-content:center;gap:8px}.rres.ok{color:var(--ok)}.rres.bad{color:var(--hot)}
@@ -150,6 +150,18 @@ body{padding-bottom:100px}
 .tabs.dt button{font-size:13px}
 @media(max-width:400px){nav button{font-size:10px}}
 body.incasino .slipbar{display:none}
+.slotbox{background:linear-gradient(180deg,#2a1450,#150a2e);border:3px solid var(--gold);border-radius:18px;padding:14px 12px;margin-bottom:10px;box-shadow:0 0 24px rgba(123,47,247,.45),inset 0 0 18px rgba(0,0,0,.5)}
+.slotttl{text-align:center;font-weight:800;font-size:22px;letter-spacing:-.5px;margin-bottom:8px;color:var(--gold);text-shadow:0 0 12px rgba(255,184,0,.6)}.slotttl i{color:var(--hot);font-style:normal}
+.reels{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.reel{height:216px;overflow:hidden;background:#fff;border-radius:10px;border:2px solid #7a4a00;position:relative}
+.reel:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28),transparent 30%,transparent 70%,rgba(0,0,0,.28));pointer-events:none}
+.rstrip{will-change:transform}
+.sym{height:72px;display:grid;place-items:center;font-size:46px;line-height:1}.sym svg{width:56px;height:56px}
+.payline{position:absolute;left:-4px;right:-4px;top:50%;height:0;border-top:3px solid var(--hot);pointer-events:none;z-index:2;box-shadow:0 0 8px var(--hot);opacity:.8}
+.reels.win .reel{animation:wglow .5s 4 alternate}@keyframes wglow{to{box-shadow:0 0 18px 4px var(--gold);border-color:var(--gold)}}
+.jp{display:none;text-align:center;font-weight:800;font-size:30px;color:var(--gold);text-shadow:0 0 14px #ff3d71;animation:pop .5s;margin:6px 0}.jp.on{display:block}
+.ptab{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 12px}.ptab div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 2px;text-align:center;font-size:12px;color:var(--gold);font-weight:800;line-height:1.1}.ptab div span{display:block;font-size:20px;line-height:1.2}
+
 </style>
 </head>
 <body>
@@ -188,7 +200,7 @@ body.incasino .slipbar{display:none}
   <div id="vlist"></div></section>
 
 <section id="v-casino" class="hide">
-  <div id="clobby"><div class="chero"><b>Kasino &#127920;</b><p>Roulette, Mines, Spin &amp; Win, Ndege na Dice. Matokeo yanaamuliwa na seva.</p></div>
+  <div id="clobby"><div class="chero"><b>Kasino</b><p>Thrilo Slot, Roulette, Mines, Spin &amp; Win, Ndege na Dice.</p></div>
     <div class="cgrid" id="cgrid"></div><h2 style="margin-top:20px">Michezo ya hivi karibuni</h2><div id="chist"></div>
     <p class="disc">18+ Cheza kwa kuwajibika. Kasino inaweza kusababisha uraibu na hasara ya kifedha. Usicheze kwa pesa usiyoweza kupoteza.</p></div>
   <div id="cgame" class="hide"></div></section>
@@ -200,7 +212,7 @@ body.incasino .slipbar{display:none}
   <h2>Akaunti</h2>
   <div class="balcard"><small>Salio lote</small><b id="balBig">TZS 0</b></div>
   <label for="phn">Namba ya simu ya malipo (M-Pesa, Tigo, Airtel, Halotel)</label><input id="phn" type="tel" inputmode="tel" placeholder="07xxxxxxxx" autocomplete="tel">
-  <p class="note" id="limNote"></p><label for="amt">Kiasi (TZS)</label><input id="amt" type="number" min="500" inputmode="numeric">
+  <label for="amt">Kiasi (TZS)</label><input id="amt" type="number" min="500" inputmode="numeric">
   <div class="grid2"><button class="btn" id="dep">Weka pesa</button><button class="btn alt" id="wd">Toa pesa</button></div>
   <h2 style="margin-top:24px">Miamala</h2><div id="txs"></div>
   <button class="btn alt" id="out" style="margin-top:20px">Toka</button>
@@ -253,7 +265,7 @@ body.incasino .slipbar{display:none}
       <div class="sh-foot">
         <label class="sw"><input type="checkbox" id="acceptOdds" checked>Kubali mabadiliko ya odds</label>
         <input id="stake" type="number" min="500" inputmode="numeric" placeholder="Weka dau (TZS)" aria-label="Dau" style="margin-bottom:4px">
-        <div class="note" id="minNote" style="margin-bottom:8px"></div>
+        
         <div class="chips"><button data-add="500">+500</button><button data-add="1000">+1,000</button><button data-add="5000">+5,000</button><button data-add="10000">+10,000</button></div>
         <div class="row" style="padding:6px 0;border:0"><span>Odds:</span><b id="totOdds">0</b></div>
         <div class="row" style="padding:6px 0;border:0"><span>Ushindi Tarajiwa:</span><span id="vProfit">TZS 0</span></div>
@@ -472,7 +484,6 @@ function calc() {
   $('#rBonus').classList.toggle('hide', !showB); $('#lBonus').textContent = `Bonasi ya Ushindi ya ${ST.bonus_pct}%:`; $('#vBonus').textContent = m(r.bonus);
   $('#rTax').classList.toggle('hide', !(ST.tax_pct > 0)); $('#lTax').textContent = `Kodi ya Zuio ${ST.tax_pct}%:`; $('#vTax').textContent = m(r.tax);
   $('#win').textContent = m(r.net);
-  $('#minNote').textContent = `Dau/Kiasi cha chini zaidi ni TSH ${fmt(ST.min_bet)}`;
   const bn = $('#bonusNote');
   if (n && ST.bonus_pct > 0) { bn.classList.remove('hide'); bn.textContent = showB ? `Hongera! Chaguo hizi hukupa Bonasi ya Ushindi ya ${ST.bonus_pct}%!` : `Ongeza mechi ${ST.bonus_min_legs - n} zaidi upate Bonasi ya Ushindi ya ${ST.bonus_pct}%.`; } else bn.classList.add('hide');
 }
@@ -619,7 +630,7 @@ async function loadBets() {
 }
 async function loadWallet() {
   if (!$('#phn').value && profile?.phone) $('#phn').value = profile.phone;
-  refreshBal(); loadSettings().then(() => $('#limNote').textContent = `Kuweka: TZS ${fmt(ST.min_deposit)} - ${fmt(ST.max_deposit)}. Kutoa kuanzia TZS ${fmt(ST.min_withdraw)}.`);
+  refreshBal(); loadSettings();
   const {data} = await sb.from('transactions').select('*').order('created_at', {ascending: false}).limit(30);
   $('#txs').innerHTML = data?.map(t => `<div class="row"><div>${esc(t.note)}<div class="meta">${new Date(t.created_at).toLocaleString('sw-TZ')}</div></div><b class="${t.amount > 0 ? 'won' : 'lost'}">${fmt(t.amount)}</b></div>`).join('') || '<p class="note">Hakuna miamala.</p>';
 }
@@ -738,13 +749,15 @@ $('#addEv').onclick = async () => {
     p_o15: v('o-o15'), p_u15: v('o-u15'), p_o25: v('o-o25'), p_u25: v('o-u25'), p_gg: v('o-gg'), p_ng: v('o-ng')})) { toast('Mechi imeongezwa'); loadAdmin(); }
 };
 // ---- casino
+const CGI = {"slot": "<svg viewBox=\"0 0 64 64\" width=\"56\" height=\"56\" aria-hidden=\"true\"><defs><linearGradient id=\"sg1\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffe27a\"/><stop offset=\"1\" stop-color=\"#e08a00\"/></linearGradient></defs><rect x=\"6\" y=\"12\" width=\"44\" height=\"42\" rx=\"8\" fill=\"url(#sg1)\" stroke=\"#7a4a00\" stroke-width=\"2\"/><rect x=\"11\" y=\"20\" width=\"34\" height=\"22\" rx=\"4\" fill=\"#fff\"/><path d=\"M23 20v22M34 20v22\" stroke=\"#d9d2e6\" stroke-width=\"2\"/><circle cx=\"17\" cy=\"31\" r=\"4.5\" fill=\"#e11d48\"/><text x=\"28.5\" y=\"36\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#7b2ff7\" font-family=\"system-ui\">7</text><circle cx=\"39.5\" cy=\"31\" r=\"4.5\" fill=\"#f59e0b\"/><rect x=\"14\" y=\"46\" width=\"28\" height=\"4\" rx=\"2\" fill=\"#7a4a00\" opacity=\".5\"/><path d=\"M54 14v18\" stroke=\"#c9c2d8\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"54\" cy=\"12\" r=\"5\" fill=\"#ff3d71\" stroke=\"#8a1236\" stroke-width=\"1.5\"/></svg>", "roulette": "<svg viewBox=\"0 0 64 64\" width=\"56\" height=\"56\" aria-hidden=\"true\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#3b1d0d\" stroke=\"#ffd36b\" stroke-width=\"3\"/><g><path d=\"M32 32 L32.0 9.0 A23 23 0 0 1 48.3 15.7Z\" fill=\"#e11d48\"/><path d=\"M32 32 L48.3 15.7 A23 23 0 0 1 55.0 32.0Z\" fill=\"#111\"/><path d=\"M32 32 L55.0 32.0 A23 23 0 0 1 48.3 48.3Z\" fill=\"#e11d48\"/><path d=\"M32 32 L48.3 48.3 A23 23 0 0 1 32.0 55.0Z\" fill=\"#111\"/><path d=\"M32 32 L32.0 55.0 A23 23 0 0 1 15.7 48.3Z\" fill=\"#e11d48\"/><path d=\"M32 32 L15.7 48.3 A23 23 0 0 1 9.0 32.0Z\" fill=\"#111\"/><path d=\"M32 32 L9.0 32.0 A23 23 0 0 1 15.7 15.7Z\" fill=\"#e11d48\"/><path d=\"M32 32 L15.7 15.7 A23 23 0 0 1 32.0 9.0Z\" fill=\"#111\"/></g><circle cx=\"32\" cy=\"32\" r=\"10\" fill=\"#ffd36b\" stroke=\"#8a6200\" stroke-width=\"2\"/><circle cx=\"32\" cy=\"32\" r=\"3\" fill=\"#8a6200\"/><circle cx=\"47\" cy=\"19\" r=\"3.5\" fill=\"#fff\" stroke=\"#999\"/></svg>", "mines": "<svg viewBox=\"0 0 64 64\" width=\"56\" height=\"56\" aria-hidden=\"true\"><circle cx=\"30\" cy=\"36\" r=\"16\" fill=\"#1f2937\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><g stroke=\"#94a3b8\" stroke-width=\"3.5\" stroke-linecap=\"round\"><path d=\"M30 14v6M30 52v6M8 36h6M46 36h6M14 20l4 4M42 48l4 4M14 52l4-4M42 24l4-4\"/></g><circle cx=\"24\" cy=\"30\" r=\"4\" fill=\"#fff\" opacity=\".35\"/><path d=\"M40 22l7-7\" stroke=\"#d1a35c\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M47 9l2 5 5 1-5 2-2 5-2-5-5-1 5-2z\" fill=\"#ffb800\"/></svg>", "wheel": "<svg viewBox=\"0 0 64 64\" width=\"56\" height=\"56\" aria-hidden=\"true\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#fff\" stroke=\"#7a3b00\" stroke-width=\"3\"/><path d=\"M32 32L32 5A27 27 0 0 1 55.4 18.5Z\" fill=\"#ef4444\"/><path d=\"M32 32L55.4 18.5A27 27 0 0 1 55.4 45.5Z\" fill=\"#22c55e\"/><path d=\"M32 32L55.4 45.5A27 27 0 0 1 32 59Z\" fill=\"#3b82f6\"/><path d=\"M32 32L32 59A27 27 0 0 1 8.6 45.5Z\" fill=\"#a855f7\"/><path d=\"M32 32L8.6 45.5A27 27 0 0 1 8.6 18.5Z\" fill=\"#ec4899\"/><path d=\"M32 32L8.6 18.5A27 27 0 0 1 32 5Z\" fill=\"#facc15\"/><circle cx=\"32\" cy=\"32\" r=\"8\" fill=\"#ffd36b\" stroke=\"#7a3b00\" stroke-width=\"2\"/><path d=\"M32 2l-5 9h10z\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/></svg>", "crash": "<svg viewBox=\"0 0 64 64\" width=\"56\" height=\"56\" aria-hidden=\"true\"><path d=\"M6 54C20 52 34 44 54 10\" fill=\"none\" stroke=\"#ffb800\" stroke-width=\"3\" stroke-dasharray=\"2 5\" stroke-linecap=\"round\"/><g transform=\"rotate(-38 34 32)\"><path d=\"M12 32c10-8 28-8 40 0-12 8-30 8-40 0z\" fill=\"#f8fafc\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M28 28L20 14h8l10 14zM28 36L20 50h8l10-14z\" fill=\"#ef4444\" stroke=\"#7f1d1d\" stroke-width=\"1.5\"/><path d=\"M12 32l-5-5v10z\" fill=\"#ef4444\"/><circle cx=\"42\" cy=\"32\" r=\"3\" fill=\"#38bdf8\" stroke=\"#0369a1\"/></g></svg>", "dice": "<svg viewBox=\"0 0 64 64\" width=\"56\" height=\"56\" aria-hidden=\"true\"><g transform=\"rotate(-10 26 38)\"><rect x=\"6\" y=\"20\" width=\"34\" height=\"34\" rx=\"7\" fill=\"#fff\" stroke=\"#581c87\" stroke-width=\"2.5\"/><g fill=\"#581c87\"><circle cx=\"16\" cy=\"30\" r=\"3\"/><circle cx=\"30\" cy=\"30\" r=\"3\"/><circle cx=\"23\" cy=\"37\" r=\"3\"/><circle cx=\"16\" cy=\"44\" r=\"3\"/><circle cx=\"30\" cy=\"44\" r=\"3\"/></g></g><g transform=\"rotate(14 46 24)\"><rect x=\"34\" y=\"6\" width=\"26\" height=\"26\" rx=\"6\" fill=\"#fde68a\" stroke=\"#581c87\" stroke-width=\"2.5\"/><g fill=\"#581c87\"><circle cx=\"42\" cy=\"14\" r=\"2.6\"/><circle cx=\"52\" cy=\"14\" r=\"2.6\"/><circle cx=\"42\" cy=\"24\" r=\"2.6\"/><circle cx=\"52\" cy=\"24\" r=\"2.6\"/></g></g></svg>"};
 const CG = [
-  ['roulette', 'Roulette', '🎡', 'Gololi inazunguka kweli. Shinda hadi 35x', 'linear-gradient(135deg,#0a8f4a,#064e2b)'],
-  ['mines', 'Mines', '💣', 'Fungua vito, epuka mabomu. Toa pesa wakati wowote', 'linear-gradient(135deg,#3b82f6,#1e3a8a)'],
-  ['wheel', 'Spin & Win', '🎯', 'Zungusha gurudumu, shinda hadi 5x', 'linear-gradient(135deg,#f59e0b,#b45309)'],
-  ['crash', 'Ndege', '✈️', 'Toa pesa kabla ndege haijaanguka', 'linear-gradient(135deg,#ef4444,#7f1d1d)'],
-  ['dice', 'Dice', '🎲', 'Chagua uwezekano wako mwenyewe', 'linear-gradient(135deg,#a855f7,#581c87)']];
-const GNAME = {roulette: 'Roulette', mines: 'Mines', wheel: 'Spin & Win', crash: 'Ndege', dice: 'Dice'};
+  ['slot', 'Thrilo Slot', 'Thrilo 3 zinaleta jackpot hadi 300x', 'linear-gradient(135deg,#7b2ff7,#ff3d71)'],
+  ['roulette', 'Roulette', 'Shinda hadi 35x', 'linear-gradient(135deg,#0a8f4a,#064e2b)'],
+  ['mines', 'Mines', 'Fungua vito, epuka mabomu', 'linear-gradient(135deg,#3b82f6,#1e3a8a)'],
+  ['wheel', 'Spin & Win', 'Shinda hadi 5x', 'linear-gradient(135deg,#f59e0b,#b45309)'],
+  ['crash', 'Ndege', 'Toa pesa kabla haijaanguka', 'linear-gradient(135deg,#ef4444,#7f1d1d)'],
+  ['dice', 'Dice', 'Chagua uwezekano wako', 'linear-gradient(135deg,#a855f7,#581c87)']];
+const GNAME = {slot: 'Thrilo Slot', roulette: 'Roulette', mines: 'Mines', wheel: 'Spin & Win', crash: 'Ndege', dice: 'Dice'};
 const TAU = Math.PI * 2;
 let cT = [], cRaf = 0;
 function casinoStop() { cancelAnimationFrame(cRaf); cRaf = 0; cT.forEach(t => { clearTimeout(t); clearInterval(t); }); cT = []; }
@@ -765,7 +778,7 @@ $('#cgame').addEventListener('click', e => {
 function loadCasino() {
   casinoStop(); refreshBal(); loadSettings();
   $('#cgame').classList.add('hide'); $('#cgame').innerHTML = ''; $('#clobby').classList.remove('hide');
-  $('#cgrid').innerHTML = CG.map(([id, n, ico, d, bg]) => `<button class="gc" data-g="${id}" style="background:${bg}"><span class="gi">${ico}</span><b>${n}</b><small>${d}</small></button>`).join('');
+  $('#cgrid').innerHTML = CG.map(([id, n, d, bg]) => `<button class="gc" data-g="${id}" style="background:${bg}"><span class="gi">${CGI[id]}</span><b>${n}</b><small>${d}</small></button>`).join('');
   $$('.gc').forEach(b => b.onclick = () => openGame(b.dataset.g));
   loadCHist();
 }
@@ -775,7 +788,51 @@ async function loadCHist() {
 }
 function openGame(g) {
   casinoStop(); $('#clobby').classList.add('hide'); $('#cgame').classList.remove('hide'); window.scrollTo(0, 0);
-  ({roulette: gRoulette, mines: gMines, wheel: gWheel, crash: gCrash, dice: gDice})[g]();
+  ({slot: gSlot, roulette: gRoulette, mines: gMines, wheel: gWheel, crash: gCrash, dice: gDice})[g]();
+}
+
+
+// =============== THRILO SLOT ===============
+const THR = '<svg viewBox="0 0 64 64"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3d71"/><stop offset="1" stop-color="#7b2ff7"/></linearGradient></defs><rect x="3" y="3" width="58" height="58" rx="14" fill="url(#tg)" stroke="#ffb800" stroke-width="3"/><text x="30" y="43" font-size="34" font-weight="800" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif">T</text><text x="47" y="42" font-size="30" font-weight="800" text-anchor="middle" fill="#ffd36b" font-family="system-ui,sans-serif">!</text></svg>';
+const SEVEN = '<svg viewBox="0 0 64 64"><text x="32" y="50" font-size="58" font-weight="800" text-anchor="middle" fill="#e11d48" stroke="#7f1d1d" stroke-width="2" font-family="system-ui,sans-serif">7</text></svg>';
+const SYMS = ['🍒', '🍋', '🍊', '🍇', '🔔', '⭐', SEVEN, THR];
+let sl = {};
+function slSym(i) { return `<div class="sym">${SYMS[i]}</div>`; }
+function gSlot() {
+  sl = {busy: false, cur: [[0, 1, 2], [3, 4, 5], [6, 7, 0]], auto: false};
+  $('#cgame').innerHTML = cHead('slot') + `
+    <div class="slotbox"><div class="slotttl">THRILO<i>!</i> SLOT</div>
+      <div class="reels" id="reels"><div class="payline"></div>${[0, 1, 2].map(r => `<div class="reel"><div class="rstrip" id="rs${r}">${sl.cur[r].map(slSym).join('')}</div></div>`).join('')}</div></div>
+    <div id="jp" class="jp">THRILO JACKPOT!</div>
+    <div id="slres" class="rres">Bonyeza ZUNGUSHA</div>
+    <div class="ptab"><div><span>${THR.replace('<svg', '<svg width="28" height="28"')}</span>x3 = 300x</div><div><span>${SEVEN.replace('<svg', '<svg width="28" height="28"')}</span>x3 = 100x</div><div><span>⭐</span>x3 = 50x</div><div><span>🔔</span>x3 = 30x</div></div>
+    ${stakeUI('slstake', 1000)}<button class="btn" id="slGo">ZUNGUSHA</button>`;
+  $('#slGo').onclick = slSpin;
+}
+async function slSpin() {
+  if (sl.busy) return; const s = +$('#slstake').value; if (!okStake(s)) return;
+  sl.busy = true; $('#slGo').disabled = true; $('#jp').classList.remove('on'); $('#reels').classList.remove('win'); $('#slres').className = 'rres'; $('#slres').textContent = 'Inazunguka...';
+  const {data, error} = await sb.rpc('c_slot', {p_stake: s});
+  if (error || !data || !Array.isArray(data.reels)) { sl.busy = false; $('#slGo').disabled = false; $('#slres').textContent = 'Bonyeza ZUNGUSHA'; return toast(error ? error.message : 'Hitilafu, jaribu tena'); }
+  refreshBal();
+  const rnd = () => Math.floor(Math.random() * SYMS.length);
+  data.reels.forEach((t, r) => {
+    const el = $('#rs' + r), n = 18 + r * 8, cur = sl.cur[r], list = [...cur];
+    for (let i = 0; i < n; i++) list.push(rnd());
+    list.push(rnd(), t, rnd());
+    el.style.transition = 'none'; el.style.transform = 'translateY(0)'; el.innerHTML = list.map(slSym).join(''); void el.offsetHeight;
+    el.style.transition = `transform ${1.6 + r * .55}s cubic-bezier(.2,.7,.2,1)`; el.style.transform = `translateY(${-(list.length - 3) * 72}px)`;
+    sl.cur[r] = list.slice(-3);
+  });
+  cDelay(() => {
+    sl.busy = false; $('#slGo').disabled = false;
+    [0, 1, 2].forEach(r => { const el = $('#rs' + r); if (!el) return; el.style.transition = 'none'; el.style.transform = 'translateY(0)'; el.innerHTML = sl.cur[r].map(slSym).join(''); });
+    const won = data.payout > 0, el = $('#slres'), t = data.reels.filter(x => x === 7).length;
+    el.className = 'rres ' + (won ? 'ok' : 'bad');
+    if (won) { $('#reels').classList.add('win'); el.textContent = `🎉 ${data.mult}x · Umeshinda ${mTZS(data.payout)}`; } else el.textContent = 'Hukushinda. Jaribu tena';
+    if (t === 3) { $('#jp').classList.add('on'); el.textContent = `🎰 THRILO JACKPOT! ${mTZS(data.payout)}`; }
+    refreshBal(); loadCHist();
+  }, 3000);
 }
 
 // =============== ROULETTE ===============
@@ -803,8 +860,7 @@ function gRoulette() {
     <div class="rb6" id="rb6">${sp('low', 'o', '1-18') + sp('even', 'o', 'Even') + sp('red', 'r', '◆') + sp('black', 'b', '◆') + sp('odd', 'o', 'Odd') + sp('high', 'o', '19-36')}</div>
     <div class="rtools"><button id="rUndo">↶ Rudisha</button><button id="rClear">Futa zote</button><button id="rRe">↻ Rudia</button><button id="rAll">Namba zote</button></div>
     <div class="row" style="border:0"><span>Jumla ya dau</span><b id="rTot">TZS 0</b></div>
-    <button class="btn" id="rSpin">ZUNGUSHA</button>
-    <p class="note" style="margin-top:12px">Roulette ya Ulaya (sifuri moja). Namba moja hulipa 35:1, rangi/Odd/Even 1:1, dozeni na safu 2:1. Kurudisha ~97.3%. Kila chip angalau TZS 100. Matokeo yanaamuliwa na seva.</p>`;
+    <button class="btn" id="rSpin">ZUNGUSHA</button>`;
   $('#rchips').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; rl.chip = +b.dataset.c; $$('#rchips button').forEach(x => x.classList.toggle('on', x === b)); };
   $('#cgame').querySelectorAll('.rb,.rb3,.rb6').forEach(el => el.onclick = e => {
     const b = e.target.closest('.rs'); if (!b || rl.spinning) return; clearWin();
@@ -916,8 +972,7 @@ function gMines() {
     <button class="btn hide" id="mCash" style="margin-bottom:12px"></button>
     <div id="mctl">${stakeUI('mstake', 1000)}<label>Idadi ya mabomu</label>
       <div class="chips" id="mcnt">${[1, 3, 5, 10, 15, 20, 24].map(v => `<button data-m="${v}" class="${v === 3 ? 'on' : ''}">${v}</button>`).join('')}</div>
-      <button class="btn" id="mGo">ANZA</button></div>
-    <p class="note" style="margin-top:12px">Kila 💎 unayofungua huongeza kizidisho. Ukigusa 💣 unapoteza dau. Mabomu zaidi = zawadi kubwa zaidi. Kurudisha ~97%. Mabomu huamuliwa na seva na hayaonekani hadi mchezo uishe.</p>`;
+      <button class="btn" id="mGo">ANZA</button></div>`;
   $('#mcnt').onclick = e => { const b = e.target.closest('[data-m]'); if (!b || mn.id) return; mn.mc = +b.dataset.m; $$('#mcnt button').forEach(x => x.classList.toggle('on', x === b)); };
   $('#mGo').onclick = mnStart; $('#mCash').onclick = mnCash;
   $('#mg').onclick = e => { const b = e.target.closest('.mc'); if (b) mnPick(+b.dataset.i); };
@@ -972,8 +1027,7 @@ function gWheel() {
     <div class="wwrap"><div class="wptr"></div><canvas id="wcv" width="640" height="640"></canvas><div class="whub">SPIN</div></div>
     <div id="wres" class="rres">Zungusha ushinde hadi 5x</div>
     <div class="wleg">${[1.2, 1.5, 2, 3, 5].map(m => `<span style="background:${WCOL[m]}">${m}x</span>`).join('')}<span style="background:${WCOL[0]}">0x</span></div>
-    ${stakeUI('wstake', 1000)}<button class="btn" id="wGo">ZUNGUSHA</button>
-    <p class="note" style="margin-top:12px">Sehemu 30: 16 za 0x, 2 za 1.2x, 6 za 1.5x, 3 za 2x, 2 za 3x, 1 ya 5x. Kurudisha ~94.7%. Matokeo yanaamuliwa na seva.</p>`;
+    ${stakeUI('wstake', 1000)}<button class="btn" id="wGo">ZUNGUSHA</button>`;
   const cv = $('#wcv'), g = cv.getContext('2d'), m = 320, A = TAU / 30; g.translate(m, m);
   WM.forEach((x, i) => {
     g.fillStyle = WCOL[x]; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, m - 6, i * A - Math.PI / 2, (i + 1) * A - Math.PI / 2); g.closePath(); g.fill();
@@ -1008,8 +1062,7 @@ function gCrash() {
     <div class="rhist" id="chs"></div>
     ${stakeUI('cstake', 1000)}
     <label for="cauto">Toa kiotomatiki kwa (hiari)</label><input id="cauto" type="number" step="0.01" min="1.01" inputmode="decimal" placeholder="mfano 2.00">
-    <button class="btn" id="cGo">ANZA</button>
-    <p class="note" style="margin-top:12px">Ndege inapaa na kizidisho kinapanda. Bonyeza TOA PESA kabla haijaanguka. Hatua ya kuanguka huamuliwa na seva mwanzoni na haibadiliki. Kurudisha ~97%.</p>`;
+    <button class="btn" id="cGo">ANZA</button>`;
   const cv = $('#ccv'), w = Math.min(360, cv.parentElement.clientWidth || 320); cv.style.width = w + 'px'; cv.style.height = Math.round(w * .6) + 'px';
   cv.width = Math.round(w * cr.dpr); cv.height = Math.round(w * .6 * cr.dpr);
   $('#cGo').onclick = crAction; crHistPaint(); crDraw(0); cRaf = requestAnimationFrame(crFrame);
@@ -1088,8 +1141,7 @@ function gDice() {
     <div class="grid2" style="margin-bottom:10px"><div class="stat"><small>Uwezekano</small><b id="dch">49%</b></div><div class="stat"><small>Kizidisho</small><b id="dmu">1.97x</b></div></div>
     ${stakeUI('dstake', 1000)}
     <div class="row" style="border:0"><span>Malipo ukishinda</span><b id="dpay" class="won">TZS 0</b></div>
-    <button class="btn" id="dGo">ROLL</button>
-    <p class="note" style="margin-top:12px">Namba huchaguliwa 0 hadi 99. Over: shinda ikiwa namba ni kubwa kuliko uliyochagua. Under: ikiwa ni ndogo. Kurudisha ~97%.</p>`;
+    <button class="btn" id="dGo">ROLL</button>`;
   $('#dtabs').onclick = e => { const b = e.target.closest('[data-o]'); if (!b) return; dc.over = b.dataset.o === '1'; $$('#dtabs button').forEach(x => x.classList.toggle('on', x === b)); dcPaint(); };
   $('#dtgt').oninput = () => { dc.target = +$('#dtgt').value; dcPaint(); }; $('#dstake').oninput = dcPaint; $('#dGo').onclick = dcRoll; dcPaint();
 }
