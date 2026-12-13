@@ -419,14 +419,15 @@ async function loadBanners() {
 let EV = [];
 const ek = b => isNaN(+b.dataset.e) ? b.dataset.e : +b.dataset.e;
 function groupByLeague(list, live) { const g = {}; list.forEach(e => (g[e.league] ||= []).push(e)); return Object.entries(g).map(([l, a]) => `<div class="grp">${esc(l)}</div>` + a.map(e => row(e, live)).join('')).join(''); }
-let VH = {live: [], upcoming: []};
+let VH = {live: [], upcoming: []}, EVDBG = '';
 const AFR = new Set(['Tanzania','Kenya','Uganda','Rwanda','Burundi','Nigeria','Ghana','Afrika Kusini','South Africa','Misri','Egypt','Morocco','Moroko','Algeria','Tunisia','Senegal','Cameroon','Ivory Coast','DR Congo','Zambia','Zimbabwe','Ethiopia','Sudan','Mali','Angola','Mozambique','Msumbiji']);
-const vok = m => !AFR.has(m.country);
+const HIDE_AFR = true; // weka false kurudisha mechi za Afrika/Tanzania
+const vok = m => !HIDE_AFR || !AFR.has(m.country);
 function renderEvents() {
   const q = ($('#evq').value || '').trim().toLowerCase(), now = new Date(), hit = t => !q || t.toLowerCase().includes(q),
     all = EV.filter(e => hit(e.home + ' ' + e.away + ' ' + e.league)), vf = l => l.filter(m => hit(m.home + ' ' + m.away + ' ' + m.league + ' ' + m.country)),
     mix = (r, v, rl, vt) => { const vv = vf(v); return r.map(e => row(e, rl)).join('') + (vv.length ? '<div class="grp">&#9889; Virtual</div>' + vv.map(m => vrow(m, vt)).join('') : ''); };
-  $('#events').innerHTML = mix(all.filter(e => new Date(e.starts_at) > now), VH.upcoming, false, 'upcoming') || '<p class="note">Hakuna mechi sasa hivi. Rudi baadaye.</p>';
+  $('#events').innerHTML = mix(all.filter(e => new Date(e.starts_at) > now), VH.upcoming, false, 'upcoming') || '<p class="note">Hakuna mechi sasa hivi. Rudi baadaye.' + EVDBG + '</p>';
   $('#liveList').innerHTML = mix(all.filter(e => new Date(e.starts_at) <= now), VH.live, true, 'live') || '<p class="note">Hakuna mechi za LIVE kwa sasa.</p>';
   bindOdds(); paint();
 }
@@ -438,8 +439,11 @@ async function loadVHome() {
 }
 async function loadEvents() {
   refreshBal(); loadBanners(); loadSettings();
-  const {data} = await sb.from('events').select('*').eq('status', 'open').gt('starts_at', new Date(Date.now() - 3 * 3600e3).toISOString()).order('starts_at');
-  EV = data || []; renderEvents();
+  const {data, error} = await sb.from('events').select('*').eq('status', 'open').gt('starts_at', new Date(Date.now() - 3 * 3600e3).toISOString()).order('starts_at');
+  EV = data || []; EVDBG = '';
+  if (error) EVDBG = ' (Hitilafu ya database: ' + error.message + ')';
+  else if (!EV.length) { const c = await sb.from('events').select('id', {count: 'exact', head: true}); EVDBG = ' (Mechi kwenye database: ' + (c.count ?? '?') + ', zilizo wazi na zijazo: 0. Angalia safu status = open na starts_at.)'; }
+  renderEvents();
   loadVHome(); vTimer = setInterval(() => { if (!$('#v-live').classList.contains('hide')) loadVHome(); }, 15000);
 }
 $('#evq').oninput = renderEvents;
