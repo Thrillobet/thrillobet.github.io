@@ -39,7 +39,7 @@ label{display:block;color:var(--mu);font-size:13px;margin-bottom:3px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .note{color:var(--mu);font-size:13px}
 body.hasSlip main{padding-bottom:380px}
-.live{color:var(--hot);font-weight:800;animation:pulse 1.2s infinite}@keyframes pulse{50%{opacity:.35}}
+.lang{margin-left:auto;margin-right:8px;background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:999px;padding:6px 12px;font:inherit;font-weight:800;font-size:13px;cursor:pointer}.live{color:var(--hot);font-weight:800;animation:pulse 1.2s infinite}@keyframes pulse{50%{opacity:.35}}
 summary{cursor:pointer;color:var(--gold);margin-top:12px;font-weight:600}
 .promo{background:linear-gradient(135deg,#ff3d71,#7b2ff7);border-radius:16px;padding:18px;margin-bottom:16px}.promo b{font-size:22px}.promo p{margin:4px 0 12px}
 .mrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}.tm{flex:1;min-width:0;font-weight:600;font-size:16px}.tm div{margin:3px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -165,7 +165,7 @@ body.incasino .slipbar{display:none}
 </style>
 </head>
 <body>
-<header><div class="logo" id="logo">Thrill<i>o</i></div><div class="bal hide" id="bal"><span id="balTxt"></span><button class="plus" id="plus" aria-label="Weka pesa">+</button></div></header>
+<header><div class="logo" id="logo">Thrill<i>o</i></div><button class="lang" id="langBtn" type="button" aria-label="Switch to English">EN</button><div class="bal hide" id="bal"><span id="balTxt"></span><button class="plus" id="plus" aria-label="Weka pesa">+</button></div></header>
 <div id="toast" role="status"></div>
 <main>
 <!-- AUTH -->
@@ -420,6 +420,8 @@ let EV = [];
 const ek = b => isNaN(+b.dataset.e) ? b.dataset.e : +b.dataset.e;
 function groupByLeague(list, live) { const g = {}; list.forEach(e => (g[e.league] ||= []).push(e)); return Object.entries(g).map(([l, a]) => `<div class="grp">${esc(l)}</div>` + a.map(e => row(e, live)).join('')).join(''); }
 let VH = {live: [], upcoming: []};
+const AFR = new Set(['Tanzania','Kenya','Uganda','Rwanda','Burundi','Nigeria','Ghana','Afrika Kusini','South Africa','Misri','Egypt','Morocco','Moroko','Algeria','Tunisia','Senegal','Cameroon','Ivory Coast','DR Congo','Zambia','Zimbabwe','Ethiopia','Sudan','Mali','Angola','Mozambique','Msumbiji']);
+const vok = m => !AFR.has(m.country);
 function renderEvents() {
   const q = ($('#evq').value || '').trim().toLowerCase(), now = new Date(), hit = t => !q || t.toLowerCase().includes(q),
     all = EV.filter(e => hit(e.home + ' ' + e.away + ' ' + e.league)), vf = l => l.filter(m => hit(m.home + ' ' + m.away + ' ' + m.league + ' ' + m.country)),
@@ -431,7 +433,7 @@ function renderEvents() {
 async function loadVHome() {
   if (Date.now() - vTickAt > 60000) { vTickAt = Date.now(); await sb.rpc('v_tick'); }
   const [u, l] = await Promise.all([sb.rpc('v_feed', {p_scope: 'upcoming'}), sb.rpc('v_feed', {p_scope: 'live'})]);
-  VH = {upcoming: (u.data || []).slice(0, 40), live: (l.data || []).slice(0, 40)};
+  VH = {upcoming: (u.data || []).filter(vok).slice(0, 400), live: (l.data || []).filter(vok).slice(0, 400)};
   renderEvents();
 }
 async function loadEvents() {
@@ -593,7 +595,7 @@ function renderVirtual() {
 async function vRefresh(force) {
   if (force || Date.now() - vTickAt > 60000) { vTickAt = Date.now(); await sb.rpc('v_tick'); }
   const {data, error} = await sb.rpc('v_feed', {p_scope: vTab}); if (error) return toast(error.message);
-  VF[vTab] = data || []; renderVirtual();
+  VF[vTab] = (data || []).filter(vok); renderVirtual();
 }
 async function loadVirtual() { refreshBal(); loadSettings(); await vRefresh(true); vTimer = setInterval(() => vRefresh(false), 10000); }
 $$('#vtabs button').forEach(b => b.onclick = () => { vTab = b.dataset.t; vLimit = 40; $$('#vtabs button').forEach(x => x.classList.toggle('on', x === b)); VF[vTab] = []; renderVirtual(); vRefresh(false); });
@@ -1178,6 +1180,112 @@ async function dcRoll() {
 
 $('#plus').onclick = () => show('wallet'); $('#promoList').onclick = e => { if (e.target.closest('.goDep')) show('wallet'); };
 boot();
+</script>
+<script>
+// ===== Lugha / Language (SW <-> EN) =====
+(function () {
+  const D = {
+    'Nyumbani':'Home','Dau zangu':'My bets','Akaunti':'Account','Kasino':'Casino','Zijazo':'Upcoming','Matokeo kamili':'Full time results','Matokeo':'Results',
+    'Ingia Thrillo':'Log in to Thrillo','Ingia kwanza':'Please log in first','Ingia':'Log in','Toka':'Log out','Jisajili':'Sign up','Fungua akaunti':'Create account',
+    'Huna akaunti? Jisajili':"Don't have an account? Sign up",'Una akaunti? Ingia':'Have an account? Log in','Jina kamili':'Full name','Jina':'Name','Nenosiri':'Password',
+    'Namba ya simu ya malipo (M-Pesa, Tigo, Airtel, Halotel)':'Payment phone number (M-Pesa, Tigo, Airtel, Halotel)','Namba ya simu si sahihi (mfano 07xxxxxxxx)':'Invalid phone number (e.g. 07xxxxxxxx)','Namba ya simu':'Phone number','Simu':'Phone',
+    'Tarehe ya kuzaliwa (miaka 18+)':'Date of birth (18+)','Lazima uwe na miaka 18 au zaidi':'You must be 18 or older','Weka email na nenosiri':'Enter email and password',
+    'Umejisajili. Kama haikuingia moja kwa moja, bonyeza Ingia.':"You're signed up. If you weren't logged in automatically, press Log in.",
+    '18+ Cheza kwa kuwajibika. Kasino inaweza kusababisha uraibu na hasara ya kifedha. Usicheze kwa pesa usiyoweza kupoteza.':'18+ Play responsibly. Casino games can cause addiction and financial loss. Never play with money you cannot afford to lose.',
+    '18+ Cheza kwa kuwajibika. Kubeti kunaweza kusababisha uraibu na hasara ya kifedha.':'18+ Play responsibly. Betting can cause addiction and financial loss.',
+    'Cheza kwa kuwajibika. Ni kwa miaka 18+ pekee.':'Play responsibly. 18+ only.',
+    'Mechi za leo':"Today's matches",'Hakuna mechi sasa hivi. Rudi baadaye.':'No matches right now. Check back later.','Hakuna mechi kwenye sehemu hii sasa hivi.':'No matches in this section right now.',
+    'Hakuna mechi za LIVE kwa sasa.':'No LIVE matches right now.','Hakuna mechi wazi.':'No open matches.','Mechi inaendelea. Dau limefungwa.':'Match in progress. Betting is closed.','Dau limefungwa.':'Betting is closed.',
+    'Tafuta nchi, timu au ligi...':'Search country, team or league...','Tafuta timu au ligi...':'Search team or league...','Tafuta Virtual':'Search Virtual','Tafuta mechi':'Search matches','Tafuta mchezaji':'Search player','Tafuta jina, email au simu':'Search name, email or phone',
+    'Ugenini':'Away','Ligi Kuu':'Ligi Kuu','Ligi':'League','Imeisha':'Ended','Imemalizwa':'Finished','Inaanza':'Starting','INAENDELEA':'IN PLAY','Mwisho':'Final',
+    'Magoli ya kipindi cha kwanza':'First half goals','Magoli ya mwisho':'Final goals','Magoli K1':'1st Half Goals','Magoli':'Goals','Kipindi 1':'1st Half','Kipindi 2':'2nd Half','Vipindi':'Halves','Maalum':'Specials','Kuu':'Main',
+    'Nafasi maradufu K1':'1st Half Double Chance','Nafasi maradufu':'Double Chance','Handicap K1':'1st Half Handicap','Goal Line K1':'1st Half Goal Line',
+    'Machaguo ya ziada (si lazima, acha tupu usipoyajua):':'Extra options (optional, leave blank if unsure):','machaguo':'markets',
+    'Hongera! Chaguo hizi hukupa Bonasi ya Ushindi ya':'Congratulations! These selections give you a Win Bonus of','Bonasi ya Ushindi ya':'Win Bonus of','zaidi upate Bonasi ya Ushindi ya':'more to get a Win Bonus of',
+    'Mechi za chini kupata bonasi':'Minimum matches to get bonus','Mechi imeongezwa':'Match added','Mechi':'Matches',
+    'Mkeka wa Virtual hauhifadhiwi kwa namba':"Virtual betslips can't be saved with a code",'Huwezi kuchanganya Virtual na mechi za kawaida. Futa mkeka kwanza.':"You can't mix Virtual with regular matches. Clear the betslip first.",
+    'Mkeka unaruhusu mechi 20 tu':'The betslip allows only 20 matches','Mkeka wa mechi':'Accumulator of','Mkeka wangu wa Thrillo, namba':'My Thrillo betslip, code','Mkeka umewekwa':'Betslip placed','Mkeka wako':'Your betslip','Mkeka':'Betslip',
+    'Namba ya mkeka wako':'Your betslip code','Namba ya mkeka:':'Betslip code:','Namba ya mkeka':'Betslip code','Weka namba ya mkeka':'Enter betslip code','Namba ya kuhifadhi:':'Booking code:','Namba haipo':'Code not found','Namba hii haipo':'This code does not exist',
+    'Imenakiliwa. Isambaze popote.':'Copied. Share it anywhere.','Shiriki mkeka':'Share betslip','Shiriki':'Share','Fungua mkeka':'Open betslip','Fungua na uweke dau lako:':'Open it and place your bet:','. Zingine zimeanza au hazipo tena.':'. Others have started or are no longer available.',
+    'zimepakiwa kwenye mkeka':'loaded into the betslip','Mechi moja imeondolewa (imeanza au haipo)':'One match removed (started or unavailable)',
+    'Odds au upatikanaji umebadilika hivi karibuni':'Odds or availability changed recently','Odds zimebadilika. Bonyeza tena kukubali.':'Odds have changed. Press again to accept.','KUBALI MABADILIKO NA WEKA DAU':'ACCEPT CHANGES AND PLACE BET','Kubali mabadiliko ya odds':'Accept odds changes',
+    'Weka dau kabla ndege haijaanza':'Place your bet before the plane takes off','Weka dau, ndege inaanza':'Place your bet, the plane is taking off','Dau lako limewekwa: TZS':'Your bet is placed: TZS','DAU LIMEWEKWA':'BET PLACED',
+    'Dau la mechi moja':'Single bet','Dau la chini ni TZS':'Minimum stake is TZS','Dau zilizowekwa leo':'Bets placed today','Dau limewekwa':'Bet placed','Dau (TZS)':'Stake (TZS)','Jumla ya dau':'Total stake','WEKA DAU':'PLACE BET','Weka dau':'Place bet','Dau':'Stake',
+    'Malipo ukishinda':'Payout if you win','Malipo:':'Payout:','Ushindi Tarajiwa:':'Potential win:','Bonasi ya Ushindi:':'Win Bonus:','Bonasi':'Bonus','Kodi ya Zuio:':'Withholding tax:','Kodi ya Zuio':'Withholding tax',
+    'Futa Mkeka':'Clear betslip','Futa yote':'Clear all','Futa zote':'Clear all','Futa':'Delete','Ondoa':'Remove','Rudisha':'Undo','Rudia':'Repeat','Funga':'Close','Hifadhi mabadiliko':'Save changes','Hifadhi mipangilio':'Save settings','Hifadhi':'Save','Pakia':'Upload','ANGALIA':'VIEW',
+    'Bado hujaweka dau.':"You haven't placed any bets yet.",'Bado hujacheza.':"You haven't played yet.",'Bado hakuna dau.':'No bets yet.','Umeweka dau':'Bet placed','Inasubiri...':'Pending...','Inasubiri':'Pending','Imerudishwa nusu':'Half refunded','Imerudishwa':'Refunded',
+    'Umeshinda':'You won','Hukushinda. Umepoteza':'No win. You lost','Hukushinda. Jaribu tena':'No win. Try again','Umepoteza':'You lost','Limefutwa':'Deleted','Imehifadhiwa':'Saved','Weka kiasi':'Enter amount','Jaza thamani sahihi':'Enter a valid value','Jaza magoli yote manne':'Fill in all four goals',
+    'Imeshindwa kupakia mfumo. Angalia mtandao wako kisha pakia ukurasa upya.':'Failed to load. Check your connection and reload the page.','Imeshindwa kupakia picha':'Failed to load image','Imeshindwa. Jaribu tena.':'Failed. Try again.','Hitilafu ya mtandao. Jaribu tena.':'Network error. Try again.','Hitilafu, jaribu tena':'Error, try again','Hitilafu:':'Error:','hakuna data':'no data',
+    'Weka pesa':'Deposit','Toa pesa kabla haijaanguka':'Cash out before it crashes','Toa pesa':'Withdraw','TOA PESA':'CASH OUT','Toa TZS':'Withdraw TZS','UMETOA':'CASHED OUT','Umetoa @':'Cashed out @','Salio lote':'Total balance','Salio':'Balance',
+    'Kiwango cha chini cha kutoa ni TZS':'Minimum withdrawal is TZS','Kiwango cha chini cha kuweka ni TZS':'Minimum deposit is TZS','Kiwango cha juu cha kuweka ni TZS':'Maximum deposit is TZS','Kiasi (TZS)':'Amount (TZS)',
+    'Angalia simu yako, weka PIN kuthibitisha':'Check your phone and enter your PIN to confirm','Ombi la kutoa pesa limetumwa':'Withdrawal request sent','Hakuna miamala.':'No transactions.','Miamala':'Transactions','Michezo ya hivi karibuni':'Recent games','Hakuna wachezaji.':'No players.','Wachezaji wote':'All players','Wachezaji':'Players','Bado hakuna dau':'No bets yet',
+    'Kasino: ushindi leo':'Casino: wins today','Kasino: dau leo':'Casino: stakes today','Thrilo 3 zinaleta jackpot hadi 300x':'3 Thrilo symbols bring a jackpot up to 300x','Fungua vito, epuka mabomu':'Reveal gems, avoid the mines','Shinda hadi 35x':'Win up to 35x','Shinda hadi 5x':'Win up to 5x',
+    'Chagua uwezekano wako':'Choose your odds','Chagua uwezekano kisha bonyeza ROLL':'Choose your odds then press ROLL','Chagua dau na idadi ya mabomu':'Choose your stake and number of mines','Idadi ya mabomu':'Number of mines','Fungua kisanduku kuanza':'Open a tile to start',
+    'Weka chips kisha zungusha':'Place chips then spin','Weka chip kwanza':'Place a chip first','Zungusha ushinde hadi 5x':'Spin to win up to 5x','Bonyeza ZUNGUSHA':'Press SPIN','Inazunguka...':'Spinning...','ZUNGUSHA':'SPIN','Uwezekano':'Chance','Kizidisho':'Multiplier','Chini ya':'Under','Juu ya':'Over',
+    'Ndege imeanguka':'Plane crashed','Ndege inapaa...':'Plane is flying...','Ndege':'Crash','Imeanguka @':'Crashed @','Imeanguka':'Crashed','SUBIRI RAUNDI INAYOFUATA':'WAIT FOR NEXT ROUND','RAUNDI INAYOFUATA INAKUJA...':'NEXT ROUND COMING...','Toa kiotomatiki kwa (hiari)':'Auto cash out at (optional)','mfano 2.00':'e.g. 2.00','Inaunganisha...':'Connecting...',
+    'Mechi 1,000 kila siku zinazochezwa na kompyuta (simulation), si mechi halisi. Matokeo yamewekwa kabla na hayabadilishwi.':'1,000 matches daily played by computer (simulation), not real matches. Results are pre-set and cannot be changed.',
+    'Muda wa kuanza':'Start time','Muhtasari wa leo':"Today's summary",'· alijiunga':'· joined','· Ifuatayo':'· Next','· Malipo':'· Payout','Maelezo':'Details','Sababu':'Reason',
+    'Zimepakiwa':'Loaded','Hakuna goli':'No goals','Kipindi cha 1':'1st half','Ona zaidi':'Show more','Zote':'All','Nchi':'Country','Imeisha':'Ended','ya':'of'
+  };
+  delete D['ya'];
+  const LD = {}; Object.keys(D).forEach(k => { const l = k.toLowerCase(); if (!(l in LD) || k !== k.toUpperCase()) LD[l] = D[k]; });
+  const keys = Object.keys(LD).sort((a, b) => b.length - a.length);
+  const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const BIG = new RegExp(keys.map(k => (/^[a-z]/.test(k) ? '(?<![A-Za-z])' : '') + esc(k) + (/[a-z]$/.test(k) ? '(?![A-Za-z])' : '')).join('|'), 'gi');
+  const cache = new Map();
+  function fit(m, t) {
+    if (m.length > 2 && m === m.toUpperCase() && /[A-Z]/.test(m)) return t.toUpperCase();
+    if (m[0] === m[0].toLowerCase() && m[0] !== m[0].toUpperCase() && /^[A-Z][a-z]/.test(t)) return t[0].toLowerCase() + t.slice(1);
+    return t;
+  }
+  function tr(s) {
+    if (!/[A-Za-z]/.test(s)) return s;
+    let c = cache.get(s); if (c !== undefined) return c;
+    const r = s.replace(BIG, m => { const t = LD[m.toLowerCase()]; return t === undefined ? m : fit(m, t); });
+    cache.set(s, r); return r;
+  }
+  let lang = 'sw'; try { lang = localStorage.getItem('thrillo_lang') || 'sw'; } catch (e) {}
+  const origT = new WeakMap(), doneT = new WeakMap(), ATTR = ['placeholder', 'aria-label', 'title', 'alt'];
+  const skip = n => { const p = n.parentNode; return !p || /^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/.test(p.nodeName); };
+  function tNode(n) {
+    if (lang !== 'en' || skip(n)) return; const v = n.nodeValue; if (!v || !v.trim() || doneT.get(n) === v) return;
+    const t = tr(v); origT.set(n, v); if (t !== v) { doneT.set(n, t); n.nodeValue = t; }
+  }
+  function tAttr(el, a) {
+    if (lang !== 'en' || !el.getAttribute) return; const v = el.getAttribute(a); if (!v) return;
+    el._i = el._i || {}; if (el._i[a] && el._i[a].d === v) return; const t = tr(v); el._i[a] = {o: v, d: t}; if (t !== v) el.setAttribute(a, t);
+  }
+  function walk(root) {
+    if (root.nodeType === 3) return tNode(root);
+    if (root.nodeType !== 1) return;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) tNode(n);
+    ATTR.forEach(a => { if (root.hasAttribute && root.hasAttribute(a)) tAttr(root, a); root.querySelectorAll('[' + a + ']').forEach(e => tAttr(e, a)); });
+  }
+  function restore() {
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
+    while ((n = w.nextNode())) { if (origT.has(n) && doneT.get(n) === n.nodeValue) n.nodeValue = origT.get(n); doneT.delete(n); }
+    document.querySelectorAll('*').forEach(e => { if (e._i) { for (const a in e._i) if (e.getAttribute(a) === e._i[a].d) e.setAttribute(a, e._i[a].o); e._i = null; } });
+  }
+  const mo = new MutationObserver(ms => {
+    if (lang !== 'en') return;
+    for (const m of ms) {
+      if (m.type === 'childList') m.addedNodes.forEach(walk);
+      else if (m.type === 'characterData') tNode(m.target);
+      else if (m.type === 'attributes') tAttr(m.target, m.attributeName);
+    }
+  });
+  mo.observe(document.body, {childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTR});
+  const oc = window.confirm.bind(window), oa = window.alert.bind(window);
+  window.confirm = m => oc(lang === 'en' ? tr(String(m)) : m); window.alert = m => oa(lang === 'en' ? tr(String(m)) : m);
+  const btn = document.getElementById('langBtn');
+  function apply(l, first) {
+    lang = l; document.documentElement.lang = l; try { localStorage.setItem('thrillo_lang', l); } catch (e) {}
+    if (btn) { btn.textContent = l === 'en' ? 'SW' : 'EN'; btn.setAttribute('aria-label', l === 'en' ? 'Badilisha kuwa Kiswahili' : 'Switch to English'); }
+    if (l === 'en') walk(document.body); else if (!first) restore();
+  }
+  if (btn) btn.onclick = () => apply(lang === 'en' ? 'sw' : 'en');
+  apply(lang, true);
+})();
 </script>
 </body>
 </html>
