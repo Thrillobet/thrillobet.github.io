@@ -432,6 +432,7 @@ $('#logo').onclick = () => {
 
 // ---- navigation
 function show(v) {
+  if (v === 'admin' && !profile?.is_admin) return;
   clearInterval(vTimer); casinoStop(); document.body.classList.toggle('incasino', v === 'casino');
   ['matches','live','virtual','casino','bets','wallet','hist','tx','admin'].forEach(x => $('#v-' + x).classList.toggle('hide', x !== v)); scrollTo(0, 0);
   $$('nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
@@ -445,7 +446,7 @@ $$('nav button').forEach(b => b.onclick = () => show(b.dataset.v));
 const openDr = () => { $('#drName').textContent = profile?.full_name || user?.email || ''; $('#drBal').textContent = $('#balTxt').textContent; $('#drAdmin').classList.toggle('hide', !profile?.is_admin); $('#drawer').classList.remove('hide'); document.body.style.overflow = 'hidden'; };
 const closeDr = () => { $('#drawer').classList.add('hide'); document.body.style.overflow = ''; };
 $('#menuBtn').onclick = openDr; $('#drBg').onclick = closeDr;
-$('#drawer').onclick = e => { const b = e.target.closest('[data-go]'); if (!b) return; const g = b.dataset.go; closeDr(); if (g === 'close') return; if (g === 'lang') $('#langBtn').click(); else if (g === 'out') sb.auth.signOut(); else if (g === 'rg') toast('18+ Cheza kwa kuwajibika. Usicheze kwa pesa usiyoweza kupoteza.'); else show(g); };
+$('#drawer').onclick = e => { const b = e.target.closest('[data-go]'); if (!b) return; const g = b.dataset.go; closeDr(); if (g === 'close') return; if (g === 'admin' && !profile?.is_admin) return; if (g === 'lang') $('#langBtn').click(); else if (g === 'out') sb.auth.signOut(); else if (g === 'rg') toast('18+ Cheza kwa kuwajibika. Usicheze kwa pesa usiyoweza kupoteza.'); else show(g); };
 async function boot() {
   const {data} = await sb.auth.getSession(); user = data.session?.user || null; await render();
   sb.auth.onAuthStateChange((_, s) => { setTimeout(() => { user = s?.user || null; render(); }, 0); });
