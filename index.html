@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thrillo</title>
+<title>Thrillo - Beti mechi, Live na Kasino</title>
+<meta name="description" content="Chagua mechi, weka mkeka na ufuatilie matokeo. Thrillo: dau za mpira, Virtual na Kasino. 18+ pekee.">
+<meta name="theme-color" content="#0e0a1a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -162,14 +164,69 @@ body.incasino .slipbar{display:none}
 .jp{display:none;text-align:center;font-weight:800;font-size:30px;color:var(--gold);text-shadow:0 0 14px #ff3d71;animation:pop .5s;margin:6px 0}.jp.on{display:block}
 .ptab{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 12px}.ptab div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 2px;text-align:center;font-size:12px;color:var(--gold);font-weight:800;line-height:1.1}.ptab div span{display:block;font-size:20px;line-height:1.2}
 
+
+/* ===== Thrillo v2 look ===== */
+:root{--bg:#0e0a1a;--card:#19122e;--line:#2b2150;--hot:#ff2e63;--gold:#ffc633;--ok:#2ee59d}
+body{background:radial-gradient(900px 420px at 85% -80px,rgba(123,47,247,.28),transparent 70%),radial-gradient(700px 360px at -10% 0,rgba(255,46,99,.14),transparent 70%),var(--bg);background-attachment:fixed}
+header{background:rgba(14,10,26,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.logo{font-size:28px;background:linear-gradient(90deg,#fff,#ffd6e2);-webkit-background-clip:text;background-clip:text;color:transparent}.logo i{color:var(--hot);-webkit-text-fill-color:var(--hot)}
+.bal{background:linear-gradient(135deg,#241a45,#19122e);border-color:#3b2d6b}
+.btn{background:linear-gradient(135deg,#ff2e63,#d6246e);box-shadow:0 6px 18px rgba(255,46,99,.32)}.btn.alt{background:var(--card);box-shadow:none}
+.ev{background:linear-gradient(180deg,#1d1535,#17102b);border-color:var(--line)}
+.grp{position:sticky;top:61px;z-index:3;margin:14px 0 8px;padding:7px 12px;border-radius:10px;background:#241a45;border-left:3px solid var(--hot);font-weight:800;font-size:13px;color:#e9e1ff}
+.odd{background:#120c24;font-variant-numeric:tabular-nums}.mrow .odd b{color:var(--gold)}
+.odd.on{background:linear-gradient(135deg,#ff2e63,#d6246e);box-shadow:0 0 14px rgba(255,46,99,.5)}.odd.on b{color:#fff}
+nav{background:rgba(25,18,46,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button.on{box-shadow:inset 0 2px 0 var(--hot);background:linear-gradient(180deg,rgba(255,46,99,.14),transparent)}
+.slipbar{box-shadow:0 -10px 30px rgba(0,0,0,.5)}
+input,select{background:#120c24}input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.bnc{border-radius:18px;box-shadow:0 10px 30px rgba(123,47,247,.25)}
+/* guest home */
+#gbar{display:none;gap:8px;margin-left:8px}body.guest #gbar{display:flex}
+#gbar .btn{width:auto;padding:8px 13px;font-size:13px}
+.hero{display:none;position:relative;overflow:hidden;border-radius:22px;padding:26px 20px 22px;margin-bottom:16px;background:linear-gradient(135deg,#2a1260 0%,#6a1fd0 45%,#ff2e63 120%);box-shadow:0 16px 40px rgba(106,31,208,.35)}
+body.guest .hero{display:block}
+.hero:before{content:"";position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;border:34px solid rgba(255,198,51,.22)}
+.hero h1{position:relative;margin:0 0 8px;font-size:34px;line-height:1.05;letter-spacing:-1.5px;font-weight:800;max-width:11em}
+.hero p{position:relative;margin:0 0 16px;color:#efe7ff;max-width:28em}
+.hero .cta{position:relative;display:flex;gap:10px;flex-wrap:wrap}.hero .cta .btn{width:auto;padding:13px 22px}.hero .cta .btn.alt{background:rgba(14,10,26,.45);border-color:rgba(255,255,255,.3)}
+.hero ul{position:relative;list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0}.hero li{background:rgba(14,10,26,.45);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+body.guest .slipbar{bottom:0}body.guest{padding-bottom:20px}body.guest.hasSlip main{padding-bottom:120px}
+/* auth as sheet */
+#auth{position:fixed;left:0;right:0;bottom:0;max-width:440px;margin:0 auto;z-index:40;background:var(--bg);border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom,0px));box-shadow:0 0 0 100vmax rgba(0,0,0,.7);max-height:92vh;overflow:auto}
+#authX{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--mu);font-size:26px;line-height:1;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* ===== Thrillo v3 ===== */
+:root{--bg:#0a0615;--card:#171029;--line:#2a2048}
+.hero{padding:22px 18px;background:radial-gradient(420px 260px at 100% 0,rgba(255,198,51,.28),transparent 70%),linear-gradient(135deg,#1c0b4a 0%,#5a1bc4 55%,#e0245e 130%);border:1px solid rgba(255,255,255,.12)}
+.hero:before{display:none}.hero h1{font-size:36px;letter-spacing:-1.8px}
+.hero .mock{position:relative;margin:18px 0 0 auto;width:min(270px,88%);transform:rotate(-2.5deg);background:#fff;color:#15101f;border-radius:16px;padding:12px 14px;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.mock small{display:block;color:#6b5f86;font-weight:600;margin-bottom:6px}.mock div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed #d8d0ea;font-size:14px}.mock div b{color:#d6246e}.mock .tt{border:0;border-top:2px solid #15101f;margin-top:4px;font-weight:800}.mock .tt b{font-size:20px}
+.cr{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:800 10px/1 "Bricolage Grotesque",sans-serif;font-style:normal;color:#fff;background:hsl(var(--h) 55% 38%);border:1.5px solid hsl(var(--h) 70% 62%)}
+.tm div{display:flex;align-items:center;gap:9px}.tm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ev{padding:12px;border-radius:14px;border:1px solid var(--line)}.mrow{margin-top:10px}.tm{font-size:15px}.tm div{margin:6px 0}
+.mrow .odd{width:62px;height:42px;padding:0;border-radius:10px;border:1px solid #3a2d66;background:#0f0a20;display:grid;place-items:center}.mrow .odd b{font-size:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;position:sticky;top:60px;z-index:4;background:linear-gradient(var(--bg) 85%,transparent);scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mu);font:inherit;font-weight:600;font-size:14px;cursor:pointer}.chip.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.grp{top:106px}
+.fh{font-weight:800;font-size:20px;letter-spacing:-.5px;margin:6px 0 10px}
+.fs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px 12px;padding:0 16px 4px;scrollbar-width:none}.fs::-webkit-scrollbar{display:none}
+.fc{flex:0 0 78%;max-width:300px;scroll-snap-align:start;background:linear-gradient(160deg,#2a1462,#171029 70%);border:1px solid #3a2d66;border-radius:16px;padding:14px}
+.ft{display:flex;align-items:center;gap:9px;margin:8px 0}.ft b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fc .odds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.fc .odd{height:48px;padding:0;display:grid;place-items:center;border-radius:12px}.fc .odd small{display:none}.fc .odd b{font-size:18px}
+/* ===== simplify ===== */
+body.guest .loadc{display:none}
+.bnc{min-height:112px;border-radius:16px}.bnc b{font-size:19px}.bnc p{margin:2px 0 8px}.bsvg{width:34%}
+#v-matches h2{font-size:18px;margin:6px 0 10px}
 </style>
 </head>
 <body>
-<header><div class="logo" id="logo">Thrill<i>o</i></div><button class="lang" id="langBtn" type="button" aria-label="Switch to English">EN</button><div class="bal hide" id="bal"><span id="balTxt"></span><button class="plus" id="plus" aria-label="Weka pesa">+</button></div></header>
+<header><div class="logo" id="logo">Thrill<i>o</i></div><div id="gbar"><button class="btn alt" id="gLogin" type="button">Ingia</button><button class="btn" id="gSignup" type="button">Jisajili</button></div><button class="lang" id="langBtn" type="button" aria-label="Switch to English">EN</button><div class="bal hide" id="bal"><span id="balTxt"></span><button class="plus" id="plus" aria-label="Weka pesa">+</button></div></header>
 <div id="toast" role="status"></div>
 <main>
 <!-- AUTH -->
-<section id="auth">
+<section id="auth" class="hide"><button id="authX" type="button" aria-label="Funga">&times;</button>
   <h2 id="authTitle">Ingia Thrillo</h2>
   <div id="signupOnly" class="hide">
     <label for="fn">Jina kamili</label><input id="fn" autocomplete="name">
@@ -186,8 +243,9 @@ body.incasino .slipbar{display:none}
 
 <!-- MATCHES -->
 <section id="v-matches" class="hide">
-  <div class="bn" id="promoList"></div>
+    <div class="bn" id="promoList"></div>
   <div class="loadc"><input id="codeIn" placeholder="Namba ya mkeka (mfano K7M2QA)" maxlength="8" autocapitalize="characters" aria-label="Namba ya mkeka"><button class="btn alt" id="codeGo" style="width:auto;padding:10px 16px">Pakia</button></div>
+  <div class="chips" id="chips"></div>
   <input id="evq" placeholder="Tafuta timu au ligi..." aria-label="Tafuta mechi"><h2>Mechi za leo</h2><div class="colh"><span>1</span><span>X</span><span>2</span></div><div id="events"></div>
   <p class="disc">18+ Cheza kwa kuwajibika. Kubeti kunaweza kusababisha uraibu na hasara ya kifedha.</p>
 </section>
@@ -308,6 +366,7 @@ const SB_URL = 'https://wvqccspwixcxxjitngmo.supabase.co', SB_KEY = 'sb_publisha
 if (!window.supabase) { document.querySelector('main').innerHTML = '<p style="color:var(--hot);font-weight:600">Imeshindwa kupakia mfumo. Angalia mtandao wako kisha pakia ukurasa upya.</p>'; throw new Error('supabase not loaded'); }
 const sb = supabase.createClient(SB_URL, SB_KEY);
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const crest = n => { n = String(n); let h = 0; for (const c of n) h = (h * 31 + c.charCodeAt(0)) % 360; const w = n.trim().split(/\s+/), t = (w.length > 1 ? w[0][0] + w[1][0] : n.slice(0, 2)).toUpperCase(); return `<i class="cr" style="--h:${h}">${esc(t)}</i>`; };
 const fmt = n => Number(n).toLocaleString('en-US', {maximumFractionDigits: 2});
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let user = null, profile = null, slip = null, signup = false, taps = 0, tapTimer;
@@ -319,6 +378,10 @@ function toast(m) { const t = $('#toast'); t.textContent = m; t.style.display = 
 async function rpc(fn, args) { const {error} = await sb.rpc(fn, args); if (error) { toast(error.message); return false; } return true; }
 
 // ---- auth
+function openAuth(wantSignup) { if (signup !== !!wantSignup) $('#swap').click(); authMsg(''); $('#auth').classList.remove('hide'); setTimeout(() => $('#em').focus(), 50); }
+function closeAuth() { $('#auth').classList.add('hide'); }
+$('#authX').onclick = closeAuth; addEventListener('keydown', e => { if (e.key === 'Escape') closeAuth(); });
+$('#gLogin').onclick = () => openAuth(false); $('#gSignup').onclick = () => openAuth(true);
 $('#swap').onclick = e => { e.preventDefault(); signup = !signup; $('#signupOnly').classList.toggle('hide', !signup);
   $('#authTitle').textContent = signup ? 'Fungua akaunti' : 'Ingia Thrillo'; $('#authBtn').textContent = signup ? 'Jisajili' : 'Ingia';
   $('#swap').textContent = signup ? 'Una akaunti? Ingia' : 'Huna akaunti? Jisajili'; };
@@ -368,13 +431,13 @@ async function boot() {
 async function render() { try { await render2(); } catch (e) { showErr('render: ' + (e.message || e)); } }
 async function render2() {
   const on = !!user;
-  $('#auth').classList.toggle('hide', on); $('#nav').classList.toggle('hide', !on); $('#bal').classList.toggle('hide', !on);
-  if (!on) { profile = null; clearInterval(vTimer); casinoStop(); ['matches','live','virtual','casino','bets','wallet','admin'].forEach(x => $('#v-' + x).classList.add('hide')); $('#slipBar').classList.add('hide'); return; }
+  document.body.classList.toggle('guest', !on); closeAuth(); $('#nav').classList.toggle('hide', !on); $('#bal').classList.toggle('hide', !on);
+  if (!on) { profile = null; clearInterval(vTimer); casinoStop(); show('matches'); return; }
   ({data: profile} = await sb.from('profiles').select('*').eq('id', user.id).single());
   show('matches');
   if (pendingCode) { const c = pendingCode; pendingCode = null; history.replaceState(null, '', location.pathname); loadCode(c); }
 }
-async function refreshBal() { const {data} = await sb.from('wallets').select('balance').eq('user_id', user.id).single(); const t = 'TZS ' + fmt(data?.balance ?? 0); $('#balTxt').textContent = t; $('#balBig').textContent = t; }
+async function refreshBal() { if (!user) return; const {data} = await sb.from('wallets').select('balance').eq('user_id', user.id).single(); const t = 'TZS ' + fmt(data?.balance ?? 0); $('#balTxt').textContent = t; $('#balBig').textContent = t; }
 
 // ---- matches + slip (picha 1 = dau la mechi moja, 2 au zaidi = mkeka)
 let picks = [];
@@ -404,7 +467,7 @@ const row = (e, live) => {
   const more = e.markets ? moreHtml(e) : '';
   const when = new Date(e.starts_at).toLocaleString('sw-TZ', {dateStyle: 'medium', timeStyle: 'short'});
   return `<div class="ev"><div class="meta" style="display:flex;justify-content:space-between;gap:8px"><span>${live ? '<span class="live">● LIVE</span> · ' : ''}${esc(e.league)}</span><span>${when}</span></div>
-    <div class="mrow"><div class="tm"><div>${esc(e.home)}</div><div>${esc(e.away)}</div></div>
+    <div class="mrow"><div class="tm"><div>${crest(e.home)}<span>${esc(e.home)}</span></div><div>${crest(e.away)}<span>${esc(e.away)}</span></div></div>
     ${live ? `<div class="score"><div>${e.home_goals ?? '-'}</div><div>${e.away_goals ?? '-'}</div></div>` : `<div class="odds">${mw ? ['home','draw','away'].map(p => BTN(e, 'mw|' + p, mw[p], TR[p])).join('') : ''}</div>`}</div>
     ${live ? '<p class="note" style="margin:6px 0 0">Mechi inaendelea. Dau limefungwa.</p>' : (e.markets ? (more ? `<details><summary>+${n} machaguo</summary>${more}</details>` : '') : (mw ? `<details data-lz="${e.id}"><summary>Machaguo zaidi</summary><div class="lzb"><p class="note">Inapakia...</p></div></details>` : ''))}</div>`;
 };
@@ -455,9 +518,16 @@ async function loadEvents() {
   EV = data || []; EVDBG = '';
   if (error) EVDBG = ' (Hitilafu ya database: ' + error.message + ')';
   else if (!EV.length) { const c = await sb.from('events').select('id', {count: 'exact', head: true}); EVDBG = ' (Mechi kwenye database: ' + (c.count ?? '?') + ', zilizo wazi na zijazo: 0. Angalia safu status = open na starts_at.)'; }
-  renderEvents();
+  renderEvents(); extras();
   loadVHome(); vTimer = setInterval(() => { if (!$('#v-live').classList.contains('hide')) loadVHome(); }, 15000);
 }
+function extras() {
+  const up = EV.filter(e => e.mw?.o && new Date(e.starts_at) > Date.now()).slice(0, 6), tm = e => new Date(e.starts_at).toLocaleTimeString('sw-TZ', {timeStyle: 'short'});
+  const c = {}; EV.forEach(e => c[e.league] = (c[e.league] || 0) + 1);
+  $('#chips').innerHTML = ['Zote', ...Object.keys(c).sort((a, b) => c[b] - c[a]).slice(0, 10)].map((l, i) => `<button class="chip${i ? '' : ' on'}" data-l="${i ? esc(l) : ''}">${esc(l)}</button>`).join('');
+  bindOdds(); paint();
+}
+$('#chips').onclick = ev => { const b = ev.target.closest('.chip'); if (!b) return; $$('.chip').forEach(x => x.classList.toggle('on', x === b)); $('#evq').value = b.dataset.l; EVMAX = 80; renderEvents(); };
 $('#evq').oninput = () => { EVMAX = 80; renderEvents(); };
 function bindOdds() {
   $$('.odd').forEach(b => b.onclick = () => {
@@ -542,6 +612,7 @@ async function syncOdds() {
   return changed;
 }
 $('#placeBtn').onclick = async () => {
+  if (!user) { closeSheet(); openAuth(true); return toast('Jisajili au ingia kuweka dau'); }
   const s = +$('#stake').value; if (!picks.length || s < ST.min_bet) return toast(`Dau la chini ni TZS ${fmt(ST.min_bet)}`);
   const btn = $('#placeBtn'); btn.disabled = true;
   try {
@@ -1194,7 +1265,7 @@ async function dcRoll() {
   }
 }
 
-$('#plus').onclick = () => show('wallet'); $('#promoList').onclick = e => { if (e.target.closest('.goDep')) show('wallet'); };
+$('#plus').onclick = () => show('wallet'); $('#promoList').onclick = e => { if (e.target.closest('.goDep')) user ? show('wallet') : openAuth(true); };
 boot();
 </script>
 <script>
@@ -1241,7 +1312,7 @@ boot();
     'Ndege imeanguka':'Plane crashed','Ndege inapaa...':'Plane is flying...','Ndege':'Crash','Imeanguka @':'Crashed @','Imeanguka':'Crashed','SUBIRI RAUNDI INAYOFUATA':'WAIT FOR NEXT ROUND','RAUNDI INAYOFUATA INAKUJA...':'NEXT ROUND COMING...','Toa kiotomatiki kwa (hiari)':'Auto cash out at (optional)','mfano 2.00':'e.g. 2.00','Inaunganisha...':'Connecting...',
     'Mechi 1,000 kila siku zinazochezwa na kompyuta (simulation), si mechi halisi. Matokeo yamewekwa kabla na hayabadilishwi.':'1,000 matches daily played by computer (simulation), not real matches. Results are pre-set and cannot be changed.',
     'Muda wa kuanza':'Start time','Muhtasari wa leo':"Today's summary",'· alijiunga':'· joined','· Ifuatayo':'· Next','· Malipo':'· Payout','Maelezo':'Details','Sababu':'Reason',
-    'Zimepakiwa':'Loaded','Hakuna goli':'No goals','Kipindi cha 1':'1st half','Ona zaidi':'Show more','Zote':'All','Nchi':'Country','Imeisha':'Ended','ya':'of'
+    'Zimepakiwa':'Loaded','Hakuna goli':'No goals','Kipindi cha 1':'1st half','Ona zaidi':'Show more','Zote':'All','Jisajili bure':'Sign up free','Nina akaunti':'I have an account','Mechi zote. Odds zako. Dau lako.':'Every match. Your odds. Your stake.','Chagua mechi, weka mkeka na ufuatilie matokeo, yote kwenye simu yako.':'Pick matches, build your slip and track results, all on your phone.','Weka na toa pesa kwa simu':'Deposit and withdraw by phone','Bonasi ya mkeka':'Accumulator bonus','Virtual na Kasino':'Virtual and Casino','Jisajili au ingia kuweka dau':'Sign up or log in to place a bet','Nchi':'Country','Imeisha':'Ended','ya':'of'
   };
   delete D['ya'];
   const LD = {}; Object.keys(D).forEach(k => { const l = k.toLowerCase(); if (!(l in LD) || k !== k.toUpperCase()) LD[l] = D[k]; });
