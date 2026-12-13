@@ -397,15 +397,16 @@ function mkt(e, k, m) {
   else if (lines) keys.sort((a, b) => Math.abs(parseFloat(a.split('|')[1])) - Math.abs(parseFloat(b.split('|')[1])) || rank(a) - rank(b));
   return `<div class="meta" style="margin:12px 0 6px">${esc(m.n)}</div><div style="display:grid;gap:6px;grid-template-columns:repeat(${lines ? 2 : 3},1fr)">${keys.map(x => BTN(e, k + '|' + x, m.o[x], esc(pl(k + '|' + x).split(' · ')[1]))).join('')}</div>`;
 }
+const moreHtml = e => { const M = e.markets || {}; return Object.entries(GT).map(([g, t]) => { const h = ORDER.filter(k => M[k]?.g === g).map(k => mkt(e, k, M[k])).join(''); return h ? `<div style="margin-top:16px;font-weight:800;color:var(--hot)">${t}</div>${h}` : ''; }).join(''); };
 const row = (e, live) => {
-  const M = e.markets || {}, mw = M.mw?.o;
+  const M = e.markets || {}, mw = e.mw?.o ?? M.mw?.o;
   const n = Object.entries(M).reduce((a, [k, m]) => a + (k === 'mw' ? 0 : Object.keys(m.o).length), 0);
-  const more = Object.entries(GT).map(([g, t]) => { const h = ORDER.filter(k => M[k]?.g === g).map(k => mkt(e, k, M[k])).join(''); return h ? `<div style="margin-top:16px;font-weight:800;color:var(--hot)">${t}</div>${h}` : ''; }).join('');
+  const more = e.markets ? moreHtml(e) : '';
   const when = new Date(e.starts_at).toLocaleString('sw-TZ', {dateStyle: 'medium', timeStyle: 'short'});
   return `<div class="ev"><div class="meta" style="display:flex;justify-content:space-between;gap:8px"><span>${live ? '<span class="live">● LIVE</span> · ' : ''}${esc(e.league)}</span><span>${when}</span></div>
     <div class="mrow"><div class="tm"><div>${esc(e.home)}</div><div>${esc(e.away)}</div></div>
     ${live ? `<div class="score"><div>${e.home_goals ?? '-'}</div><div>${e.away_goals ?? '-'}</div></div>` : `<div class="odds">${mw ? ['home','draw','away'].map(p => BTN(e, 'mw|' + p, mw[p], TR[p])).join('') : ''}</div>`}</div>
-    ${live ? '<p class="note" style="margin:6px 0 0">Mechi inaendelea. Dau limefungwa.</p>' : (more ? `<details><summary>+${n} machaguo</summary>${more}</details>` : '')}</div>`;
+    ${live ? '<p class="note" style="margin:6px 0 0">Mechi inaendelea. Dau limefungwa.</p>' : (e.markets ? (more ? `<details><summary>+${n} machaguo</summary>${more}</details>` : '') : (mw ? `<details data-lz="${e.id}"><summary>Machaguo zaidi</summary><div class="lzb"><p class="note">Inapakia...</p></div></details>` : ''))}</div>`;
 };
 const SVG_WIN = `<svg class="bsvg" viewBox="0 0 160 120" aria-hidden="true"><g fill="#ffb800"><path d="M62 30h36v22a18 18 0 0 1-36 0z"/><rect x="74" y="68" width="12" height="14"/><rect x="62" y="82" width="36" height="8" rx="3"/></g><path d="M62 36H50a8 12 0 0 0 12 18M98 36h12a8 12 0 0 1-12 18" fill="none" stroke="#ffb800" stroke-width="4"/><g stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"><circle cx="22" cy="46" r="7" fill="#fff"/><path d="M22 54v22M22 60l-12-16M22 60l12-16M22 76l-8 18M22 76l8 18"/><circle cx="138" cy="46" r="7" fill="#fff"/><path d="M138 54v22M138 60l-12-16M138 60l12-16M138 76l-8 18M138 76l8 18"/></g><g><circle cx="46" cy="18" r="3" fill="#ff3d71"/><circle cx="116" cy="14" r="3" fill="#3ddc97"/><circle cx="84" cy="10" r="3" fill="#fff"/><circle cx="30" cy="100" r="3" fill="#ffb800"/><circle cx="130" cy="104" r="3" fill="#ff3d71"/></g></svg>`;
 function bannerHtml(b) {
@@ -416,7 +417,18 @@ async function loadBanners() {
   const {data} = await sb.from('banners').select('*').eq('active', true).order('sort');
   $('#promoList').innerHTML = (data?.length ? data : [null]).map(bannerHtml).join('');
 }
-let EV = [];
+let EV = [], EVMAX = 80;
+// machaguo mengine hupakuliwa mechi ikifunguliwa tu (inaokoa data na kasi)
+document.addEventListener('toggle', async ev => {
+  const d = ev.target; if (!d.dataset || !d.dataset.lz || !d.open || d.dataset.done) return;
+  d.dataset.done = '1'; const id = ek({dataset: {e: d.dataset.lz}}), box = d.querySelector('.lzb');
+  const {data, error} = await sb.from('events').select('markets').eq('id', id).single();
+  if (error || !data) { d.dataset.done = ''; box.innerHTML = '<p class="note">Imeshindwa kupakia. Jaribu tena.</p>'; return; }
+  const e = EV.find(x => x.id === id); if (e) e.markets = data.markets;
+  box.innerHTML = moreHtml({id, home: e?.home || '', away: e?.away || '', markets: data.markets}) || '<p class="note">Hakuna machaguo mengine.</p>';
+  bindOdds(); paint();
+}, true);
+document.addEventListener('click', ev => { if (ev.target.closest('.evmore')) { EVMAX += 80; renderEvents(); } });
 const ek = b => isNaN(+b.dataset.e) ? b.dataset.e : +b.dataset.e;
 function groupByLeague(list, live) { const g = {}; list.forEach(e => (g[e.league] ||= []).push(e)); return Object.entries(g).map(([l, a]) => `<div class="grp">${esc(l)}</div>` + a.map(e => row(e, live)).join('')).join(''); }
 let VH = {live: [], upcoming: []}, EVDBG = '';
@@ -426,7 +438,7 @@ const vok = m => !HIDE_AFR || !AFR.has(m.country);
 function renderEvents() {
   const q = ($('#evq').value || '').trim().toLowerCase(), now = new Date(), hit = t => !q || t.toLowerCase().includes(q),
     all = EV.filter(e => hit(e.home + ' ' + e.away + ' ' + e.league)), vf = l => l.filter(m => hit(m.home + ' ' + m.away + ' ' + m.league + ' ' + m.country)),
-    mix = (r, v, rl, vt) => { const vv = vf(v); return r.map(e => row(e, rl)).join('') + (vv.length ? '<div class="grp">&#9889; Virtual</div>' + vv.map(m => vrow(m, vt)).join('') : ''); };
+    mix = (r, v, rl, vt) => { const vv = vf(v); return r.slice(0, EVMAX).map(e => row(e, rl)).join('') + (r.length > EVMAX ? `<button class="btn evmore" style="margin:12px 0">Ona mechi zaidi (${r.length - EVMAX})</button>` : '') + (vv.length ? '<div class="grp">&#9889; Virtual</div>' + vv.map(m => vrow(m, vt)).join('') : ''); };
   $('#events').innerHTML = mix(all.filter(e => new Date(e.starts_at) > now), VH.upcoming, false, 'upcoming') || '<p class="note">Hakuna mechi sasa hivi. Rudi baadaye.' + EVDBG + '</p>';
   $('#liveList').innerHTML = mix(all.filter(e => new Date(e.starts_at) <= now), VH.live, true, 'live') || '<p class="note">Hakuna mechi za LIVE kwa sasa.</p>';
   bindOdds(); paint();
@@ -439,14 +451,14 @@ async function loadVHome() {
 }
 async function loadEvents() {
   refreshBal(); loadBanners(); loadSettings();
-  const {data, error} = await sb.from('events').select('*').eq('status', 'open').gt('starts_at', new Date(Date.now() - 3 * 3600e3).toISOString()).order('starts_at');
+  const {data, error} = await sb.from('events').select('id,league,home,away,starts_at,status,home_goals,away_goals,mw:markets->mw').eq('status', 'open').gt('starts_at', new Date(Date.now() - 3 * 3600e3).toISOString()).order('starts_at');
   EV = data || []; EVDBG = '';
   if (error) EVDBG = ' (Hitilafu ya database: ' + error.message + ')';
   else if (!EV.length) { const c = await sb.from('events').select('id', {count: 'exact', head: true}); EVDBG = ' (Mechi kwenye database: ' + (c.count ?? '?') + ', zilizo wazi na zijazo: 0. Angalia safu status = open na starts_at.)'; }
   renderEvents();
   loadVHome(); vTimer = setInterval(() => { if (!$('#v-live').classList.contains('hide')) loadVHome(); }, 15000);
 }
-$('#evq').oninput = renderEvents;
+$('#evq').oninput = () => { EVMAX = 80; renderEvents(); };
 function bindOdds() {
   $$('.odd').forEach(b => b.onclick = () => {
     const e = ek(b), p = b.dataset.p, v = !!b.dataset.v, i = picks.findIndex(x => x.e === e);
@@ -736,7 +748,7 @@ async function loadAudit() { const {data: a} = await sb.from('audit_log').select
   $('#audit').innerHTML = a?.map(x => `<div class="row"><span>${esc(x.action)}</span><span class="meta">${new Date(x.created_at).toLocaleString('sw-TZ')}</span></div>`).join('') || ''; }
 async function loadAdmin() {
   loadAdminStats(); loadSettingsAdmin(); loadPlayers(); loadBannersAdmin();
-  const {data} = await sb.from('events').select('*').eq('status', 'open').order('starts_at');
+  const {data} = await sb.from('events').select('id,home,away,league,starts_at').eq('status', 'open').lt('starts_at', new Date().toISOString()).order('starts_at').limit(100);
   $('#openEvs').innerHTML = data?.map(e => `<div class="ev"><div class="teams">${esc(e.home)} vs ${esc(e.away)}</div>
     <div class="meta">Magoli ya mwisho (dakika 90)</div><div class="grid2"><input type="number" min="0" inputmode="numeric" placeholder="${esc(e.home)}" aria-label="Magoli ya mwisho ${esc(e.home)}" id="hg${e.id}"><input type="number" min="0" inputmode="numeric" placeholder="${esc(e.away)}" aria-label="Magoli ya mwisho ${esc(e.away)}" id="ag${e.id}"></div>
     <div class="meta">Magoli ya kipindi cha kwanza</div><div class="grid2"><input type="number" min="0" inputmode="numeric" placeholder="${esc(e.home)}" aria-label="Kipindi 1 ${esc(e.home)}" id="hh${e.id}"><input type="number" min="0" inputmode="numeric" placeholder="${esc(e.away)}" aria-label="Kipindi 1 ${esc(e.away)}" id="ha${e.id}"></div>
