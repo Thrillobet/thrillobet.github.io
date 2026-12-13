@@ -358,7 +358,7 @@ nav button[data-v="wallet"]{display:none}
 
 <div id="drawer" class="hide"><div id="drBg"></div><aside><div class="dh"><div><b id="drName"></b><small>Salio</small><strong id="drBal"></strong></div><button type="button" data-go="close" aria-label="Funga">&times;</button></div>
 <div class="dg">Akaunti</div><button data-go="wallet">Weka pesa</button><button data-go="wallet">Toa pesa</button><button data-go="tx">Miamala</button>
-<div class="dg">Michezo</div><button data-go="bets">Dau zangu</button><button data-go="hist">Historia ya kasino</button><button data-go="live">Live</button><button data-go="virtual">Virtual</button><button data-go="casino">Kasino</button><button id="drAdmin" class="hide" data-go="admin">Admin</button>
+<div class="dg">Michezo</div><button data-go="bets">Dau zangu</button><button data-go="hist">Historia ya kasino</button><button data-go="live">Live</button><button data-go="virtual">Virtual</button><button data-go="casino">Kasino</button>
 <div class="dg">Mengine</div><button data-go="lang">Lugha: Kiswahili / English</button><button data-go="rg">Cheza kwa kuwajibika</button><button data-go="out" class="dout">Toka</button></aside></div>
 <nav id="nav" class="hide">
   <button data-v="matches" class="on"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/></svg><span>Nyumbani</span></button>
@@ -443,7 +443,7 @@ $$('nav button').forEach(b => b.onclick = () => show(b.dataset.v));
 
 
 // ---- drawer menu
-const openDr = () => { $('#drName').textContent = profile?.full_name || user?.email || ''; $('#drBal').textContent = $('#balTxt').textContent; $('#drAdmin').classList.toggle('hide', !profile?.is_admin); $('#drawer').classList.remove('hide'); document.body.style.overflow = 'hidden'; };
+const openDr = () => { $('#drName').textContent = profile?.full_name || user?.email || ''; $('#drBal').textContent = $('#balTxt').textContent; $('#drawer').classList.remove('hide'); document.body.style.overflow = 'hidden'; };
 const closeDr = () => { $('#drawer').classList.add('hide'); document.body.style.overflow = ''; };
 $('#menuBtn').onclick = openDr; $('#drBg').onclick = closeDr;
 $('#drawer').onclick = e => { const b = e.target.closest('[data-go]'); if (!b) return; const g = b.dataset.go; closeDr(); if (g === 'close') return; if (g === 'admin' && !profile?.is_admin) return; if (g === 'lang') $('#langBtn').click(); else if (g === 'out') sb.auth.signOut(); else if (g === 'rg') toast('18+ Cheza kwa kuwajibika. Usicheze kwa pesa usiyoweza kupoteza.'); else show(g); };
