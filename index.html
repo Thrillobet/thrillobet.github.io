@@ -219,10 +219,21 @@ body.guest .slipbar{bottom:0}body.guest{padding-bottom:20px}body.guest.hasSlip m
 body.guest .loadc{display:none}
 .bnc{min-height:112px;border-radius:16px}.bnc b{font-size:19px}.bnc p{margin:2px 0 8px}.bsvg{width:34%}
 #v-matches h2{font-size:18px;margin:6px 0 10px}
+/* ===== menu ===== */
+#menuBtn{display:none;background:none;border:0;color:var(--tx);padding:4px;margin-right:6px;cursor:pointer}body:not(.guest) #menuBtn{display:block}
+body:not(.guest) .lang{display:none}.bal{margin-left:auto}
+nav button[data-v="wallet"]{display:none}
+#drawer{position:fixed;inset:0;z-index:50}#drBg{position:absolute;inset:0;background:rgba(0,0,0,.65)}
+#drawer aside{position:absolute;left:0;top:0;bottom:0;width:min(320px,86vw);background:var(--bg);border-right:1px solid var(--line);overflow:auto;padding:0 0 24px;animation:dr .22s ease-out}@keyframes dr{from{transform:translateX(-100%)}}
+#drawer .dh{display:flex;justify-content:space-between;align-items:flex-start;padding:22px 18px 16px;background:linear-gradient(135deg,#2a1462,#171029);border-bottom:1px solid var(--line)}
+#drawer .dh b{display:block;font-size:18px}#drawer .dh small{display:block;color:var(--mu);margin-top:8px;font-size:12px}#drawer .dh strong{color:var(--gold);font-size:22px}#drawer .dh button{background:none;border:0;color:var(--tx);font-size:28px;line-height:1;cursor:pointer}
+#drawer .dg{padding:18px 18px 6px;color:var(--mu);font-size:13px;font-weight:600}
+#drawer aside>button{display:block;width:100%;text-align:left;padding:14px 18px;background:none;border:0;color:var(--tx);font:inherit;font-size:16px;cursor:pointer}#drawer aside>button:active,#drawer aside>button:focus-visible{background:#241a45}
+#drawer .dout{color:var(--hot);font-weight:800;margin-top:10px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
-<header><div class="logo" id="logo">Thrill<i>o</i></div><div id="gbar"><button class="btn alt" id="gLogin" type="button">Ingia</button><button class="btn" id="gSignup" type="button">Jisajili</button></div><button class="lang" id="langBtn" type="button" aria-label="Switch to English">EN</button><div class="bal hide" id="bal"><span id="balTxt"></span><button class="plus" id="plus" aria-label="Weka pesa">+</button></div></header>
+<header><button id="menuBtn" type="button" aria-label="Menu"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><div class="logo" id="logo">Thrill<i>o</i></div><div id="gbar"><button class="btn alt" id="gLogin" type="button">Ingia</button><button class="btn" id="gSignup" type="button">Jisajili</button></div><button class="lang" id="langBtn" type="button" aria-label="Switch to English">EN</button><div class="bal hide" id="bal"><span id="balTxt"></span><button class="plus" id="plus" aria-label="Weka pesa">+</button></div></header>
 <div id="toast" role="status"></div>
 <main>
 <!-- AUTH -->
@@ -259,7 +270,7 @@ body.guest .loadc{display:none}
 
 <section id="v-casino" class="hide">
   <div id="clobby"><div class="chero"><b>Kasino</b><p>Thrilo Slot, Roulette, Mines, Spin &amp; Win, Ndege na Dice.</p></div>
-    <div class="cgrid" id="cgrid"></div><h2 style="margin-top:20px">Michezo ya hivi karibuni</h2><div id="chist"></div>
+    <div class="cgrid" id="cgrid"></div>
     <p class="disc">18+ Cheza kwa kuwajibika. Kasino inaweza kusababisha uraibu na hasara ya kifedha. Usicheze kwa pesa usiyoweza kupoteza.</p></div>
   <div id="cgame" class="hide"></div></section>
 <!-- MY BETS -->
@@ -272,10 +283,11 @@ body.guest .loadc{display:none}
   <label for="phn">Namba ya simu ya malipo (M-Pesa, Tigo, Airtel, Halotel)</label><input id="phn" type="tel" inputmode="tel" placeholder="07xxxxxxxx" autocomplete="tel">
   <label for="amt">Kiasi (TZS)</label><input id="amt" type="number" min="500" inputmode="numeric">
   <div class="grid2"><button class="btn" id="dep">Weka pesa</button><button class="btn alt" id="wd">Toa pesa</button></div>
-  <h2 style="margin-top:24px">Miamala</h2><div id="txs"></div>
   <button class="btn alt" id="out" style="margin-top:20px">Toka</button>
 </section>
 
+<section id="v-hist" class="hide"><h2>Historia ya michezo</h2><div id="chist"></div></section>
+<section id="v-tx" class="hide"><h2>Miamala</h2><div id="txs"></div></section>
 <!-- ADMIN -->
 <section id="v-admin" class="hide">
   <h2>Muhtasari wa leo</h2>
@@ -344,6 +356,10 @@ body.guest .loadc{display:none}
   </div>
 </div>
 
+<div id="drawer" class="hide"><div id="drBg"></div><aside><div class="dh"><div><b id="drName"></b><small>Salio</small><strong id="drBal"></strong></div><button type="button" data-go="close" aria-label="Funga">&times;</button></div>
+<div class="dg">Akaunti</div><button data-go="wallet">Weka pesa</button><button data-go="wallet">Toa pesa</button><button data-go="tx">Miamala</button>
+<div class="dg">Michezo</div><button data-go="bets">Dau zangu</button><button data-go="hist">Historia ya kasino</button><button data-go="live">Live</button><button data-go="virtual">Virtual</button><button data-go="casino">Kasino</button><button id="drAdmin" class="hide" data-go="admin">Admin</button>
+<div class="dg">Mengine</div><button data-go="lang">Lugha: Kiswahili / English</button><button data-go="rg">Cheza kwa kuwajibika</button><button data-go="out" class="dout">Toka</button></aside></div>
 <nav id="nav" class="hide">
   <button data-v="matches" class="on"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/></svg><span>Nyumbani</span></button>
   <button data-v="live" class="nlive"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4"/><path d="M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg><span>Live</span></button>
@@ -417,13 +433,19 @@ $('#logo').onclick = () => {
 // ---- navigation
 function show(v) {
   clearInterval(vTimer); casinoStop(); document.body.classList.toggle('incasino', v === 'casino');
-  ['matches','live','virtual','casino','bets','wallet','admin'].forEach(x => $('#v-' + x).classList.toggle('hide', x !== v));
+  ['matches','live','virtual','casino','bets','wallet','hist','tx','admin'].forEach(x => $('#v-' + x).classList.toggle('hide', x !== v)); scrollTo(0, 0);
   $$('nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
   if (v === 'admin') $('#adminTab').classList.remove('hide');
-  ({matches: loadEvents, live: loadEvents, virtual: loadVirtual, casino: loadCasino, bets: loadBets, wallet: loadWallet, admin: loadAdmin})[v]();
+  ({matches: loadEvents, live: loadEvents, virtual: loadVirtual, casino: loadCasino, bets: loadBets, wallet: loadWallet, hist: loadCHist, tx: loadWallet, admin: loadAdmin})[v]();
 }
 $$('nav button').forEach(b => b.onclick = () => show(b.dataset.v));
 
+
+// ---- drawer menu
+const openDr = () => { $('#drName').textContent = profile?.full_name || user?.email || ''; $('#drBal').textContent = $('#balTxt').textContent; $('#drAdmin').classList.toggle('hide', !profile?.is_admin); $('#drawer').classList.remove('hide'); document.body.style.overflow = 'hidden'; };
+const closeDr = () => { $('#drawer').classList.add('hide'); document.body.style.overflow = ''; };
+$('#menuBtn').onclick = openDr; $('#drBg').onclick = closeDr;
+$('#drawer').onclick = e => { const b = e.target.closest('[data-go]'); if (!b) return; const g = b.dataset.go; closeDr(); if (g === 'close') return; if (g === 'lang') $('#langBtn').click(); else if (g === 'out') sb.auth.signOut(); else if (g === 'rg') toast('18+ Cheza kwa kuwajibika. Usicheze kwa pesa usiyoweza kupoteza.'); else show(g); };
 async function boot() {
   const {data} = await sb.auth.getSession(); user = data.session?.user || null; await render();
   sb.auth.onAuthStateChange((_, s) => { setTimeout(() => { user = s?.user || null; render(); }, 0); });
