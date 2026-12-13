@@ -230,6 +230,14 @@ nav button[data-v="wallet"]{display:none}
 #drawer .dg{padding:18px 18px 6px;color:var(--mu);font-size:13px;font-weight:600}
 #drawer aside>button{display:block;width:100%;text-align:left;padding:14px 18px;background:none;border:0;color:var(--tx);font:inherit;font-size:16px;cursor:pointer}#drawer aside>button:active,#drawer aside>button:focus-visible{background:#241a45}
 #drawer .dout{color:var(--hot);font-weight:800;margin-top:10px;border-top:1px solid var(--line)}
+/* ===== namba nova ===== */
+.nvm{display:flex;gap:8px;margin-bottom:12px}.nvm button{flex:1;padding:10px 0;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:800 18px inherit;cursor:pointer}.nvm button small{display:block;font:500 10px inherit;color:var(--mu)}.nvm button.on{background:linear-gradient(135deg,#06b6d4,#7c3aed);border-color:transparent}.nvm button.on small{color:#e6e0ff}
+.nvb{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px;border-radius:18px;background:radial-gradient(260px 160px at 100% 0,rgba(6,182,212,.3),transparent 70%),linear-gradient(160deg,#1b1450,#110c2a);border:1px solid #3a2d66}
+.nvb small{color:var(--mu);font-size:12px}#nvc{font:800 40px/1.1 "Bricolage Grotesque",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-1px}#nvc.hot{color:var(--hot)}
+.nvball{--c:#7c3aed;flex:none;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font:800 44px "Bricolage Grotesque",sans-serif;color:#fff;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.55),transparent 40%),var(--c);box-shadow:0 0 30px var(--c),inset 0 -8px 16px rgba(0,0,0,.3)}.nvball.spin{animation:nvs .5s linear infinite}@keyframes nvs{50%{transform:scale(1.08)}}
+.nvh{display:flex;gap:6px;overflow-x:auto;padding:12px 0;scrollbar-width:none}.nb{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 14px "Bricolage Grotesque",sans-serif;font-style:normal;color:#fff;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.45),transparent 45%),var(--c)}
+.nvg{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:12px}.nvg button{aspect-ratio:1;border-radius:50%;border:2px solid transparent;font:800 24px "Bricolage Grotesque",sans-serif;color:#fff;cursor:pointer;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.4),transparent 45%),var(--c)}.nvg button.on{border-color:#fff;box-shadow:0 0 0 3px var(--c),0 0 22px var(--c);transform:scale(1.06)}
+.nvq{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:6px}.nvq button{padding:10px 2px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit;cursor:pointer}.nvq button b{display:block;font-size:16px}.nvq button small{color:var(--gold);font-size:11px}.nvq button.on{background:linear-gradient(135deg,#06b6d4,#7c3aed);border-color:transparent}.nvq button.on small{color:#fff}
 </style>
 </head>
 <body>
@@ -862,14 +870,16 @@ $('#addEv').onclick = async () => {
 };
 // ---- casino
 const CGI = {"slot": "<svg viewBox=\"0 0 64 64\" width=\"56\" height=\"56\" aria-hidden=\"true\"><defs><linearGradient id=\"sg1\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffe27a\"/><stop offset=\"1\" stop-color=\"#e08a00\"/></linearGradient></defs><rect x=\"6\" y=\"12\" width=\"44\" height=\"42\" rx=\"8\" fill=\"url(#sg1)\" stroke=\"#7a4a00\" stroke-width=\"2\"/><rect x=\"11\" y=\"20\" width=\"34\" height=\"22\" rx=\"4\" fill=\"#fff\"/><path d=\"M23 20v22M34 20v22\" stroke=\"#d9d2e6\" stroke-width=\"2\"/><circle cx=\"17\" cy=\"31\" r=\"4.5\" fill=\"#e11d48\"/><text x=\"28.5\" y=\"36\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#7b2ff7\" font-family=\"system-ui\">7</text><circle cx=\"39.5\" cy=\"31\" r=\"4.5\" fill=\"#f59e0b\"/><rect x=\"14\" y=\"46\" width=\"28\" height=\"4\" rx=\"2\" fill=\"#7a4a00\" opacity=\".5\"/><path d=\"M54 14v18\" stroke=\"#c9c2d8\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"54\" cy=\"12\" r=\"5\" fill=\"#ff3d71\" stroke=\"#8a1236\" stroke-width=\"1.5\"/></svg>", "roulette": "<svg viewBox=\"0 0 64 64\" width=\"56\" height=\"56\" aria-hidden=\"true\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#3b1d0d\" stroke=\"#ffd36b\" stroke-width=\"3\"/><g><path d=\"M32 32 L32.0 9.0 A23 23 0 0 1 48.3 15.7Z\" fill=\"#e11d48\"/><path d=\"M32 32 L48.3 15.7 A23 23 0 0 1 55.0 32.0Z\" fill=\"#111\"/><path d=\"M32 32 L55.0 32.0 A23 23 0 0 1 48.3 48.3Z\" fill=\"#e11d48\"/><path d=\"M32 32 L48.3 48.3 A23 23 0 0 1 32.0 55.0Z\" fill=\"#111\"/><path d=\"M32 32 L32.0 55.0 A23 23 0 0 1 15.7 48.3Z\" fill=\"#e11d48\"/><path d=\"M32 32 L15.7 48.3 A23 23 0 0 1 9.0 32.0Z\" fill=\"#111\"/><path d=\"M32 32 L9.0 32.0 A23 23 0 0 1 15.7 15.7Z\" fill=\"#e11d48\"/><path d=\"M32 32 L15.7 15.7 A23 23 0 0 1 32.0 9.0Z\" fill=\"#111\"/></g><circle cx=\"32\" cy=\"32\" r=\"10\" fill=\"#ffd36b\" stroke=\"#8a6200\" stroke-width=\"2\"/><circle cx=\"32\" cy=\"32\" r=\"3\" fill=\"#8a6200\"/><circle cx=\"47\" cy=\"19\" r=\"3.5\" fill=\"#fff\" stroke=\"#999\"/></svg>", "mines": "<svg viewBox=\"0 0 64 64\" width=\"56\" height=\"56\" aria-hidden=\"true\"><circle cx=\"30\" cy=\"36\" r=\"16\" fill=\"#1f2937\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><g stroke=\"#94a3b8\" stroke-width=\"3.5\" stroke-linecap=\"round\"><path d=\"M30 14v6M30 52v6M8 36h6M46 36h6M14 20l4 4M42 48l4 4M14 52l4-4M42 24l4-4\"/></g><circle cx=\"24\" cy=\"30\" r=\"4\" fill=\"#fff\" opacity=\".35\"/><path d=\"M40 22l7-7\" stroke=\"#d1a35c\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M47 9l2 5 5 1-5 2-2 5-2-5-5-1 5-2z\" fill=\"#ffb800\"/></svg>", "wheel": "<svg viewBox=\"0 0 64 64\" width=\"56\" height=\"56\" aria-hidden=\"true\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#fff\" stroke=\"#7a3b00\" stroke-width=\"3\"/><path d=\"M32 32L32 5A27 27 0 0 1 55.4 18.5Z\" fill=\"#ef4444\"/><path d=\"M32 32L55.4 18.5A27 27 0 0 1 55.4 45.5Z\" fill=\"#22c55e\"/><path d=\"M32 32L55.4 45.5A27 27 0 0 1 32 59Z\" fill=\"#3b82f6\"/><path d=\"M32 32L32 59A27 27 0 0 1 8.6 45.5Z\" fill=\"#a855f7\"/><path d=\"M32 32L8.6 45.5A27 27 0 0 1 8.6 18.5Z\" fill=\"#ec4899\"/><path d=\"M32 32L8.6 18.5A27 27 0 0 1 32 5Z\" fill=\"#facc15\"/><circle cx=\"32\" cy=\"32\" r=\"8\" fill=\"#ffd36b\" stroke=\"#7a3b00\" stroke-width=\"2\"/><path d=\"M32 2l-5 9h10z\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/></svg>", "crash": "<svg viewBox=\"0 0 64 64\" width=\"56\" height=\"56\" aria-hidden=\"true\"><path d=\"M6 54C20 52 34 44 54 10\" fill=\"none\" stroke=\"#ffb800\" stroke-width=\"3\" stroke-dasharray=\"2 5\" stroke-linecap=\"round\"/><g transform=\"rotate(-38 34 32)\"><path d=\"M12 32c10-8 28-8 40 0-12 8-30 8-40 0z\" fill=\"#f8fafc\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M28 28L20 14h8l10 14zM28 36L20 50h8l10-14z\" fill=\"#ef4444\" stroke=\"#7f1d1d\" stroke-width=\"1.5\"/><path d=\"M12 32l-5-5v10z\" fill=\"#ef4444\"/><circle cx=\"42\" cy=\"32\" r=\"3\" fill=\"#38bdf8\" stroke=\"#0369a1\"/></g></svg>", "dice": "<svg viewBox=\"0 0 64 64\" width=\"56\" height=\"56\" aria-hidden=\"true\"><g transform=\"rotate(-10 26 38)\"><rect x=\"6\" y=\"20\" width=\"34\" height=\"34\" rx=\"7\" fill=\"#fff\" stroke=\"#581c87\" stroke-width=\"2.5\"/><g fill=\"#581c87\"><circle cx=\"16\" cy=\"30\" r=\"3\"/><circle cx=\"30\" cy=\"30\" r=\"3\"/><circle cx=\"23\" cy=\"37\" r=\"3\"/><circle cx=\"16\" cy=\"44\" r=\"3\"/><circle cx=\"30\" cy=\"44\" r=\"3\"/></g></g><g transform=\"rotate(14 46 24)\"><rect x=\"34\" y=\"6\" width=\"26\" height=\"26\" rx=\"6\" fill=\"#fde68a\" stroke=\"#581c87\" stroke-width=\"2.5\"/><g fill=\"#581c87\"><circle cx=\"42\" cy=\"14\" r=\"2.6\"/><circle cx=\"52\" cy=\"14\" r=\"2.6\"/><circle cx=\"42\" cy=\"24\" r=\"2.6\"/><circle cx=\"52\" cy=\"24\" r=\"2.6\"/></g></g></svg>"};
+CGI.nova = '<svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#fff" opacity=".18"/><circle cx="32" cy="32" r="22" fill="#fff"/><text x="32" y="43" font-size="30" font-weight="800" text-anchor="middle" fill="#7c3aed" font-family="system-ui,sans-serif">7</text></svg>';
 const CG = [
   ['slot', 'Thrilo Slot', 'Thrilo 3 zinaleta jackpot hadi 300x', 'linear-gradient(135deg,#7b2ff7,#ff3d71)'],
   ['roulette', 'Roulette', 'Shinda hadi 35x', 'linear-gradient(135deg,#0a8f4a,#064e2b)'],
   ['mines', 'Mines', 'Fungua vito, epuka mabomu', 'linear-gradient(135deg,#3b82f6,#1e3a8a)'],
   ['wheel', 'Spin & Win', 'Shinda hadi 5x', 'linear-gradient(135deg,#f59e0b,#b45309)'],
   ['crash', 'Ndege', 'Toa pesa kabla haijaanguka', 'linear-gradient(135deg,#ef4444,#7f1d1d)'],
-  ['dice', 'Dice', 'Chagua uwezekano wako', 'linear-gradient(135deg,#a855f7,#581c87)']];
-const GNAME = {slot: 'Thrilo Slot', roulette: 'Roulette', mines: 'Mines', wheel: 'Spin & Win', crash: 'Ndege', dice: 'Dice'};
+  ['dice', 'Dice', 'Chagua uwezekano wako', 'linear-gradient(135deg,#a855f7,#581c87)'],
+  ['nova', 'Namba Nova', 'Bashiri namba 0-9, shinda 9x', 'linear-gradient(135deg,#06b6d4,#4f46e5 60%,#9333ea)']];
+const GNAME = {slot: 'Thrilo Slot', roulette: 'Roulette', mines: 'Mines', wheel: 'Spin & Win', crash: 'Ndege', dice: 'Dice', nova: 'Namba Nova'};
 const TAU = Math.PI * 2;
 let cT = [], cRaf = 0;
 function casinoStop() { cancelAnimationFrame(cRaf); cRaf = 0; cT.forEach(t => { clearTimeout(t); clearInterval(t); }); cT = []; }
@@ -900,7 +910,7 @@ async function loadCHist() {
 }
 function openGame(g) {
   casinoStop(); $('#clobby').classList.add('hide'); $('#cgame').classList.remove('hide'); window.scrollTo(0, 0);
-  ({slot: gSlot, roulette: gRoulette, mines: gMines, wheel: gWheel, crash: gCrash, dice: gDice})[g]();
+  ({slot: gSlot, roulette: gRoulette, mines: gMines, wheel: gWheel, crash: gCrash, dice: gDice, nova: gNova})[g]();
 }
 
 
@@ -1286,6 +1296,67 @@ async function dcRoll() {
     const el = $('#dres'); el.className = 'rres ' + (data.win ? 'ok' : 'bad'); el.textContent = data.win ? `🎉 Umeshinda ${mTZS(data.payout)} (${data.mult}x)` : `Hukushinda. Umepoteza ${mTZS(s)}`;
     dc.busy = false; $('#dGo').disabled = false; refreshBal(); loadCHist();
   }
+}
+
+
+// =============== NAMBA NOVA ===============
+const NVC = ['#a855f7', '#22c55e', '#ef4444', '#3b82f6', '#f59e0b', '#14b8a6', '#ec4899', '#84cc16', '#06b6d4', '#f97316'];
+const NVL = {big: 'Big', small: 'Small', odd: 'Odd', even: 'Even'}, ball = d => `<i class="nb" style="--c:${NVC[d]}">${d}</i>`;
+let nv = {};
+function gNova() {
+  nv = {mode: 1, pick: '7', off: 0, period: 0, busy: false, my: []};
+  $('#cgame').innerHTML = `${cHead('nova')}
+  <div class="nvm" id="nvm">${[1, 2, 3, 4, 5].map(m => `<button data-m="${m}" class="${m === 1 ? 'on' : ''}">−${m}<small>dakika ${m}</small></button>`).join('')}</div>
+  <div class="nvb"><div><small>Raundi inaisha baada ya</small><div id="nvc">--:--</div><small id="nvp"></small></div><div class="nvball" id="nvball">?</div></div>
+  <div class="nvh" id="nvh"></div><div class="rres" id="nvres">Chagua namba au Big / Small / Odd / Even</div>
+  <div class="nvg" id="nvg">${NVC.map((c, i) => `<button data-p="${i}" style="--c:${c}">${i}</button>`).join('')}</div>
+  <div class="nvq" id="nvq">${['big', 'small', 'odd', 'even'].map(k => `<button data-p="${k}"><b>${NVL[k]}</b><small>${k === 'big' ? '5-9' : k === 'small' ? '0-4' : ''} 1.9x</small></button>`).join('')}</div>
+  ${stakeUI('nvs', 1000)}
+  <div class="row" style="border:0"><span>Chaguo: <b id="nvpk"></b></span><span>Malipo: <b id="nvpay" class="won"></b></span></div>
+  <button class="btn" id="nvGo">WEKA DAU</button>
+  <div id="nvmy"></div><h2 style="margin-top:22px">Historia yangu</h2><div id="nvhist"></div>`;
+  $('#nvm').onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; $$('#nvm button').forEach(x => x.classList.toggle('on', x === b)); nv.mode = +b.dataset.m; nv.my = []; nv.busy = false; nvSync(); };
+  $('#nvg').onclick = $('#nvq').onclick = e => { const b = e.target.closest('[data-p]'); if (!b) return; nv.pick = b.dataset.p; nvPaint(); };
+  $('#nvs').oninput = nvPaint; $('#nvGo').onclick = nvBet;
+  cT.push(setInterval(nvTick, 250), setInterval(() => { if (!nv.busy) nvSync(); }, 45000));
+  nvPaint(); nvSync(); nvHist();
+}
+function nvPaint() {
+  $$('#nvg button,#nvq button').forEach(b => b.classList.toggle('on', b.dataset.p === nv.pick));
+  const d = /^\d$/.test(nv.pick); $('#nvpk').textContent = d ? 'Namba ' + nv.pick : NVL[nv.pick]; $('#nvpay').textContent = mTZS((+$('#nvs').value || 0) * (d ? 9 : 1.9));
+}
+async function nvSync() {
+  const t0 = Date.now(), m = nv.mode, {data, error} = await sb.rpc('nn_state', {p_mode: m}); if (error || m !== nv.mode) return error && toast(error.message);
+  nv.off = data.now_ms - (t0 + Date.now()) / 2; nv.period = data.period; nv.last = data.last;
+  $('#nvh').innerHTML = data.last.slice(0, 10).map(r => ball(r.digit)).join(''); $('#nvp').textContent = 'Raundi #' + data.period;
+  return data;
+}
+function nvTick() {
+  if (!nv.period) return; const len = nv.mode * 60000, rem = (nv.period + 1) * len - (Date.now() + nv.off);
+  if (rem <= 0) { if (!nv.busy) nvReveal(); return; }
+  const sec = Math.ceil(rem / 1000); $('#nvc').textContent = String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+  const lock = rem <= 10000; $('#nvGo').disabled = lock; $('#nvGo').textContent = lock ? 'DAU LIMEFUNGWA' : 'WEKA DAU'; $('#nvc').classList.toggle('hot', lock);
+}
+async function nvReveal() {
+  nv.busy = true; const m = nv.mode, old = nv.period, bl = $('#nvball'); bl.classList.add('spin'); $('#nvGo').disabled = true;
+  const iv = setInterval(() => { bl.textContent = Math.floor(Math.random() * 10); }, 70); cT.push(iv);
+  let d = null; for (let i = 0; i < 12 && m === nv.mode; i++) { await new Promise(r => cDelay(r, i ? 800 : 1400)); d = await nvSync(); if (d && d.period > old) break; }
+  clearInterval(iv); if (m !== nv.mode) return; bl.classList.remove('spin');
+  const r = d && d.last.find(x => x.period === old); if (r) { bl.textContent = r.digit; bl.style.setProperty('--c', NVC[r.digit]); }
+  const {data} = await sb.from('nn_bets').select('pick,stake,payout').eq('mode', m).eq('period', old);
+  if (data && data.length) { const won = data.reduce((a, b) => a + (+b.payout || 0), 0), st = data.reduce((a, b) => a + +b.stake, 0); $('#nvres').className = 'rres ' + (won > 0 ? 'ok' : 'bad'); $('#nvres').textContent = won > 0 ? `🎉 Umeshinda ${mTZS(won)}` : `Hukushinda. Umepoteza ${mTZS(st)}`; }
+  else { $('#nvres').className = 'rres'; $('#nvres').textContent = r ? 'Namba iliyotoka: ' + r.digit : ''; }
+  nv.my = []; $('#nvmy').innerHTML = ''; nv.busy = false; refreshBal(); nvHist();
+}
+async function nvBet() {
+  const s = +$('#nvs').value; if (!okStake(s) || nv.busy) return; $('#nvGo').disabled = true;
+  const {data, error} = await sb.rpc('nn_bet', {p_mode: nv.mode, p_pick: nv.pick, p_stake: s}); $('#nvGo').disabled = false;
+  if (error) return toast(error.message);
+  refreshBal(); nv.my.push(`<div class="row"><span>${/^\d$/.test(nv.pick) ? ball(+nv.pick) : NVL[nv.pick]} · raundi #${data.period}</span><b>${mTZS(s)}</b></div>`); $('#nvmy').innerHTML = '<h2 style="margin:16px 0 4px">Dau zako raundi hii</h2>' + nv.my.join('');
+}
+async function nvHist() {
+  const {data} = await sb.from('nn_bets').select('*').order('created_at', {ascending: false}).limit(15); if (!$('#nvhist')) return;
+  $('#nvhist').innerHTML = (data || []).map(b => `<div class="row"><span>${/^\d$/.test(b.pick) ? 'Namba ' + b.pick : NVL[b.pick]} · −${b.mode}<br><small style="color:var(--mu)">#${b.period} · dau ${fmt(b.stake)}</small></span><b class="${b.settled ? (b.payout > 0 ? 'won' : 'lost') : ''}">${b.settled ? (b.payout > 0 ? '+' + fmt(b.payout) : '-' + fmt(b.stake)) : '...'}</b></div>`).join('') || '<p style="color:var(--mu)">Bado hujacheza.</p>';
 }
 
 $('#plus').onclick = () => show('wallet'); $('#promoList').onclick = e => { if (e.target.closest('.goDep')) user ? show('wallet') : openAuth(true); };
