@@ -326,6 +326,7 @@ nav button[data-v="wallet"]{display:none}
     <div><label for="o-ng">NG</label><input id="o-ng" type="number" step="0.01"></div>
   </div>
   <button class="btn" id="addEv">Ongeza mechi</button>
+  <h2 style="margin-top:24px">Mechi za mkono (LIVE)</h2><p class="note">Mechi ulizoziandika wewe. Sasisha magoli na dakika zikiendelea, kisha maliza mwishoni.</p><div id="manEvs"></div>
   <h2 style="margin-top:24px">Maliza mechi</h2><div id="openEvs"></div>
   <h2 style="margin-top:24px">Kumbukumbu za admin</h2><div id="audit"></div>
 </section>
@@ -497,7 +498,7 @@ const row = (e, live) => {
   const n = Object.entries(M).reduce((a, [k, m]) => a + (k === 'mw' ? 0 : Object.keys(m.o).length), 0);
   const more = e.markets ? moreHtml(e) : '';
   const when = new Date(e.starts_at).toLocaleString('sw-TZ', {dateStyle: 'medium', timeStyle: 'short'});
-  return `<div class="ev"><div class="meta" style="display:flex;justify-content:space-between;gap:8px"><span>${live ? '<span class="live">● LIVE</span> · ' : ''}${esc(e.league)}</span><span>${when}</span></div>
+  return `<div class="ev"><div class="meta" style="display:flex;justify-content:space-between;gap:8px"><span>${live ? '<span class="live">● LIVE' + (e.live_phase === 'HT' ? ' · Mapumziko' : e.live_min ? ' · ' + e.live_min + "'" : '') + '</span> · ' : ''}${esc(e.league)}</span><span>${when}</span></div>
     <div class="mrow"><div class="tm"><div>${crest(e.home)}<span>${esc(e.home)}</span></div><div>${crest(e.away)}<span>${esc(e.away)}</span></div></div>
     ${live ? `<div class="score"><div>${e.home_goals ?? '-'}</div><div>${e.away_goals ?? '-'}</div></div>` : `<div class="odds">${mw ? ['home','draw','away'].map(p => BTN(e, 'mw|' + p, mw[p], TR[p])).join('') : ''}</div>`}</div>
     ${live ? '<p class="note" style="margin:6px 0 0">Mechi inaendelea. Dau limefungwa.</p>' : (e.markets ? (more ? `<details><summary>+${n} machaguo</summary>${more}</details>` : '') : (mw ? `<details data-lz="${e.id}"><summary>Machaguo zaidi</summary><div class="lzb"><p class="note">Inapakia...</p></div></details>` : ''))}</div>`;
@@ -545,7 +546,8 @@ async function loadVHome() {
 }
 async function loadEvents() {
   refreshBal(); loadBanners(); loadSettings();
-  const {data, error} = await sb.from('events').select('id,league,home,away,starts_at,status,home_goals,away_goals,mw:markets->mw').eq('status', 'open').gt('starts_at', new Date(Date.now() - 3 * 3600e3).toISOString()).order('starts_at');
+  const base = 'id,league,home,away,starts_at,status,home_goals,away_goals,mw:markets->mw', qe = c => sb.from('events').select(c).eq('status', 'open').gt('starts_at', new Date(Date.now() - 3 * 3600e3).toISOString()).order('starts_at');
+  let r = await qe(base + ',live_min,live_phase'); if (r.error) r = await qe(base); const {data, error} = r;
   EV = data || []; EVDBG = '';
   if (error) EVDBG = ' (Hitilafu ya database: ' + error.message + ')';
   else if (!EV.length) { const c = await sb.from('events').select('id', {count: 'exact', head: true}); EVDBG = ' (Mechi kwenye database: ' + (c.count ?? '?') + ', zilizo wazi na zijazo: 0. Angalia safu status = open na starts_at.)'; }
@@ -849,7 +851,7 @@ $('#pq').oninput = renderPlayers;
 async function loadAudit() { const {data: a} = await sb.from('audit_log').select('*').order('created_at', {ascending: false}).limit(15);
   $('#audit').innerHTML = a?.map(x => `<div class="row"><span>${esc(x.action)}</span><span class="meta">${new Date(x.created_at).toLocaleString('sw-TZ')}</span></div>`).join('') || ''; }
 async function loadAdmin() {
-  loadAdminStats(); loadSettingsAdmin(); loadPlayers(); loadBannersAdmin();
+  loadAdminStats(); loadSettingsAdmin(); loadPlayers(); loadBannersAdmin(); loadManual();
   const {data} = await sb.from('events').select('id,home,away,league,starts_at').eq('status', 'open').lt('starts_at', new Date().toISOString()).order('starts_at').limit(100);
   $('#openEvs').innerHTML = data?.map(e => `<div class="ev"><div class="teams">${esc(e.home)} vs ${esc(e.away)}</div>
     <div class="meta">Magoli ya mwisho (dakika 90)</div><div class="grid2"><input type="number" min="0" inputmode="numeric" placeholder="${esc(e.home)}" aria-label="Magoli ya mwisho ${esc(e.home)}" id="hg${e.id}"><input type="number" min="0" inputmode="numeric" placeholder="${esc(e.away)}" aria-label="Magoli ya mwisho ${esc(e.away)}" id="ag${e.id}"></div>
@@ -1358,6 +1360,33 @@ async function nvHist() {
   const {data} = await sb.from('nn_bets').select('*').order('created_at', {ascending: false}).limit(15); if (!$('#nvhist')) return;
   $('#nvhist').innerHTML = (data || []).map(b => `<div class="row"><span>${/^\d$/.test(b.pick) ? 'Namba ' + b.pick : NVL[b.pick]} · −${b.mode}<br><small style="color:var(--mu)">#${b.period} · dau ${fmt(b.stake)}</small></span><b class="${b.settled ? (b.payout > 0 ? 'won' : 'lost') : ''}">${b.settled ? (b.payout > 0 ? '+' + fmt(b.payout) : '-' + fmt(b.stake)) : '...'}</b></div>`).join('') || '<p style="color:var(--mu)">Bado hujacheza.</p>';
 }
+
+let MAN = {};
+async function loadManual() {
+  const {data, error} = await sb.from('events').select('id,home,away,league,starts_at,home_goals,away_goals,live_min,live_phase,ht_home,ht_away').eq('status', 'open').eq('manual', true).order('starts_at').limit(50), box = $('#manEvs');
+  if (error) { box.innerHTML = '<p class="note">Endesha manual_matches.sql kwenye Supabase kwanza.</p>'; return; }
+  MAN = {}; (data || []).forEach(e => MAN[e.id] = e);
+  box.innerHTML = (data || []).map(e => `<div class="ev" data-m="${e.id}"><div class="teams">${esc(e.home)} vs ${esc(e.away)}</div><div class="meta">${esc(e.league)} · ${new Date(e.starts_at).toLocaleString('sw-TZ', {dateStyle: 'medium', timeStyle: 'short'})}</div>
+    <div class="grid2"><input type="number" min="0" inputmode="numeric" data-f="h" value="${e.home_goals ?? 0}" aria-label="Magoli ${esc(e.home)}"><input type="number" min="0" inputmode="numeric" data-f="a" value="${e.away_goals ?? 0}" aria-label="Magoli ${esc(e.away)}"></div>
+    <div class="grid2"><input type="number" min="0" max="130" inputmode="numeric" data-f="m" placeholder="Dakika" value="${e.live_min ?? ''}" aria-label="Dakika"><select data-f="p" aria-label="Hatua ya mechi">${[['1H', 'Kipindi cha 1'], ['HT', 'Mapumziko'], ['2H', 'Kipindi cha 2']].map(([v, t]) => `<option value="${v}" ${(e.live_phase || '1H') === v ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+    <div class="grid2"><button class="btn alt" data-g="h">+1 ${esc(e.home)}</button><button class="btn alt" data-g="a">+1 ${esc(e.away)}</button></div>
+    <button class="btn" data-sv>Hifadhi LIVE</button><button class="btn alt" data-fin style="margin-top:8px">Maliza mechi (FT)</button></div>`).join('') || '<p class="note">Hakuna mechi za mkono. Ziongeze kwa fomu ya "Ongeza mechi" hapo juu.</p>';
+}
+$('#manEvs').onclick = async ev => {
+  const c = ev.target.closest('[data-m]'), b = ev.target.closest('button'); if (!c || !b) return;
+  const id = +c.dataset.m, f = k => c.querySelector(`[data-f="${k}"]`), e = MAN[id];
+  if (b.dataset.g) { const i = f(b.dataset.g); i.value = (+i.value || 0) + 1; }
+  const h = +f('h').value, a = +f('a').value, ph = f('p').value, mn = f('m').value === '' ? null : +f('m').value;
+  if (ph === 'HT') { e.ht_home = h; e.ht_away = a; }
+  if (b.hasAttribute('data-fin')) {
+    let hh = e.ht_home, ha = e.ht_away;
+    if (hh == null || ha == null) { const t = (prompt('Matokeo ya kipindi cha 1 (mfano 1-0):') || '').match(/^\s*(\d+)\s*-\s*(\d+)\s*$/); if (!t) return toast('Weka matokeo ya kipindi cha 1, mfano 1-0'); hh = +t[1]; ha = +t[2]; }
+    if (confirm(`Maliza mechi: ${e.home} ${h}-${a} ${e.away} (kipindi 1: ${hh}-${ha})? Haibadilishwi baadaye na dau zitalipwa.`) && await rpc('admin_settle', {p_event: id, p_home: h, p_away: a, p_hh: hh, p_ha: ha})) { toast('Imemalizwa'); loadAdmin(); }
+    return;
+  }
+  if (await rpc('admin_live', {p_event: id, p_home: h, p_away: a, p_min: mn, p_phase: ph})) toast('LIVE imehifadhiwa');
+};
+setInterval(() => { if (user && !$('#v-live').classList.contains('hide')) loadEvents(); }, 20000);
 
 $('#plus').onclick = () => show('wallet'); $('#promoList').onclick = e => { if (e.target.closest('.goDep')) user ? show('wallet') : openAuth(true); };
 boot();
