@@ -358,6 +358,15 @@ setTimeout(function(){window.splashDone&&window.splashDone()},9000);
 <section id="v-hist" class="hide"><h2>Historia ya michezo</h2><div id="chist"></div></section>
 <section id="v-tx" class="hide"><h2>Miamala</h2><div id="txs"></div></section>
 <!-- ADMIN -->
+<section id="v-ref" class="hide">
+  <h2>Alika marafiki</h2>
+  <p id="refInfo" class="note"></p>
+  <div class="ev"><div style="height:10px;border-radius:6px;background:var(--line);overflow:hidden"><div id="refBar" style="height:100%;width:0;background:var(--gold)"></div></div><p id="refCnt" style="margin:8px 0 0;font-weight:600"></p></div>
+  <input id="refLink" class="supTa" readonly>
+  <button class="btn" id="refShare" style="margin-top:8px">Shiriki link</button>
+  <button class="btn alt" id="refClaim" style="margin-top:8px" disabled>Chukua bonasi</button>
+  <p class="note">Rafiki anahesabiwa baada ya kuweka pesa mara ya kwanza.</p>
+</section>
 <section id="v-support" class="hide">
   <h2>Huduma kwa Wateja</h2>
   <p class="depNotice hide"></p>
@@ -386,6 +395,10 @@ setTimeout(function(){window.splashDone&&window.splashDone()},9000);
   <div id="setBox"></div><button class="btn" id="setSave">Hifadhi mipangilio</button>
   <h2 style="margin-top:28px">Wachezaji</h2>
   <input id="pq" placeholder="Tafuta jina, email au simu" aria-label="Tafuta mchezaji"><div id="plist"></div>
+  <h2 style="margin-top:28px">Bonasi ya Referral</h2>
+  <label for="rfT">Idadi ya marafiki walioweka pesa</label><input id="rfT" type="number" min="1" class="supTa">
+  <label for="rfB">Bonasi (TZS) kwa kila hatua</label><input id="rfB" type="number" min="0" class="supTa">
+  <button class="btn alt" id="rfSave" style="margin:6px 0 14px">Hifadhi bonasi</button>
   <h2 style="margin-top:28px">Huduma kwa Wateja</h2>
   <p class="note">Tangazo la malipo (mfano: "Vodacom inasumbua kwa sasa, tumia Tigo, Airtel au Halotel"). Acha tupu kulizima.</p>
   <input id="noticeIn" class="supTa" placeholder="Tangazo (tupu = limezimwa)"><button class="btn alt" id="noticeSave" style="margin:6px 0 14px">Hifadhi tangazo</button>
@@ -533,10 +546,10 @@ $('#logo').onclick = () => {
 function show(v) {
   if (v === 'admin' && !profile?.is_admin) return;
   clearInterval(vTimer); casinoStop(); document.body.classList.toggle('incasino', v === 'casino');
-  ['matches','live','virtual','casino','bets','wallet','hist','tx','admin','support'].forEach(x => $('#v-' + x).classList.toggle('hide', x !== v)); scrollTo(0, 0);
+  ['matches','live','virtual','casino','bets','wallet','hist','tx','admin','support','ref'].forEach(x => $('#v-' + x).classList.toggle('hide', x !== v)); scrollTo(0, 0);
   $$('nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
   if (v === 'admin') $('#adminTab').classList.remove('hide');
-  ({matches: loadEvents, live: loadEvents, virtual: loadVirtual, casino: loadCasino, bets: loadBets, wallet: loadWallet, hist: loadCHist, tx: loadWallet, admin: loadAdmin, support: loadSupport})[v](); if (v === 'wallet') loadNotice();
+  ({matches: loadEvents, live: loadEvents, virtual: loadVirtual, casino: loadCasino, bets: loadBets, wallet: loadWallet, hist: loadCHist, tx: loadWallet, admin: loadAdmin, support: loadSupport, ref: loadRef})[v](); if (v === 'wallet') loadNotice();
 }
 $$('nav button').forEach(b => b.onclick = () => show(b.dataset.v));
 
@@ -1634,7 +1647,7 @@ $('#supSend').onclick=supSend;
 $('#emSend').onclick=async()=>{const sub=$('#emSub').value.trim(),msg=$('#emMsg').value.trim();if(!sub||!msg)return toast('Jaza kichwa na ujumbe');
  const {data,error}=await sb.from('support_tickets').insert({user_id:user.id,name:profile?.full_name||'',user_email:user.email,channel:'email',subject:sub}).select('id').single();if(error)return toast(error.message);
  await sb.from('support_messages').insert({ticket_id:data.id,sender:'user',body:msg});$('#emSub').value=$('#emMsg').value='';toast('Imetumwa. Tutakujibu hapa na kwa email.');loadSupport()};
-async function loadSupportAdmin(){const {data:fl}=await sb.from('site_flags').select('val').eq('key','deposit_notice').maybeSingle();$('#noticeIn').value=fl?.val||'';
+async function loadSupportAdmin(){loadRefAdmin();const {data:fl}=await sb.from('site_flags').select('val').eq('key','deposit_notice').maybeSingle();$('#noticeIn').value=fl?.val||'';
  const {data}=await sb.from('support_tickets').select('*').neq('status','handled').order('needs_human',{ascending:false}).order('updated_at',{ascending:false}).limit(40);
  $('#tkList').innerHTML=(data||[]).map(t=>`<div class="ev"><b>${esc(t.name||t.user_email)}</b> <small class="note">${t.channel==='email'?'Email':'Chat'} · ${esc(t.user_email||'')}</small>${t.needs_human?' <b style="color:var(--hot)">• Inahitaji mtu</b>':''}<div>${esc(t.subject)}</div><button class="btn alt" data-tk="${t.id}" style="margin-top:8px">Fungua</button><div id="tk${t.id}"></div></div>`).join('')||'<p class="note">Hakuna tiketi wazi.</p>'}
 $('#noticeSave').onclick=async()=>{const {error}=await sb.from('site_flags').upsert({key:'deposit_notice',val:$('#noticeIn').value.trim()});toast(error?error.message:'Imehifadhiwa')};
@@ -1667,12 +1680,17 @@ setInterval(refreshLive,15000);
 <script>
 // Referral: nasa ?ref= kutoka kwenye link, na toa link ya mtumiaji
 (function(){try{const r=(new URLSearchParams(location.search).get('ref')||'').replace(/[^a-z0-9]/gi,'').slice(0,12);if(r){localStorage.setItem('thrillo_ref',r);setTimeout(()=>{if(!user)openAuth(true)},900)}}catch(e){}})();
-$('#drawer').addEventListener('click',async e=>{const b=e.target.closest('[data-go="ref"]');if(!b)return;e.stopPropagation();closeDr();if(!user)return;
- const link=location.origin+'/?ref='+user.id.replace(/-/g,'').slice(0,8);
- const {data:n}=await sb.rpc('my_referral_count');
- if(navigator.share){try{await navigator.share({title:'Thrillobet',text:'Jisajili Thrillobet kupitia link yangu:',url:link});return}catch(_){}}
- try{await navigator.clipboard.writeText(link)}catch(_){}
- toast('Link imenakiliwa: '+link+(typeof n==='number'?' · Umealika: '+n:''))},true);
+const refLink=()=>location.origin+'/?ref='+user.id.replace(/-/g,'').slice(0,8);
+async function loadRef(){if(!user)return;$('#refLink').value=refLink();
+ const {data:r,error}=await sb.rpc('my_referral_status');if(error||!r)return $('#refInfo').textContent='Referral haijawashwa bado.';
+ const T=r.target||10,B=r.bonus||0;$('#refInfo').textContent=B>0?`Alika marafiki ${T} walioweka pesa upate TZS ${fmt(B)}. Kila ${T} wapya = bonasi nyingine.`:'Bonasi ya referral bado haijawekwa.';
+ const prog=r.qualified%T;$('#refBar').style.width=Math.min(100,prog/T*100)+'%';
+ $('#refCnt').textContent=`Walioweka pesa: ${r.qualified} · Waliojisajili: ${r.invited} · Hatua inayofuata: ${prog}/${T}`;
+ $('#refClaim').disabled=!(r.claimable>0&&B>0);$('#refClaim').textContent=r.claimable>0?`Chukua bonasi TZS ${fmt(B*r.claimable)}`:'Chukua bonasi'}
+$('#refShare').onclick=async()=>{const link=refLink();if(navigator.share){try{await navigator.share({title:'Thrillobet',text:'Jisajili Thrillobet kupitia link yangu:',url:link});return}catch(_){}}try{await navigator.clipboard.writeText(link)}catch(_){}toast('Link imenakiliwa')};
+$('#refClaim').onclick=async()=>{const {data,error}=await sb.rpc('claim_referral_bonus');if(error)return toast(error.message);toast('Umepata TZS '+fmt(data));refreshBal();loadRef()};
+async function loadRefAdmin(){const {data}=await sb.from('site_flags').select('key,val').in('key',['ref_target','ref_bonus']);const m=Object.fromEntries((data||[]).map(r=>[r.key,r.val]));$('#rfT').value=m.ref_target||10;$('#rfB').value=m.ref_bonus||0}
+$('#rfSave').onclick=async()=>{const t=+$('#rfT').value,b=+$('#rfB').value;if(!(t>=1)||b<0)return toast('Jaza thamani sahihi');const {error}=await sb.from('site_flags').upsert([{key:'ref_target',val:String(Math.floor(t))},{key:'ref_bonus',val:String(b)}]);toast(error?error.message:'Imehifadhiwa')};
 </script>
 </body>
 </html>
