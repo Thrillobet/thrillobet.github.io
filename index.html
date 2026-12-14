@@ -311,13 +311,9 @@ setTimeout(function(){window.splashDone&&window.splashDone()},9000);
 <!-- AUTH -->
 <section id="auth" class="hide"><button id="authX" type="button" aria-label="Funga">&times;</button>
   <h2 id="authTitle">Ingia Thrillobet</h2>
-  <div id="signupOnly" class="hide">
-    <label for="fn">Jina kamili</label><input id="fn" autocomplete="name">
-    <label for="ph">Namba ya simu</label><input id="ph" type="tel" autocomplete="tel" placeholder="07xxxxxxxx">
-    <label for="dob">Tarehe ya kuzaliwa (miaka 18+)</label><input id="dob" type="date">
-  </div>
-  <label for="em">Email</label><input id="em" type="email" autocomplete="email">
+  <label for="em">Namba ya simu</label><input id="em" type="tel" inputmode="tel" autocomplete="tel" placeholder="07xxxxxxxx">
   <label for="pw">Nenosiri</label><input id="pw" type="password" autocomplete="current-password" minlength="8">
+  <div id="signupOnly" class="hide"><label for="age">Umri wako (miaka 18+)</label><input id="age" type="number" inputmode="numeric" min="18" max="120" placeholder="Andika umri wako"></div>
   <button class="btn" id="authBtn">Ingia</button>
   <p id="authMsg" role="alert" style="min-height:1.5em;font-weight:600;margin:10px 0 0"></p>
   <p class="note"><a href="#" id="swap" style="color:var(--gold)">Huna akaunti? Jisajili</a></p>
@@ -458,7 +454,7 @@ setTimeout(function(){window.splashDone&&window.splashDone()},9000);
 <div id="drawer" class="hide"><div id="drBg"></div><aside><div class="dh"><div><b id="drName"></b><small>Salio</small><strong id="drBal"></strong></div><button type="button" data-go="close" aria-label="Funga">&times;</button></div>
 <div class="dg">Akaunti</div><button data-go="wallet">Weka pesa</button><button data-go="wallet">Toa pesa</button><button data-go="tx">Miamala</button>
 <div class="dg">Michezo</div><button data-go="bets">Dau zangu</button><button data-go="hist">Historia ya kasino</button><button data-go="live">Live</button><button data-go="virtual">Virtual</button><button data-go="casino">Kasino</button>
-<div class="dg">Mengine</div><button data-go="lang">Lugha: Kiswahili / English</button><button data-go="support">Huduma kwa Wateja</button><button data-go="rg">Cheza kwa kuwajibika</button><button data-go="out" class="dout">Toka</button></aside></div>
+<div class="dg">Mengine</div><button data-go="lang">Lugha: Kiswahili / English</button><button data-go="ref">Alika marafiki (Referral)</button><button data-go="support">Huduma kwa Wateja</button><button data-go="rg">Cheza kwa kuwajibika</button><button data-go="out" class="dout">Toka</button></aside></div>
 <nav id="nav" class="hide">
   <button data-v="matches" class="on"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/></svg><span>Nyumbani</span></button>
   <button data-v="live" class="nlive"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4"/><path d="M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg><span>Live</span></button>
@@ -500,17 +496,21 @@ $('#gLogin').onclick = () => openAuth(false); $('#gSignup').onclick = () => open
 $('#swap').onclick = e => { e.preventDefault(); signup = !signup; $('#signupOnly').classList.toggle('hide', !signup);
   $('#authTitle').textContent = signup ? 'Fungua akaunti' : 'Ingia Thrillobet'; $('#authBtn').textContent = signup ? 'Jisajili' : 'Ingia';
   $('#swap').textContent = signup ? 'Una akaunti? Ingia' : 'Huna akaunti? Jisajili'; };
+const toEmail = v => { v = (v || '').trim(); if (v.includes('@')) return v; let d = v.replace(/\D/g, ''); if (d.startsWith('0')) d = '255' + d.slice(1); else if (d.length === 9) d = '255' + d; return d.length === 12 && d.startsWith('255') ? d + '@thrillobet.app' : ''; };
 function authMsg(m, ok) { const e = $('#authMsg'); e.textContent = m; e.style.color = ok ? 'var(--ok)' : 'var(--hot)'; }
 $('#authBtn').onclick = async () => {
-  const btn = $('#authBtn'), email = $('#em').value.trim(), password = $('#pw').value;
+  const btn = $('#authBtn'), email = toEmail($('#em').value), password = $('#pw').value;
   authMsg('');
-  if (!email || !password) return authMsg('Weka email na nenosiri');
+  if (!email) return authMsg('Weka namba ya simu sahihi, mfano 0712345678');
+  if (!password || (signup && password.length < 8)) return authMsg('Nenosiri liwe na angalau herufi 8');
   btn.disabled = true; btn.textContent = 'Inasubiri...';
   try {
     if (signup) {
-      const dob = $('#dob').value, age = (Date.now() - new Date(dob)) / 31557600000;
-      if (!dob || age < 18) throw new Error('Lazima uwe na miaka 18 au zaidi');
-      const {error} = await sb.auth.signUp({email, password, options: {data: {full_name: $('#fn').value, phone: $('#ph').value, dob}}});
+      const age = parseInt($('#age').value, 10);
+      if (!age || age < 18 || age > 120) throw new Error('Lazima uwe na miaka 18 au zaidi');
+      if (!email.endsWith('@thrillobet.app')) throw new Error('Jisajili kwa namba ya simu');
+      const phone = email.split('@')[0], dob = (new Date().getFullYear() - age) + '-01-01', ref = (() => { try { return localStorage.getItem('thrillo_ref') || ''; } catch (e) { return ''; } })();
+      const {error} = await sb.auth.signUp({email, password, options: {data: {full_name: phone, phone, age, dob, ref}}});
       if (error) throw error;
       authMsg('Umejisajili. Kama haikuingia moja kwa moja, bonyeza Ingia.', true);
     } else {
@@ -1663,6 +1663,16 @@ async function refreshLive(){
   }finally{liveBusy=false}
 }
 setInterval(refreshLive,15000);
+</script>
+<script>
+// Referral: nasa ?ref= kutoka kwenye link, na toa link ya mtumiaji
+(function(){try{const r=(new URLSearchParams(location.search).get('ref')||'').replace(/[^a-z0-9]/gi,'').slice(0,12);if(r){localStorage.setItem('thrillo_ref',r);setTimeout(()=>{if(!user)openAuth(true)},900)}}catch(e){}})();
+$('#drawer').addEventListener('click',async e=>{const b=e.target.closest('[data-go="ref"]');if(!b)return;e.stopPropagation();closeDr();if(!user)return;
+ const link=location.origin+'/?ref='+user.id.replace(/-/g,'').slice(0,8);
+ const {data:n}=await sb.rpc('my_referral_count');
+ if(navigator.share){try{await navigator.share({title:'Thrillobet',text:'Jisajili Thrillobet kupitia link yangu:',url:link});return}catch(_){}}
+ try{await navigator.clipboard.writeText(link)}catch(_){}
+ toast('Link imenakiliwa: '+link+(typeof n==='number'?' · Umealika: '+n:''))},true);
 </script>
 </body>
 </html>
