@@ -1644,5 +1644,25 @@ $('#tkList').onclick=async e=>{const b=e.target.closest('button');if(!b)return;c
  else if(d.send){const v=$('#tr'+d.send).value.trim();if(!v)return;await sb.from('support_messages').insert({ticket_id:d.send,sender:'admin',body:v});await sb.from('support_tickets').update({status:'human',needs_human:false,updated_at:new Date().toISOString()}).eq('id',d.send);toast('Imetumwa');loadSupportAdmin()}
  else if(d.done){await sb.from('support_tickets').update({status:'handled',needs_human:false}).eq('id',d.done);loadSupportAdmin()}};
 </script>
+<script>
+// Live za kawaida: sasisha magoli/dakika kila sekunde 15 bila kupakia upya ukurasa
+let liveBusy=false;
+async function refreshLive(){
+  if(liveBusy||document.hidden||typeof EV==='undefined'||!EV.length)return;
+  if($('#v-live').classList.contains('hide')&&$('#v-matches').classList.contains('hide'))return;
+  const now=new Date(),ids=EV.filter(e=>new Date(e.starts_at)<=now).map(e=>e.id);
+  if(!ids.length){renderEvents();return}
+  liveBusy=true;
+  try{
+    const {data,error}=await sb.from('events').select('id,status,home_goals,away_goals,live_min,live_phase').in('id',ids);
+    if(error||!data)return;
+    let ch=false;
+    data.forEach(d=>{const e=EV.find(x=>x.id===d.id);if(!e)return;
+      if(['home_goals','away_goals','live_min','live_phase','status'].some(k=>e[k]!==d[k])){Object.assign(e,d);ch=true}});
+    if(ch){EV=EV.filter(e=>e.status==='open');renderEvents()}
+  }finally{liveBusy=false}
+}
+setInterval(refreshLive,15000);
+</script>
 </body>
 </html>
