@@ -2,11 +2,22 @@
 <html lang="sw">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Thrillobet - Beti mechi, Live na Kasino</title>
 <meta name="description" content="Chagua mechi, weka mkeka na ufuatilie matokeo. Thrillobet: dau za mpira, Virtual na Kasino. 18+ pekee.">
 <meta name="theme-color" content="#0e0a1a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ff2e63'/%3E%3Cpath d='M18.5 4 8 18h6.5L13 28l11-15h-6.8z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Thrillobet">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="Thrillobet">
+<meta property="og:title" content="Thrillobet - Beti mechi, Live na Kasino">
+<meta property="og:description" content="Weka mkeka, cheza Kasino na Virtual. 18+ pekee.">
+<meta property="og:image" content="icon-512.png">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -249,8 +260,49 @@ nav button[data-v="wallet"]{display:none}
 </style>
 </head>
 <body>
+<style id="splashCss">
+#splash{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(700px 420px at 50% 30%,rgba(123,47,247,.35),transparent 70%),radial-gradient(500px 300px at 90% 100%,rgba(255,46,99,.22),transparent 70%),#0a0615;transition:opacity .35s ease,visibility .35s}
+#splash.off{opacity:0;visibility:hidden}
+#splash .sl{width:112px;height:112px;filter:drop-shadow(0 12px 32px rgba(255,46,99,.45));animation:spPulse 1.6s ease-in-out infinite}
+#splash .sn{font:800 30px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.14em;color:#fff}
+#splash .sn i{font-style:normal;color:#ff2e63}
+#splash .sb{width:min(240px,62vw);height:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+#splash .sb b{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ff2e63,#7b2ff7,#ffc633);transition:width .25s ease-out}
+#splash .sn{display:flex;align-items:center;font:800 34px/1 'Bricolage Grotesque',system-ui,sans-serif;font-style:italic;letter-spacing:-.5px;color:#fff;margin-top:-6px}
+#splash .sn i{font-style:italic;background:linear-gradient(135deg,#ffd75e,#ffb300);color:#1a1033;padding:5px 10px;border-radius:9px;margin-left:5px}
+#splash .sp{font:600 13px system-ui,sans-serif;color:#9d93b8;min-height:16px}
+#splash .s18{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));font:600 12px system-ui,sans-serif;color:#6f6590}
+@keyframes spPulse{50%{transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){#splash .sl{animation:none}}
+#instBar{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:9000;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:linear-gradient(135deg,#2a1a5e,#4a1a8c);border:1px solid rgba(255,255,255,.18);box-shadow:0 14px 40px rgba(0,0,0,.55);color:#fff}
+#instBar.hide{display:none}
+#instBar img{width:44px;height:44px;border-radius:12px;flex:none}
+#instBar .it{flex:1;min-width:0;font:600 13px/1.3 system-ui,sans-serif}
+#instBar .it b{display:block;font-size:15px}
+#instBar .go{flex:none;border:0;border-radius:12px;padding:10px 16px;font:800 14px system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#ff2e63,#7b2ff7);cursor:pointer}
+#instBar .x{flex:none;background:none;border:0;color:#c9bff0;font-size:22px;line-height:1;padding:4px 6px;cursor:pointer}
+#iosHelp{position:fixed;inset:0;z-index:99998;background:rgba(5,3,12,.78);display:flex;align-items:flex-end;justify-content:center}
+#iosHelp.hide{display:none}
+#iosHelp .box{width:100%;max-width:480px;background:#171029;border-radius:22px 22px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));color:#fff;font:500 15px/1.5 system-ui,sans-serif}
+#iosHelp h3{margin:0 0 10px;font-size:18px}
+#iosHelp ol{margin:0 0 16px;padding-left:20px}
+#iosHelp button{width:100%;border:0;border-radius:12px;padding:12px;font:800 15px system-ui;color:#fff;background:linear-gradient(135deg,#ff2e63,#7b2ff7)}
+</style>
+<div id="splash" role="status" aria-live="polite"><svg class="sl" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2e63"/><stop offset="1" stop-color="#7b2ff7"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#spg)"/><path d="M18.5 4 8 18h6.5L13 28l11-15h-6.8z" fill="#fff"/></svg><div class="sn">THRILLO<i>BET</i></div><div class="sb"><b id="spBar"></b></div><div class="sp" id="spTxt">Inapakia...</div><div class="s18">18+ Cheza kwa uwajibikaji</div></div>
+<script>
+(function(){var bar=document.getElementById('spBar'),txt=document.getElementById('spTxt'),p=6,done=false,t0=Date.now();
+function set(v,m){if(done)return;p=Math.max(p,Math.min(100,v));bar.style.width=p+'%';if(m)txt.textContent=m}
+var iv=setInterval(function(){if(p<88)set(p+(88-p)*.06)},120);
+window.addEventListener('DOMContentLoaded',function(){set(40,'Inapakia...')});
+window.addEventListener('load',function(){set(68,'Inaunganisha...')});
+window.splashDone=function(){if(done)return;set(100,'Tayari!');var w=Math.max(0,700-(Date.now()-t0));setTimeout(function(){done=true;clearInterval(iv);var s=document.getElementById('splash');s.classList.add('off');setTimeout(function(){s.remove()},450)},w+180)};
+setTimeout(function(){window.splashDone&&window.splashDone()},9000);
+})();
+</script>
 <header><button id="menuBtn" type="button" aria-label="Menu"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><div class="logo" id="logo" aria-label="Thrillobet"><svg class="lgm" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2e63"/><stop offset="1" stop-color="#7b2ff7"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lgG)"/><path d="M18.5 4 8 18h6.5L13 28l11-15h-6.8z" fill="#fff"/></svg><span>THRILLO</span><i>BET</i></div><div id="gbar"><button class="btn alt" id="gLogin" type="button">Ingia</button><button class="btn" id="gSignup" type="button">Jisajili</button></div><button class="lang" id="langBtn" type="button" aria-label="Switch to English">EN</button><div class="bal hide" id="bal"><span id="balTxt"></span><button class="plus" id="plus" aria-label="Weka pesa">+</button></div></header>
 <div id="toast" role="status"></div>
+<div id="instBar" class="hide" role="dialog" aria-label="Sakinisha Thrillobet"><img src="icon-192.png" alt=""><div class="it"><b>Sakinisha Thrillobet</b>Fungua kama app, kwa haraka zaidi</div><button class="go" id="instGo" type="button">Sakinisha</button><button class="x" id="instX" type="button" aria-label="Funga">&times;</button></div>
+<div id="iosHelp" class="hide"><div class="box"><h3>Weka Thrillobet kwenye simu</h3><ol><li>Bonyeza kitufe cha <b>Share</b> (mraba wenye mshale wa juu) chini ya Safari.</li><li>Chagua <b>Add to Home Screen</b> (Ongeza kwenye Skrini ya Nyumbani).</li><li>Bonyeza <b>Add</b>. Ikoni itaonekana kwenye simu yako.</li></ol><button id="iosOk" type="button">Sawa</button></div></div>
 <main>
 <!-- AUTH -->
 <section id="auth" class="hide"><button id="authX" type="button" aria-label="Funga">&times;</button>
@@ -465,7 +517,7 @@ const closeDr = () => { $('#drawer').classList.add('hide'); document.body.style.
 $('#menuBtn').onclick = openDr; $('#drBg').onclick = closeDr;
 $('#drawer').onclick = e => { const b = e.target.closest('[data-go]'); if (!b) return; const g = b.dataset.go; closeDr(); if (g === 'close') return; if (g === 'admin' && !profile?.is_admin) return; if (g === 'lang') $('#langBtn').click(); else if (g === 'out') sb.auth.signOut(); else if (g === 'rg') toast('18+ Cheza kwa kuwajibika. Usicheze kwa pesa usiyoweza kupoteza.'); else show(g); };
 async function boot() {
-  const {data} = await sb.auth.getSession(); user = data.session?.user || null; await render();
+  try { const {data} = await sb.auth.getSession(); user = data.session?.user || null; await render(); } finally { window.splashDone && window.splashDone(); }
   sb.auth.onAuthStateChange((_, s) => { setTimeout(() => { user = s?.user || null; render(); }, 0); });
 }
 async function render() { try { await render2(); } catch (e) { showErr('render: ' + (e.message || e)); } }
@@ -1397,6 +1449,27 @@ $('#manEvs').onclick = async ev => {
 setInterval(() => { if (user && !$('#v-live').classList.contains('hide')) loadEvents(); }, 20000);
 
 $('#plus').onclick = () => show('wallet'); $('#promoList').onclick = e => { if (e.target.closest('.goDep')) user ? show('wallet') : openAuth(true); };
+
+// ---- PWA: sakinisha app + service worker
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+(function () {
+  const bar = $('#instBar'), standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true,
+    ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream; let ev = null;
+  const seen = () => { try { return +localStorage.getItem('tb_inst') > Date.now(); } catch (e) { return false; } };
+  const snooze = d => { try { localStorage.setItem('tb_inst', String(Date.now() + d * 864e5)); } catch (e) {} };
+  const showBar = () => { if (!standalone && !seen() && user) bar.classList.remove('hide'); };
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); ev = e; setTimeout(showBar, 4000); });
+  window.addEventListener('appinstalled', () => { bar.classList.add('hide'); snooze(3650); toast('Thrillobet imesakinishwa'); });
+  if (ios && !standalone) setTimeout(showBar, 6000);
+  $('#instX').onclick = () => { bar.classList.add('hide'); snooze(7); };
+  $('#instGo').onclick = async () => {
+    if (ev) { bar.classList.add('hide'); ev.prompt(); try { await ev.userChoice; } catch (e) {} ev = null; }
+    else if (ios) { bar.classList.add('hide'); $('#iosHelp').classList.remove('hide'); }
+    else toast('Fungua menyu ya kivinjari kisha chagua "Install app" au "Add to Home screen"');
+  };
+  $('#iosOk').onclick = () => { $('#iosHelp').classList.add('hide'); snooze(30); };
+  window.tbInstall = () => { if (standalone) return toast('Tayari umesakinisha'); bar.classList.remove('hide'); };
+})();
 boot();
 </script>
 <script>
