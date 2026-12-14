@@ -1018,6 +1018,87 @@ $('#cgame').addEventListener('click', e => {
   if (e.target.closest('[data-back]')) loadCasino();
 });
 
+// =============== CHUPA na GARI ===============
+CG.push(['chupa', 'Chupa Up Down', 'Juu au chini, x1.9', 'linear-gradient(135deg,#0f766e,#134e4a)'], ['gari', 'Kwepa Magari', 'Vuka maeneo 5, x7.2', 'linear-gradient(135deg,#b45309,#7f1d1d)']);
+Object.assign(CGI, {chupa: '🍾', gari: '🚗'}); Object.assign(GNAME, {chupa: 'Chupa Up Down', gari: 'Kwepa Magari'});
+let chAng = 0;
+function gChupa() {
+  $('#cgame').innerHTML = cHead('chupa') + `<div style="height:220px;display:grid;place-items:center"><div id="btl" style="font-size:130px;line-height:1;transition:transform 3s cubic-bezier(.15,.7,.2,1);transform:rotate(${chAng - 45}deg)">🍾</div></div>
+  <p class="note" id="chMsg" style="text-align:center">Chupa itaelekea juu au chini?</p>${stakeUI('chs', 500)}
+  <div class="grid2"><button class="btn" data-ch="up">JUU x1.9</button><button class="btn alt" data-ch="down">CHINI x1.9</button></div>`;
+  $$('[data-ch]').forEach(b => b.onclick = async () => {
+    const st = +$('#chs').value; if (!okStake(st)) return;
+    $$('[data-ch]').forEach(x => x.disabled = true);
+    const {data, error} = await sb.rpc('c_chupa', {p_pick: b.dataset.ch, p_stake: st});
+    if (error) { $$('[data-ch]').forEach(x => x.disabled = false); return toast(error.message); }
+    // Emoji imeinama 45°, ndiyo maana tunatoa 45
+    const to = (data.result === 'up' ? 0 : 180) + Math.random() * 100 - 50;
+    chAng = Math.ceil(chAng / 360) * 360 + 1440 + to; $('#btl').style.transform = `rotate(${chAng - 45}deg)`; $('#chMsg').textContent = 'Inazunguka...';
+    cDelay(() => { $('#chMsg').textContent = (data.result === 'up' ? 'JUU. ' : 'CHINI. ') + (data.payout > 0 ? 'Umeshinda ' + mTZS(data.payout) : 'Umekosa'); $$('[data-ch]').forEach(x => x.disabled = false); refreshBal(); }, 3100);
+  });
+}
+function gGari() {
+  let id = null, busy = false;
+  const x = l => (l * 33.33 + 16.66) + '%', car = 'position:absolute;font-size:44px;transform:translateX(-50%);transition:.5s';
+  $('#cgame').innerHTML = cHead('gari') + `<p class="note" id="grMsg">Chagua njia kukwepa. Vuka maeneo yote 5 ushinde x7.2.</p>
+  <div style="position:relative;height:260px;border-radius:16px;overflow:hidden;background:repeating-linear-gradient(#fff6 0 24px,#0000 24px 48px) 33% 0/4px 100% no-repeat,repeating-linear-gradient(#fff6 0 24px,#0000 24px 48px) 67% 0/4px 100% no-repeat,#334155">
+  <div id="grBad" style="${car};top:-70px;left:50%">🚧</div><div id="grCar" style="${car};bottom:12px;left:50%">🚘</div></div>
+  <div id="grGo" style="display:none;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px">${['Kushoto', 'Kati', 'Kulia'].map((n, i) => `<button class="btn" data-l="${i}">${n}</button>`).join('')}</div>
+  <div id="grStart">${stakeUI('grs', 500)}<button class="btn" id="grBtn">ANZA SAFARI</button></div>`;
+  const view = on => { $('#grGo').style.display = on ? 'grid' : 'none'; $('#grStart').style.display = on ? 'none' : 'block'; };
+  $('#grBtn').onclick = async () => {
+    const st = +$('#grs').value; if (busy || !okStake(st)) return; busy = true;
+    const {data, error} = await sb.rpc('c_car_start', {p_stake: st}); busy = false; if (error) return toast(error.message);
+    id = data.id; view(true); refreshBal(); $('#grMsg').textContent = `Eneo ${data.step + 1}/5 · Dau ${mTZS(data.stake)}`;
+  };
+  $$('[data-l]').forEach(b => b.onclick = async () => {
+    if (busy) return; busy = true; const lane = +b.dataset.l;
+    const {data, error} = await sb.rpc('c_car_move', {p_id: id, p_lane: lane}); if (error) { busy = false; return toast(error.message); }
+    const bad = $('#grBad'); bad.style.transition = 'none'; bad.style.top = '-70px'; bad.style.left = x(data.blocked); bad.offsetHeight;
+    $('#grCar').style.left = x(lane); bad.style.transition = '.7s linear'; bad.style.top = data.status === 'lost' ? '190px' : '290px';
+    cDelay(() => {
+      busy = false;
+      if (data.status === 'active') return $('#grMsg').textContent = `Umekwepa! Eneo ${data.step + 1}/5`;
+      $('#grMsg').textContent = data.status === 'won' ? 'Umevuka! Umeshinda ' + mTZS(data.payout) : 'Umegonga! Safari imeisha.'; view(false); refreshBal();
+    }, 750);
+  });
+}
+
+// =============== FX TRADER (mchezo) ===============
+CG.push(['fx', 'FX Trader', 'BUY au SELL, x1.9', 'linear-gradient(135deg,#1e3a8a,#0f172a)']);
+CGI.fx = '📈'; GNAME.fx = 'FX Trader';
+function gFx() {
+  let price = 1.085, busy = false, entry = null, bars = [];
+  const add = p => { const b = bars[bars.length - 1]; if (!b || b.n >= 3) bars.push({o: price, h: Math.max(price, p), l: Math.min(price, p), c: p, n: 1}); else { b.h = Math.max(b.h, p); b.l = Math.min(b.l, p); b.c = p; b.n++; } price = p; if (bars.length > 40) bars.shift(); };
+  for (let i = 0; i < 90; i++) add(price + (Math.random() - .5) * .0006);
+  $('#cgame').innerHTML = cHead('fx') + `<p class="note">Mchezo wa bahati: bei hizi ni za kubuni, si soko halisi la forex.</p>
+  <div class="row"><b>TZF/SIM</b><b id="fxP" style="font-variant-numeric:tabular-nums"></b></div>
+  <svg id="fxC" viewBox="0 0 400 220" style="width:100%;background:#0b1220;border-radius:12px"></svg>
+  <p class="note" id="fxMsg" style="text-align:center">Bei itafunga juu au chini baada ya sekunde 15?</p>${stakeUI('fxs', 500)}
+  <div class="grid2"><button class="btn" data-fx="buy" style="background:#16a34a">BUY (juu)</button><button class="btn" data-fx="sell" style="background:#dc2626">SELL (chini)</button></div>`;
+  const draw = () => {
+    const hi = Math.max(...bars.map(b => b.h), entry || 0), lo = Math.min(...bars.map(b => b.l), entry || 9), y = v => 210 - (v - lo) / (hi - lo || 1) * 200;
+    $('#fxC').innerHTML = bars.map((b, i) => { const c = b.c >= b.o ? '#22c55e' : '#ef4444', x = i * 10 + 5; return `<path d="M${x} ${y(b.h)}V${y(b.l)}" stroke="${c}"/><rect x="${x - 3}" y="${y(Math.max(b.o, b.c))}" width="6" height="${Math.max(1, Math.abs(y(b.o) - y(b.c)))}" fill="${c}"/>`; }).join('') + (entry ? `<path d="M0 ${y(entry)}H400" stroke="#facc15" stroke-dasharray="5 4"/>` : '');
+    $('#fxP').textContent = price.toFixed(5);
+  };
+  const lock = v => $$('[data-fx]').forEach(b => b.disabled = v);
+  const idle = () => cDelay(() => { if (!busy) { add(price + (Math.random() - .5) * .0004); draw(); } idle(); }, 700);
+  draw(); idle();
+  $$('[data-fx]').forEach(b => b.onclick = async () => {
+    const st = +$('#fxs').value; if (busy || !okStake(st)) return; busy = true; lock(true);
+    const {data, error} = await sb.rpc('c_fx', {p_dir: b.dataset.fx, p_stake: st});
+    if (error) { busy = false; lock(false); return toast(error.message); }
+    const start = price; entry = start; let i = 0;
+    const tick = () => {
+      add(start + data.path[i] / 100000); draw(); i++;
+      const up = price > start, win = up === (b.dataset.fx === 'buy');
+      if (i < data.path.length) { $('#fxMsg').textContent = `Sekunde ${Math.ceil((data.path.length - i) / 2)} · ${win ? 'Unaongoza' : 'Uko nyuma'}`; return cDelay(tick, 500); }
+      $('#fxMsg').textContent = data.payout > 0 ? 'Umeshinda ' + mTZS(data.payout) : 'Umekosa'; busy = false; lock(false); refreshBal();
+    };
+    tick();
+  });
+}
+
 function loadCasino() {
   casinoStop(); refreshBal(); loadSettings();
   $('#cgame').classList.add('hide'); $('#cgame').innerHTML = ''; $('#clobby').classList.remove('hide');
@@ -1031,7 +1112,7 @@ async function loadCHist() {
 }
 function openGame(g) {
   casinoStop(); $('#clobby').classList.add('hide'); $('#cgame').classList.remove('hide'); window.scrollTo(0, 0);
-  ({slot: gSlot, roulette: gRoulette, mines: gMines, wheel: gWheel, crash: gCrash, dice: gDice, nova: gNova})[g]();
+  ({slot: gSlot, roulette: gRoulette, mines: gMines, wheel: gWheel, crash: gCrash, dice: gDice, nova: gNova, chupa: gChupa, gari: gGari, fx: gFx})[g]();
 }
 
 
