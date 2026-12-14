@@ -6,6 +6,7 @@
 <title>Thrillobet - Beti mechi, Live na Kasino</title>
 <meta name="description" content="Chagua mechi, weka mkeka na ufuatilie matokeo. Thrillobet: dau za mpira, Virtual na Kasino. 18+ pekee.">
 <meta name="theme-color" content="#0e0a1a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ff2e63'/%3E%3Cpath d='M18.5 4 8 18h6.5L13 28l11-15h-6.8z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -238,10 +239,17 @@ nav button[data-v="wallet"]{display:none}
 .nvh{display:flex;gap:6px;overflow-x:auto;padding:12px 0;scrollbar-width:none}.nb{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 14px "Bricolage Grotesque",sans-serif;font-style:normal;color:#fff;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.45),transparent 45%),var(--c)}
 .nvg{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:12px}.nvg button{aspect-ratio:1;border-radius:50%;border:2px solid transparent;font:800 24px "Bricolage Grotesque",sans-serif;color:#fff;cursor:pointer;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.4),transparent 45%),var(--c)}.nvg button.on{border-color:#fff;box-shadow:0 0 0 3px var(--c),0 0 22px var(--c);transform:scale(1.06)}
 .nvq{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:6px}.nvq button{padding:10px 2px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit;cursor:pointer}.nvq button b{display:block;font-size:16px}.nvq button small{color:var(--gold);font-size:11px}.nvq button.on{background:linear-gradient(135deg,#06b6d4,#7c3aed);border-color:transparent}.nvq button.on small{color:#fff}
+#chips{align-items:flex-start}#chips button.chip{flex:none;padding:8px 15px;white-space:nowrap;border-radius:999px;color:var(--mu);font-weight:600;font-size:14px}
+#chips button.chip.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+/* ===== logo v2 ===== */
+.logo{display:flex;align-items:center;gap:7px;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--tx);-webkit-text-fill-color:currentColor;font-size:18px;font-weight:800;font-style:italic;letter-spacing:-.3px;line-height:1}
+.logo .lgm{flex:none;filter:drop-shadow(0 4px 10px rgba(255,46,99,.45))}
+.logo i{font-style:italic;background:linear-gradient(135deg,#ffd75e,#ffb300);color:#1a1033;-webkit-text-fill-color:#1a1033;padding:3px 6px;border-radius:6px;margin-left:-3px}
+@media(max-width:400px){body.guest .lang{display:none}}
 </style>
 </head>
 <body>
-<header><button id="menuBtn" type="button" aria-label="Menu"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><div class="logo" id="logo">Thrillo<i>bet</i></div><div id="gbar"><button class="btn alt" id="gLogin" type="button">Ingia</button><button class="btn" id="gSignup" type="button">Jisajili</button></div><button class="lang" id="langBtn" type="button" aria-label="Switch to English">EN</button><div class="bal hide" id="bal"><span id="balTxt"></span><button class="plus" id="plus" aria-label="Weka pesa">+</button></div></header>
+<header><button id="menuBtn" type="button" aria-label="Menu"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><div class="logo" id="logo" aria-label="Thrillobet"><svg class="lgm" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2e63"/><stop offset="1" stop-color="#7b2ff7"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lgG)"/><path d="M18.5 4 8 18h6.5L13 28l11-15h-6.8z" fill="#fff"/></svg><span>THRILLO</span><i>BET</i></div><div id="gbar"><button class="btn alt" id="gLogin" type="button">Ingia</button><button class="btn" id="gSignup" type="button">Jisajili</button></div><button class="lang" id="langBtn" type="button" aria-label="Switch to English">EN</button><div class="bal hide" id="bal"><span id="balTxt"></span><button class="plus" id="plus" aria-label="Weka pesa">+</button></div></header>
 <div id="toast" role="status"></div>
 <main>
 <!-- AUTH -->
