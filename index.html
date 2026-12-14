@@ -1064,38 +1064,73 @@ function gGari() {
   });
 }
 
-// =============== FX TRADER (mchezo) ===============
-CG.push(['fx', 'FX Trader', 'BUY au SELL, x1.9', 'linear-gradient(135deg,#1e3a8a,#0f172a)']);
+// =============== FX TRADER LIVE (bei ya pamoja kwa wachezaji wote) ===============
+CG.push(['fx', 'FX Trader', 'Live · 15s–5m, x1.9', 'linear-gradient(135deg,#1e3a8a,#0f172a)']);
 CGI.fx = '📈'; GNAME.fx = 'FX Trader';
 function gFx() {
-  let price = 1.085, busy = false, entry = null, bars = [];
-  const add = p => { const b = bars[bars.length - 1]; if (!b || b.n >= 3) bars.push({o: price, h: Math.max(price, p), l: Math.min(price, p), c: p, n: 1}); else { b.h = Math.max(b.h, p); b.l = Math.min(b.l, p); b.c = p; b.n++; } price = p; if (bars.length > 40) bars.shift(); };
-  for (let i = 0; i < 90; i++) add(price + (Math.random() - .5) * .0006);
-  $('#cgame').innerHTML = cHead('fx') + `<p class="note">Mchezo wa bahati: bei hizi ni za kubuni, si soko halisi la forex.</p>
-  <div class="row"><b>TZF/SIM</b><b id="fxP" style="font-variant-numeric:tabular-nums"></b></div>
-  <svg id="fxC" viewBox="0 0 400 220" style="width:100%;background:#0b1220;border-radius:12px"></svg>
-  <p class="note" id="fxMsg" style="text-align:center">Bei itafunga juu au chini baada ya sekunde 15?</p>${stakeUI('fxs', 500)}
-  <div class="grid2"><button class="btn" data-fx="buy" style="background:#16a34a">BUY (juu)</button><button class="btn" data-fx="sell" style="background:#dc2626">SELL (chini)</button></div>`;
+  const DURS = [[15, '15s'], [30, '30s'], [60, '1m'], [180, '3m'], [300, '5m']];
+  let ticks = [], bets = [], off = 0, dur = 15, busy = false, last = 0;
+  $('#cgame').innerHTML = cHead('fx') + `<p class="note">Mchezo wa bahati: bei hizi ni za kubuni, si soko halisi la forex. Bei ni ileile kwa wachezaji wote, live.</p>
+  <div class="row"><div><b>TZF/SIM</b><div class="meta" id="fxL">● LIVE</div></div><div style="text-align:right"><b id="fxP" style="font-size:22px;font-variant-numeric:tabular-nums">—</b><div class="meta" id="fxD"></div></div></div>
+  <svg id="fxC" viewBox="0 0 400 220" style="width:100%;background:#0b1220;border-radius:14px"></svg>
+  <p class="note" style="margin:10px 0 4px">Muda wa biashara</p>
+  <div id="fxDur" style="display:flex;gap:6px;margin-bottom:10px"></div>
+  ${stakeUI('fxs', 500)}
+  <div class="grid2"><button class="btn" data-fx="buy" style="background:#16a34a">▲ BUY (juu)</button><button class="btn" data-fx="sell" style="background:#dc2626">▼ SELL (chini)</button></div>
+  <div id="fxB" style="margin-top:12px"></div>`;
+  const el = $('#fxC');
+  const nowS = () => (Date.now() + off) / 1000;
+  const lastP = () => ticks.length ? ticks[ticks.length - 1][1] : 0;
+  const paintDur = () => { $('#fxDur').innerHTML = DURS.map(([s, l]) => `<button data-d="${s}" style="flex:1;padding:9px 0;border-radius:10px;font-weight:700;border:1px solid ${s === dur ? '#facc15' : '#334155'};background:${s === dur ? '#facc15' : 'transparent'};color:${s === dur ? '#111' : 'inherit'}">${l}</button>`).join(''); $$('[data-d]').forEach(b => b.onclick = () => { dur = +b.dataset.d; paintDur(); }); };
+  paintDur();
   const draw = () => {
-    const hi = Math.max(...bars.map(b => b.h), entry || 0), lo = Math.min(...bars.map(b => b.l), entry || 9), y = v => 210 - (v - lo) / (hi - lo || 1) * 200;
-    $('#fxC').innerHTML = bars.map((b, i) => { const c = b.c >= b.o ? '#22c55e' : '#ef4444', x = i * 10 + 5; return `<path d="M${x} ${y(b.h)}V${y(b.l)}" stroke="${c}"/><rect x="${x - 3}" y="${y(Math.max(b.o, b.c))}" width="6" height="${Math.max(1, Math.abs(y(b.o) - y(b.c)))}" fill="${c}"/>`; }).join('') + (entry ? `<path d="M0 ${y(entry)}H400" stroke="#facc15" stroke-dasharray="5 4"/>` : '');
-    $('#fxP').textContent = price.toFixed(5);
+    const v = ticks.slice(-90), n = v.length; if (n < 2) return;
+    const W = 400, H = 220, R = 62, px = v.map(t => t[1]);
+    const hi = Math.max(...px, ...bets.map(b => b.entry)), lo = Math.min(...px, ...bets.map(b => b.entry)), rg = (hi - lo) || 1e-4;
+    const X = i => i / (n - 1) * (W - R), Y = p => H - 16 - (p - lo) / rg * (H - 32);
+    const up = px[n - 1] >= px[0], c = up ? '#22c55e' : '#ef4444';
+    const line = v.map((t, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(t[1]).toFixed(1)}`).join('');
+    const ly = Y(px[n - 1]).toFixed(1), lx = X(n - 1).toFixed(1);
+    el.innerHTML = `<defs><linearGradient id="fxg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".35"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs>
+    <path d="${line}L${lx} ${H}L0 ${H}Z" fill="url(#fxg)"/>
+    <path d="${line}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M0 ${ly}H${W}" stroke="${c}" stroke-dasharray="2 4" opacity=".6"/>
+    ${bets.map(b => { const y = Y(b.entry).toFixed(1), k = b.dir === 'buy' ? '#22c55e' : '#ef4444'; return `<path d="M0 ${y}H${W - R}" stroke="${k}" stroke-dasharray="6 4"/><text x="${W - R + 4}" y="${+y + 3}" font-size="9" fill="${k}">${b.dir === 'buy' ? '▲' : '▼'} ${b.entry.toFixed(5)}</text>`; }).join('')}
+    <circle cx="${lx}" cy="${ly}" r="4" fill="${c}"><animate attributeName="r" values="4;7;4" dur="1.2s" repeatCount="indefinite"/></circle>
+    <rect x="${W - R + 2}" y="${+ly - 9}" width="${R - 4}" height="18" rx="4" fill="${c}"/><text x="${W - R / 2}" y="${+ly + 4}" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">${px[n - 1].toFixed(5)}</text>`;
+    const pips = (px[n - 1] - px[Math.max(0, n - 31)]) * 10000;
+    $('#fxP').textContent = px[n - 1].toFixed(5); $('#fxP').style.color = c;
+    $('#fxD').textContent = (pips >= 0 ? '+' : '') + pips.toFixed(1) + ' pips (30s)'; $('#fxD').style.color = c;
   };
-  const lock = v => $$('[data-fx]').forEach(b => b.disabled = v);
-  const idle = () => cDelay(() => { if (!busy) { add(price + (Math.random() - .5) * .0004); draw(); } idle(); }, 700);
-  draw(); idle();
+  const drawBets = () => {
+    const p = lastP();
+    $('#fxB').innerHTML = bets.map(b => {
+      const left = Math.max(0, Math.ceil(b.exp - nowS())), buy = b.dir === 'buy', lead = p !== b.entry && (p > b.entry) === buy;
+      return `<div class="row"><div><b style="color:${buy ? '#22c55e' : '#ef4444'}">${buy ? '▲ BUY' : '▼ SELL'}</b> · ${mTZS(b.stake)}<div class="meta">Uliingia ${b.entry.toFixed(5)} · ${p === b.entry ? 'Sawa' : lead ? 'Unaongoza' : 'Uko nyuma'}</div></div><b style="font-variant-numeric:tabular-nums">${left}s</b></div>`;
+    }).join('') || '<p class="note" style="text-align:center">Hakuna biashara wazi. Chagua muda, kisha BUY au SELL.</p>';
+  };
+  const poll = async () => {
+    const {data, error} = await sb.rpc('c_fx_state', {p_since: last ? new Date(last * 1000).toISOString() : null});
+    if (!el.isConnected || error || !data) return;
+    off = data.now - Date.now();
+    data.ticks.forEach(t => ticks.push([+t[0], +t[1]]));
+    if (ticks.length > 200) ticks = ticks.slice(-200);
+    if (ticks.length) last = ticks[ticks.length - 1][0];
+    bets = data.bets.map(b => ({...b, entry: +b.entry, stake: +b.stake, exp: +b.exp}));
+    $('#fxL').textContent = '● LIVE · wachezaji ' + data.players;
+    (data.settled || []).forEach(s => toast(s.status === 'won' ? `✅ ${s.dir.toUpperCase()} umeshinda ${mTZS(s.payout)}` : s.status === 'tie' ? 'Bei imefungwa sawa — dau limerudishwa' : `❌ ${s.dir.toUpperCase()} umekosa`));
+    if (data.settled && data.settled.length) refreshBal();
+    draw(); drawBets();
+  };
+  const loop = async () => { try { await poll(); } catch (e) {} if (el.isConnected) cDelay(loop, 1000); };
+  loop();
   $$('[data-fx]').forEach(b => b.onclick = async () => {
-    const st = +$('#fxs').value; if (busy || !okStake(st)) return; busy = true; lock(true);
-    const {data, error} = await sb.rpc('c_fx', {p_dir: b.dataset.fx, p_stake: st});
-    if (error) { busy = false; lock(false); return toast(error.message); }
-    const start = price; entry = start; let i = 0;
-    const tick = () => {
-      add(start + data.path[i] / 100000); draw(); i++;
-      const up = price > start, win = up === (b.dataset.fx === 'buy');
-      if (i < data.path.length) { $('#fxMsg').textContent = `Sekunde ${Math.ceil((data.path.length - i) / 2)} · ${win ? 'Unaongoza' : 'Uko nyuma'}`; return cDelay(tick, 500); }
-      $('#fxMsg').textContent = data.payout > 0 ? 'Umeshinda ' + mTZS(data.payout) : 'Umekosa'; busy = false; lock(false); refreshBal();
-    };
-    tick();
+    const st = +$('#fxs').value; if (busy || !okStake(st)) return;
+    const all = $$('[data-fx]'); busy = true; all.forEach(x => x.disabled = true);
+    const {error} = await sb.rpc('c_fx_bet', {p_dir: b.dataset.fx, p_dur: dur, p_stake: st});
+    busy = false; all.forEach(x => x.disabled = false);
+    if (error) return toast(error.message);
+    refreshBal(); poll();
   });
 }
 
