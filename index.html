@@ -427,6 +427,7 @@ setTimeout(function(){window.splashDone&&window.splashDone()},9000);
   </div>
   <button class="btn" id="addEv">Ongeza mechi</button>
   <h2 style="margin-top:24px">Mechi za mkono (LIVE)</h2><p class="note">Mechi ulizoziandika wewe. Sasisha magoli na dakika zikiendelea, kisha maliza mwishoni.</p><div id="manEvs"></div>
+  <h2 style="margin-top:24px">Live betting</h2><p class="note">Weka odds kisha washa. Goli likibadilika, dau linafungwa lenyewe.</p><div id="lbEvs"></div>
   <h2 style="margin-top:24px">Maliza mechi</h2><div id="openEvs"></div>
   <h2 style="margin-top:24px">Kumbukumbu za admin</h2><div id="audit"></div>
 </section>
@@ -605,7 +606,7 @@ const row = (e, live) => {
   return `<div class="ev"><div class="meta" style="display:flex;justify-content:space-between;gap:8px"><span>${live ? '<span class="live">● LIVE' + (e.live_phase === 'HT' ? ' · Mapumziko' : e.live_min ? ' · ' + e.live_min + "'" : '') + '</span> · ' : ''}${esc(e.league)}</span><span>${when}</span></div>
     <div class="mrow"><div class="tm"><div>${crest(e.home)}<span>${esc(e.home)}</span></div><div>${crest(e.away)}<span>${esc(e.away)}</span></div></div>
     ${live ? `<div class="score"><div>${e.home_goals ?? '-'}</div><div>${e.away_goals ?? '-'}</div></div>` : `<div class="odds">${mw ? ['home','draw','away'].map(p => BTN(e, 'mw|' + p, mw[p], TR[p])).join('') : ''}</div>`}</div>
-    ${live ? '<p class="note" style="margin:6px 0 0">Mechi inaendelea. Dau limefungwa.</p>' : (e.markets ? (more ? `<details><summary>+${n} machaguo</summary>${more}</details>` : '') : (mw ? `<details data-lz="${e.id}"><summary>Machaguo zaidi</summary><div class="lzb"><p class="note">Inapakia...</p></div></details>` : ''))}</div>`;
+    ${live ? (e.live_bet && mw ? `<div class="odds" style="margin-top:8px">${['home','draw','away'].map(p => BTN(e, 'mw|' + p, mw[p], TR[p])).join('')}</div>` : '<p class="note" style="margin:6px 0 0">Mechi inaendelea. Dau limefungwa.</p>') : (e.markets ? (more ? `<details><summary>+${n} machaguo</summary>${more}</details>` : '') : (mw ? `<details data-lz="${e.id}"><summary>Machaguo zaidi</summary><div class="lzb"><p class="note">Inapakia...</p></div></details>` : ''))}</div>`;
 };
 const SVG_WIN = `<svg class="bsvg" viewBox="0 0 160 120" aria-hidden="true"><g fill="#ffb800"><path d="M62 30h36v22a18 18 0 0 1-36 0z"/><rect x="74" y="68" width="12" height="14"/><rect x="62" y="82" width="36" height="8" rx="3"/></g><path d="M62 36H50a8 12 0 0 0 12 18M98 36h12a8 12 0 0 1-12 18" fill="none" stroke="#ffb800" stroke-width="4"/><g stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"><circle cx="22" cy="46" r="7" fill="#fff"/><path d="M22 54v22M22 60l-12-16M22 60l12-16M22 76l-8 18M22 76l8 18"/><circle cx="138" cy="46" r="7" fill="#fff"/><path d="M138 54v22M138 60l-12-16M138 60l12-16M138 76l-8 18M138 76l8 18"/></g><g><circle cx="46" cy="18" r="3" fill="#ff3d71"/><circle cx="116" cy="14" r="3" fill="#3ddc97"/><circle cx="84" cy="10" r="3" fill="#fff"/><circle cx="30" cy="100" r="3" fill="#ffb800"/><circle cx="130" cy="104" r="3" fill="#ff3d71"/></g></svg>`;
 function bannerHtml(b) {
@@ -651,7 +652,7 @@ async function loadVHome() {
 async function loadEvents() {
   refreshBal(); loadBanners(); loadSettings();
   const base = 'id,league,home,away,starts_at,status,home_goals,away_goals,mw:markets->mw', qe = c => sb.from('events').select(c).eq('status', 'open').gt('starts_at', new Date(Date.now() - 3 * 3600e3).toISOString()).order('starts_at');
-  let r = await qe(base + ',live_min,live_phase'); if (r.error) r = await qe(base); const {data, error} = r;
+  let r = await qe(base + ',live_min,live_phase,live_bet'); if (r.error) r = await qe(base); const {data, error} = r;
   EV = data || []; EVDBG = '';
   if (error) EVDBG = ' (Hitilafu ya database: ' + error.message + ')';
   else if (!EV.length) { const c = await sb.from('events').select('id', {count: 'exact', head: true}); EVDBG = ' (Mechi kwenye database: ' + (c.count ?? '?') + ', zilizo wazi na zijazo: 0. Angalia safu status = open na starts_at.)'; }
@@ -735,9 +736,9 @@ async function syncOdds() {
   const reg = picks.filter(x => !x.v), vir = picks.filter(x => x.v), gone = x => { picks = picks.filter(y => y !== x); changed = true; toast('Mechi moja imeondolewa (imeanza au haipo)'); };
   const upd = (x, o) => { if (+o !== x.o) { x.old ??= x.o; x.o = +o; changed = true; } };
   if (reg.length) {
-    const {data} = await sb.from('events').select('id,markets,status,starts_at').in('id', reg.map(x => x.e));
+    const {data} = await sb.from('events').select('id,markets,status,starts_at,live_bet').in('id', reg.map(x => x.e));
     for (const x of reg) {
-      const ev = data?.find(d => d.id === x.e), [m, ...rest] = x.p.split('|'), o = ev && ev.status === 'open' && new Date(ev.starts_at) > new Date() ? ev.markets?.[m]?.o?.[rest.join('|')] : null;
+      const ev = data?.find(d => d.id === x.e), [m, ...rest] = x.p.split('|'), o = ev && ev.status === 'open' && (new Date(ev.starts_at) > new Date() || (ev.live_bet && m === 'mw')) ? ev.markets?.[m]?.o?.[rest.join('|')] : null;
       o ? upd(x, o) : gone(x);
     }
   }
@@ -881,6 +882,20 @@ $('#wd').onclick = () => { const a = +$('#amt').value;
   if (confirm(`Toa TZS ${fmt(a)} kwenda ${$('#phn').value}?`)) payCall('abliner-withdraw', a, 'Ombi la kutoa pesa limetumwa'); };
 
 // ---- admin
+async function loadLiveBet() {
+  const {data, error} = await sb.from('events').select('id,home,away,live_bet,mw:markets->mw').eq('status', 'open').lte('starts_at', new Date().toISOString()).order('starts_at', {ascending: false}).limit(200);
+  const box = $('#lbEvs');
+  if (error) return box.innerHTML = `<p class="note">${esc(error.message)}</p>`;
+  box.innerHTML = data.map(e => `<div class="ev" data-id="${e.id}"><div class="teams">${esc(e.home)} vs ${esc(e.away)}</div><div class="meta">${e.live_bet ? 'Dau LIMEWASHWA' : 'Dau limefungwa'}</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${[['home','1'],['draw','X'],['away','2']].map(([k, l]) => `<input type="number" step="0.01" min="1.01" style="min-width:0" data-k="${k}" placeholder="${l}" aria-label="Odds ${l}" value="${e.mw?.o?.[k] ?? ''}">`).join('')}</div>
+    <button class="btn" data-on="1">${e.live_bet ? 'Sasisha odds' : 'Washa dau'}</button><button class="btn alt" data-on="0" style="margin-top:8px">Funga dau</button></div>`).join('') || '<p class="note">Hakuna mechi inayoendelea.</p>';
+  box.onclick = async ev => {
+    const b = ev.target.closest('[data-on]'); if (!b) return;
+    const c = b.closest('[data-id]'), on = b.dataset.on === '1', o = k => +c.querySelector(`[data-k="${k}"]`).value || null;
+    if (on && !['home','draw','away'].every(k => o(k) > 1)) return toast('Weka odds zote tatu (zaidi ya 1)');
+    if (await rpc('admin_live_bet', {p_event: +c.dataset.id, p_on: on, p_h: o('home'), p_d: o('draw'), p_a: o('away')})) { toast(on ? 'Dau limewashwa' : 'Dau limefungwa'); loadLiveBet(); }
+  };
+}
 let bnAdmin = [];
 async function shrink(file) {
   const img = await createImageBitmap(file), k = Math.min(1, 1200 / img.width), c = document.createElement('canvas');
@@ -955,7 +970,7 @@ $('#pq').oninput = renderPlayers;
 async function loadAudit() { const {data: a} = await sb.from('audit_log').select('*').order('created_at', {ascending: false}).limit(15);
   $('#audit').innerHTML = a?.map(x => `<div class="row"><span>${esc(x.action)}</span><span class="meta">${new Date(x.created_at).toLocaleString('sw-TZ')}</span></div>`).join('') || ''; }
 async function loadAdmin() {
-  loadAdminStats(); loadSupportAdmin(); loadSettingsAdmin(); loadPlayers(); loadBannersAdmin(); loadManual();
+  loadAdminStats(); loadSupportAdmin(); loadSettingsAdmin(); loadPlayers(); loadBannersAdmin(); loadManual(); loadLiveBet();
   const {data} = await sb.from('events').select('id,home,away,league,starts_at').eq('status', 'open').lt('starts_at', new Date().toISOString()).order('starts_at').limit(100);
   $('#openEvs').innerHTML = data?.map(e => `<div class="ev"><div class="teams">${esc(e.home)} vs ${esc(e.away)}</div>
     <div class="meta">Magoli ya mwisho (dakika 90)</div><div class="grid2"><input type="number" min="0" inputmode="numeric" placeholder="${esc(e.home)}" aria-label="Magoli ya mwisho ${esc(e.home)}" id="hg${e.id}"><input type="number" min="0" inputmode="numeric" placeholder="${esc(e.away)}" aria-label="Magoli ya mwisho ${esc(e.away)}" id="ag${e.id}"></div>
@@ -1668,15 +1683,15 @@ async function refreshLive(){
   if(!ids.length){renderEvents();return}
   liveBusy=true;
   try{
-    const {data,error}=await sb.from('events').select('id,status,home_goals,away_goals,live_min,live_phase').in('id',ids);
+    const {data,error}=await sb.from('events').select('id,status,home_goals,away_goals,live_min,live_phase,live_bet,mw:markets->mw').in('id',ids);
     if(error||!data)return;
     let ch=false;
     data.forEach(d=>{const e=EV.find(x=>x.id===d.id);if(!e)return;
-      if(['home_goals','away_goals','live_min','live_phase','status'].some(k=>e[k]!==d[k])){Object.assign(e,d);ch=true}});
+      if(['home_goals','away_goals','live_min','live_phase','status','live_bet','mw'].some(k=>JSON.stringify(e[k])!==JSON.stringify(d[k]))){Object.assign(e,d);ch=true}});
     if(ch){EV=EV.filter(e=>e.status==='open');renderEvents()}
   }finally{liveBusy=false}
 }
-setInterval(refreshLive,15000);
+setInterval(refreshLive,5000);
 </script>
 <script>
 // Referral: nasa ?ref= kutoka kwenye link, na toa link ya mtumiaji
