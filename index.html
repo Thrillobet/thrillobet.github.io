@@ -1070,7 +1070,7 @@ CGI.fx = '📈'; GNAME.fx = 'FX Trader';
 function gFx() {
   const DURS = [[15, '15s'], [30, '30s'], [60, '1m'], [180, '3m'], [300, '5m']];
   let ticks = [], bets = [], off = 0, dur = 15, busy = false, last = 0;
-  $('#cgame').innerHTML = cHead('fx') + `<p class="note">Mchezo wa bahati: bei hizi ni za kubuni, si soko halisi la forex. Bei ni ileile kwa wachezaji wote, live.</p>
+  $('#cgame').innerHTML = cHead('fx') + `<p class="note">Simulated market. Prices are the same for all players, live.</p>
   <div class="row"><div><b>TZF/SIM</b><div class="meta" id="fxL">● LIVE</div></div><div style="text-align:right"><b id="fxP" style="font-size:22px;font-variant-numeric:tabular-nums">—</b><div class="meta" id="fxD"></div></div></div>
   <svg id="fxC" viewBox="0 0 400 220" style="width:100%;background:#0b1220;border-radius:14px"></svg>
   <p class="note" style="margin:10px 0 4px">Muda wa biashara</p>
