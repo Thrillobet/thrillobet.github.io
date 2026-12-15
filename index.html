@@ -261,6 +261,81 @@ nav button[data-v="wallet"]{display:none}
 .logo i{font-style:italic;background:linear-gradient(135deg,#ffd75e,#ffb300);color:#1a1033;-webkit-text-fill-color:#1a1033;padding:3px 6px;border-radius:6px;margin-left:-3px}
 @media(max-width:400px){body.guest .lang{display:none}}
 .supTa{width:100%;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;margin-top:8px}.depNotice{background:var(--card);border:1px solid var(--gold);border-radius:10px;padding:10px;font-weight:600}
+/* ===== v4: dark purple + amber (Simple Bet look) ===== */
+:root{--bg:#130e1d;--card:#221a31;--line:#2c2340;--tx:#fff;--mu:#8e86a3;--hot:#f5a800;--gold:#f5a800;--ok:#34d3a0}
+body{background:linear-gradient(180deg,#1f1633 0%,#130e1d 36%,#0f0a17 100%);background-attachment:fixed}
+header{background:rgba(19,14,29,.94);border-bottom:0}
+.bal{background:var(--card);border-color:var(--line)}
+.btn{background:var(--gold);color:#1a1426;box-shadow:none;border-radius:14px}.btn.alt{background:var(--card);color:var(--tx)}
+.plus,.sb-count,.sb-view,.tabs button.on{color:#1a1426}
+.slipbar{background:#0f0a17;border-top:2px solid var(--gold);box-shadow:none}
+.odd b{color:var(--tx)}
+.odd.on{background:var(--gold);border-color:var(--gold);box-shadow:none}.odd.on b,.odd.on small{color:#1a1426}
+/* page head */
+.pghead{display:flex;align-items:center;justify-content:space-between;margin:2px 0 14px}.pghead h1{margin:0;font-size:26px;font-weight:700;letter-spacing:-.5px}
+.pgi button{background:none;border:0;color:var(--tx);padding:6px;cursor:pointer}
+#v-matches .sub{font-size:14px;font-weight:700;margin:0 0 10px}
+#evq{display:none;background:var(--card);border-color:var(--line)}#evq.show{display:block}
+/* chips */
+#v-matches .chips{position:static;background:none;padding:0 0 14px;gap:8px}
+#chips button.chip{background:var(--card);border:0;color:var(--mu);padding:9px 18px}
+#chips button.chip.on{background:var(--gold);color:#1a1426;border:0}
+/* promo banner */
+.bn{margin-bottom:6px}
+.bnc{flex:0 0 100%;min-height:128px;padding:16px 16px 16px 46%;border-radius:16px;box-shadow:none;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.bnc.grass{background:linear-gradient(90deg,rgba(12,20,10,.05),rgba(12,20,10,.88) 58%),repeating-linear-gradient(100deg,#3a6b2f 0 26px,#44793a 26px 52px)}
+.bnc b{max-width:none;font-size:16px}.bnc p{max-width:none;font-size:11px;color:#d3dacd;margin:4px 0 12px}
+.bnc .btn{width:auto;padding:9px 18px;background:#fff;color:#15101f;border-radius:999px;font-size:12px}
+.bball{position:absolute;left:-12px;bottom:-16px;width:46%;max-width:150px}
+/* league groups + match cards */
+.lh{margin:20px 0 8px}.lh b{display:block;font-size:15px}.lh small{color:var(--mu);font-size:11px}
+.ev{background:var(--card);border:0;border-radius:14px;padding:12px;margin-bottom:10px}
+.evh{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mu)}
+.evt{color:var(--gold);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.o3{display:grid;grid-template-columns:repeat(3,1fr);background:#171021;border-radius:12px;margin-top:10px;overflow:hidden}
+.odd.o3b{display:flex;align-items:center;justify-content:center;gap:9px;height:54px;width:auto;background:none;border:0;border-radius:0;padding:0;box-shadow:none}
+.o3b+.o3b{border-left:1px solid var(--line)}
+.o3b b{font-size:19px;font-weight:600;color:var(--tx)}.o3b small{display:inline;font-size:13px;color:var(--mu)}
+.odd.on.o3b{background:var(--gold);box-shadow:none}
+.o3b .cr{width:24px;height:24px}
+.lsc{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-weight:600}.lsc b{color:var(--gold);font-size:20px}.lsc span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lsc span:last-child{text-align:right}
+/* bottom nav */
+nav{height:64px;background:#120d1b;border-top:1px solid #231b33;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+nav button{color:#7d7592}nav button.on{color:var(--gold);background:none;box-shadow:none}
+nav button.on svg{color:var(--gold);transform:none;filter:none}nav button.on::before{display:none}nav .nlive svg{color:currentColor}
+/* guest onboarding */
+.gob{display:none;flex-direction:column;align-items:center;text-align:center;min-height:calc(100vh - 140px);margin:-16px -16px 18px;padding:36px 24px 28px;background:radial-gradient(420px 320px at 50% 108%,rgba(245,168,0,.4),transparent 70%),linear-gradient(180deg,#2a1f45,#130e1d 72%)}
+body.guest .gob{display:flex}
+.gob .top{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gob .ring{width:130px;height:130px;margin-bottom:18px}
+.gob h1{margin:0;font-size:32px;font-weight:700}.gob .tg{color:var(--mu);font-size:12px;margin:6px 0 0}
+.gob .bot{width:100%;display:flex;flex-direction:column;align-items:center}
+.gob .ds{font-size:13px;max-width:260px;margin:0 0 14px}
+.gob .dots{display:flex;gap:5px;margin-bottom:16px}.gob .dots i{width:5px;height:5px;border-radius:50%;background:#5b5170}.gob .dots i:first-child{background:#fff}
+.gob .btn{background:#fff;color:#15101f;border-radius:999px;width:100%;max-width:360px}
+.gob a{color:var(--mu);font-size:13px;margin-top:14px;text-decoration:none}
+/* ===== v5: bets (mkeka) styled like reference ===== */
+.bchips{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px}.bchips button{flex:0 0 auto;border:0;border-radius:999px;background:var(--card);color:var(--mu);padding:8px 16px;font:inherit;font-size:13px;cursor:pointer}.bchips button.on{background:var(--gold);color:#1a1426;font-weight:700}
+.bh{display:flex;gap:10px;margin-bottom:14px;cursor:pointer}.bh-d{flex:0 0 38px;text-align:center;padding-top:6px}.bh-d b{display:block;font-size:22px;color:#d6d1e2;line-height:1}.bh-d small{color:var(--mu);font-size:11px}
+.bh-c{flex:1;min-width:0;background:var(--card);border-radius:6px;overflow:hidden}
+.bh-t{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;font-weight:700;font-size:14px;background:#1f7a2e;color:#fff}
+.bh-t.s-pending{background:#a77400}.bh-t.s-lost{background:#8d2b2b}.bh-t.s-void,.bh-t.s-partial{background:#55506a}
+.bh-r{display:flex;justify-content:space-between;padding:9px 12px 0;font-size:13px;color:var(--mu)}.bh-r b{color:var(--tx);font-size:14px}.bh-r b.rw{color:#7ddc3a;font-size:17px}
+.bh-m{margin:10px 12px 0;padding:10px 0 0;border-top:1px solid var(--line);font-size:12px;color:#c9c3d8}.bh-m div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:3px}.bh-m .mu{color:var(--mu)}
+.bh-b{display:flex;justify-content:flex-end;padding:6px 12px 12px}.bh-b .shr{background:#1f7a2e;border:0;color:#fff;border-radius:4px;padding:8px 16px;font-size:12px}
+#bdet{position:fixed;inset:0;z-index:60;overflow-y:auto;background:#e8ecef;color:#1c2128;font-family:inherit}#bdet.hide{display:none}
+.bd-top{display:flex;align-items:center;gap:18px;padding:18px 16px;font-size:17px}.bd-top button{background:none;border:0;font-size:24px;color:#1c2128;cursor:pointer;padding:0}
+.bd-card{background:#fff;margin:0 12px 24px;border:1px solid #d3d9de;border-radius:8px;padding:16px}
+.bd-hero{display:flex;gap:16px;align-items:center;padding:8px 0 18px;border-bottom:1px solid #d8dee3}.bd-tr{font-size:56px;line-height:1}.bd-hero small{display:block;color:#59626b;font-size:15px}.bd-hero b{font-size:20px;line-height:1.25}
+.bd-row1{display:flex;justify-content:space-between;align-items:center;margin:14px 0}.bd-row1>b{font-size:20px;font-weight:600}.bd-row1 i{display:inline-block;font-style:normal;border:2px solid #1c2128;border-radius:50%;width:30px;height:30px;line-height:26px;text-align:center;font-size:15px;margin-left:6px}
+.pill{border-radius:999px;padding:9px 20px;font-weight:700;font-size:16px;background:#a6e22e;color:#1c2128}.pill.s-pending{background:#ffd666}.pill.s-lost{background:#f3a0a0}.pill.s-void,.pill.s-partial{background:#cfd5da}
+.bd-box{background:#f3f5f7;border-radius:8px;padding:8px 8px 14px}.bd-r{display:flex;justify-content:space-between;align-items:center;padding:9px 8px;font-size:15px}.bd-r span{color:#59626b;font-weight:600;letter-spacing:.3px}.bd-r b{font-size:17px}
+.bd-tax{display:flex;justify-content:space-between;background:#dfe9ec;border-radius:6px;padding:12px;margin:4px 0;color:#59626b;font-size:14px}
+.bd-pay b{font-size:23px}
+.bd-share{display:block;width:100%;margin:16px 0;padding:15px;border:0;border-radius:6px;background:#a6e22e;color:#1c2128;font:inherit;font-weight:800;font-size:16px;letter-spacing:.3px;cursor:pointer;box-shadow:0 2px 0 #82b81c}
+.bd-legs{border-top:1px solid #d8dee3}.bd-l{padding:14px 0;border-bottom:1px solid #d8dee3}.bd-lt{color:#6a737c;font-size:15px}.bd-lr{display:flex;justify-content:space-between;gap:10px;margin-top:6px;align-items:baseline}
+.bd-m{font-weight:600;font-size:16px}.bd-o{font-size:20px;font-weight:600;white-space:nowrap}.bd-o.s-won{color:#7ac51f}.bd-o.s-lost{color:#d64545}.bd-o.s-pending{color:#c08a00}.bd-o.s-void{color:#6a737c}
+#bdet .mu{color:#6a737c;font-size:15px}.bd-sc{font-size:17px}.bd-p{font-weight:600;margin-top:8px;font-size:15px}.bd-pl{text-align:center;color:#6a737c;font-size:14px;margin:18px 0 4px}
 </style>
 </head>
 <body>
@@ -310,6 +385,7 @@ setTimeout(function(){window.splashDone&&window.splashDone()},9000);
 <div id="iosHelp" class="hide"><div class="box"><h3>Weka Thrillobet kwenye simu</h3><ol><li>Bonyeza kitufe cha <b>Share</b> (mraba wenye mshale wa juu) chini ya Safari.</li><li>Chagua <b>Add to Home Screen</b> (Ongeza kwenye Skrini ya Nyumbani).</li><li>Bonyeza <b>Add</b>. Ikoni itaonekana kwenye simu yako.</li></ol><button id="iosOk" type="button">Sawa</button></div></div>
 <main>
 <!-- AUTH -->
+<div id="bdet" class="hide"></div>
 <section id="auth" class="hide"><button id="authX" type="button" aria-label="Funga">&times;</button>
   <h2 id="authTitle">Ingia Thrillobet</h2>
   <label for="em">Namba ya simu</label><input id="em" type="tel" inputmode="tel" autocomplete="tel" placeholder="07xxxxxxxx">
@@ -323,10 +399,18 @@ setTimeout(function(){window.splashDone&&window.splashDone()},9000);
 
 <!-- MATCHES -->
 <section id="v-matches" class="hide">
-    <div class="bn" id="promoList"></div>
-  <div class="loadc"><input id="codeIn" placeholder="Namba ya mkeka (mfano K7M2QA)" maxlength="8" autocapitalize="characters" aria-label="Namba ya mkeka"><button class="btn alt" id="codeGo" style="width:auto;padding:10px 16px">Pakia</button></div>
+<div class="gob">
+    <div class="top"><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="rgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc233"/><stop offset=".6" stop-color="#d98e00"/><stop offset="1" stop-color="#5a3a00" stop-opacity=".5"/></linearGradient></defs><circle cx="60" cy="62" r="40" fill="none" stroke="url(#rgG)" stroke-width="17" stroke-linecap="round" stroke-dasharray="178 74" transform="rotate(-20 60 62)"/><g transform="translate(94 26)"><circle r="11" fill="#fff"/><path d="M0-5 5-1.5 3 4H-3L-5-1.5z" fill="#1a1426"/></g></svg>
+      <h1>Thrillobet</h1><p class="tg">Bashiri matokeo ya mechi na ushinde pesa!</p></div>
+    <div class="bot"><p class="ds">Angalia odds za hivi karibuni na weka dau mtandaoni kwa urahisi.</p><div class="dots"><i></i><i></i><i></i></div>
+      <button class="btn" id="gobGo" type="button">Endelea</button><a href="#" id="gobIn">Nina akaunti? Ingia</a></div></div>
+  <div class="pghead"><h1>Nyumbani</h1><div class="pgi"><button id="srchBtn" type="button" aria-label="Tafuta"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></button></div></div>
+  <h2 class="sub">Mechi zijazo</h2>
   <div class="chips" id="chips"></div>
-  <input id="evq" placeholder="Tafuta timu au ligi..." aria-label="Tafuta mechi"><h2>Mechi za leo</h2><div class="colh"><span>1</span><span>X</span><span>2</span></div><div id="events"></div>
+  <input id="evq" placeholder="Tafuta timu au ligi..." aria-label="Tafuta mechi">
+  <div class="bn" id="promoList"></div>
+  <div class="loadc"><input id="codeIn" placeholder="Namba ya mkeka (mfano K7M2QA)" maxlength="8" autocapitalize="characters" aria-label="Namba ya mkeka"><button class="btn alt" id="codeGo" style="width:auto;padding:10px 16px">Pakia</button></div>
+  <div id="events"></div>
   <p class="disc">18+ Cheza kwa kuwajibika. Kubeti kunaweza kusababisha uraibu na hasara ya kifedha.</p>
 </section>
 <section id="v-live" class="hide"><h2>LIVE</h2><div id="liveList"></div></section>
@@ -598,7 +682,7 @@ function mkt(e, k, m) {
   return `<div class="meta" style="margin:12px 0 6px">${esc(m.n)}</div><div style="display:grid;gap:6px;grid-template-columns:repeat(${lines ? 2 : 3},1fr)">${keys.map(x => BTN(e, k + '|' + x, m.o[x], esc(pl(k + '|' + x).split(' · ')[1]))).join('')}</div>`;
 }
 const moreHtml = e => { const M = e.markets || {}; return Object.entries(GT).map(([g, t]) => { const h = ORDER.filter(k => M[k]?.g === g).map(k => mkt(e, k, M[k])).join(''); return h ? `<div style="margin-top:16px;font-weight:800;color:var(--hot)">${t}</div>${h}` : ''; }).join(''); };
-const row = (e, live) => {
+let row = (e, live) => {
   const M = e.markets || {}, mw = e.mw?.o ?? M.mw?.o;
   const n = Object.entries(M).reduce((a, [k, m]) => a + (k === 'mw' ? 0 : Object.keys(m.o).length), 0);
   const more = e.markets ? moreHtml(e) : '';
@@ -829,31 +913,60 @@ $('#vq').oninput = () => { vLimit = 40; renderVirtual(); };
 // ---- my bets / wallet
 async function loadBets() {
   const [s, a, vb] = await Promise.all([
-    sb.from('bets').select('*, events(home, away, starts_at, home_goals, away_goals)').order('created_at', {ascending: false}).limit(50),
-    sb.from('accas').select('*, acca_legs(pick, odds, status, mult, events(home, away, starts_at, home_goals, away_goals))').order('created_at', {ascending: false}).limit(50),
-    sb.from('vbets').select('*, vlegs(match_id, pick, odds, status, vmatches(home, away, starts_at))').order('created_at', {ascending: false}).limit(50)]);
+    sb.from('bets').select('*, events(home, away, league, starts_at, home_goals, away_goals)').order('created_at', {ascending: false}).limit(50),
+    sb.from('accas').select('*, acca_legs(pick, odds, status, mult, events(home, away, league, starts_at, home_goals, away_goals))').order('created_at', {ascending: false}).limit(50),
+    sb.from('vbets').select('*, vlegs(match_id, pick, odds, status, vmatches(home, away, league, starts_at))').order('created_at', {ascending: false}).limit(50)]);
   const ids = [...new Set((vb.data || []).flatMap(k => k.vlegs.map(l => l.match_id)).filter(Boolean))]; let VS = {};
   if (ids.length) { const r = await sb.rpc('v_my_scores', {p_ids: ids.slice(0, 100)}); VS = r.data || {}; }
-  const regInfo = (ev, st) => { if (!ev || !ev.starts_at || new Date(ev.starts_at) > new Date()) return ev?.starts_at ? `<small>Inaanza ${new Date(ev.starts_at).toLocaleString('sw-TZ', {dateStyle: 'short', timeStyle: 'short'})}</small>` : '';
-    const sc = ev.home_goals != null && ev.away_goals != null ? `${ev.home_goals}-${ev.away_goals}` : '-';
-    return st === 'pending' ? `<small class="live">● INAENDELEA · ${sc}</small>` : `<small>Matokeo ${sc}</small>`; };
-  const vInfo = l => { const v = VS[l.match_id], m = l.vmatches;
-    if (!v) return `<small>Inaanza ${new Date(m.starts_at).toLocaleTimeString('sw-TZ', {hour: '2-digit', minute: '2-digit'})}</small>`;
-    const gl = v.goals.map(g => `⚽ ${gmLabel(g.m)} ${esc(g.t === 'h' ? m.home : m.away)}`).join(' · ');
-    return (v.done ? `<small>Mwisho ${v.hg}-${v.ag}</small>` : `<small class="live">● LIVE ${gmLabel(v.gm)} · ${v.hg}-${v.ag}</small>`) + (gl ? `<small>${gl}</small>` : ''); };
-  const L = {pending: 'Inasubiri', lost: 'Umepoteza', void: 'Imerudishwa', partial: 'Imerudishwa nusu'}, sym = {pending: '•', won: '✓', lost: '✗', void: '↺', partial: '↺'};
-  const stt = x => x.status === 'won' ? 'Umeshinda ' + fmt(x.payout) : L[x.status];
-  const card = (x, legs, title) => ({t: x.created_at, h: `<div class="bt"><div class="bt-h"><b>${title} #${esc(x.code || x.id)}</b><span class="${x.status}">${stt(x)}</span></div>${legs}<div class="bt-f"><span class="meta">Odds ${x.total_odds ?? x.odds} · Dau TZS ${fmt(x.stake)}</span><button class="shr" data-code="${esc(x.code || '')}">Shiriki</button></div></div>`});
-  const lg = (ev, pick, odds, mark, cls, info = '') => `<div class="lg"><span>${esc(ev.home)} - ${esc(ev.away)}<small>${esc(pl(pick))}</small>${info}</span><span>@${odds} <span class="${cls}">${mark}</span></span></div>`;
-  const items = [
-    ...(s.data || []).map(x => card(x, lg(x.events, x.pick, x.odds, sym[x.status], x.status, regInfo(x.events, x.status)), 'Dau')),
-    ...(a.data || []).map(k => card(k, k.acca_legs.map(l => lg(l.events, l.pick, l.odds, l.status === 'pending' ? '•' : l.mult > 1 ? '✓' : l.mult == 0 ? '✗' : '↺', l.status === 'pending' ? 'pending' : l.mult > 1 ? 'won' : l.mult == 0 ? 'lost' : 'pending', regInfo(l.events, l.status))).join(''), `Mkeka (mechi ${k.acca_legs.length})`)),
-    ...(vb.data || []).map(k => card(k, k.vlegs.map(l => lg(l.vmatches, l.pick, l.odds, sym[l.status] || '•', l.status, vInfo(l))).join(''), `Virtual (mechi ${k.vlegs.length})`))
+  const two = n => String(n).padStart(2, '0'), WK = ['Jpl', 'Jtt', 'Jnn', 'Jtn', 'Alh', 'Ijm', 'Jms'];
+  const stamp = t => { const d = new Date(t); return `${d.getHours() % 12 || 12}:${two(d.getMinutes())} ${d.getHours() < 12 ? 'am' : 'pm'}, ${WK[d.getDay()]} ${two(d.getDate())}/${two(d.getMonth() + 1)}`; };
+  const MON = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ago', 'Sep', 'Okt', 'Nov', 'Des'];
+  const legSt = (st, mult) => st === 'pending' ? 'pending' : mult === undefined ? (st === 'won' ? 'won' : st === 'lost' ? 'lost' : 'void') : mult > 1 ? 'won' : mult == 0 ? 'lost' : 'void';
+  const evScore = (ev, st) => ev && ev.home_goals != null && ev.away_goals != null && (st !== 'pending' || new Date(ev.starts_at) <= new Date()) ? `${ev.home_goals}-${ev.away_goals}` : '';
+  const mkLeg = (ev, pick, odds, st, score, live) => ({home: ev.home, away: ev.away, league: ev.league || '', t: ev.starts_at, pick: pl(pick), odds, st, score, live});
+  const vScore = l => { const v = VS[l.match_id]; return v ? `${v.hg}-${v.ag}` : ''; };
+  const norm = (x, kind, legs) => ({id: x.code || x.id, code: x.code || '', kind, status: x.status, stake: +x.stake, odds: +(x.total_odds ?? x.odds), payout: +(x.payout || 0), t: x.created_at, legs});
+  const all = [
+    ...(s.data || []).map(x => norm(x, 'Single', [mkLeg(x.events, x.pick, x.odds, x.status, evScore(x.events, x.status), x.status === 'pending' && new Date(x.events.starts_at) <= new Date())])),
+    ...(a.data || []).map(k => norm(k, 'Multiple', k.acca_legs.map(l => mkLeg(l.events, l.pick, l.odds, legSt(l.status, l.mult), evScore(l.events, l.status), l.status === 'pending' && new Date(l.events.starts_at) <= new Date())))),
+    ...(vb.data || []).map(k => norm(k, 'Virtual', k.vlegs.map(l => mkLeg(l.vmatches, l.pick, l.odds, legSt(l.status), vScore(l), VS[l.match_id] && !VS[l.match_id].done))))
   ].sort((x, y) => new Date(y.t) - new Date(x.t));
-  $('#mybets').innerHTML = items.map(i => i.h).join('') || '<p class="note">Bado hujaweka dau.</p>';
+  window.BETS = Object.fromEntries(all.map((b, i) => [b.kind + b.id, b]));
+  const FL = [['all', 'Zote'], ['pending', 'Zinasubiri'], ['won', 'Zimeshinda'], ['lost', 'Zimepoteza']];
+  const ret = b => b.status === 'won' || b.status === 'partial' ? b.payout : b.status === 'pending' ? payoutOf(b.stake, b.odds, b.legs.length).net : 0;
+  const hist = b => { const d = new Date(b.t), tr = b.status === 'won' ? 'Jumla ya Malipo' : b.status === 'pending' ? 'Malipo Tarajiwa' : 'Jumla ya Malipo';
+    return `<div class="bh" data-k="${b.kind}${esc(b.id)}"><div class="bh-d"><b>${d.getDate()}</b><small>${MON[d.getMonth()]}</small></div><div class="bh-c"><div class="bh-t s-${b.status}"><span>${b.kind}${b.legs.length > 1 ? ' (' + b.legs.length + ')' : ''}</span><span>${b.status === 'won' ? '🏆 ' : ''}${SL[b.status]} ›</span></div>
+      <div class="bh-r"><span>Dau (TZS)</span><b>${fmt(b.stake)}</b></div><div class="bh-r"><span>${tr}</span><b class="${b.status === 'won' ? 'rw' : ''}">${fmt(ret(b))}</b></div>
+      <div class="bh-m">${b.legs.slice(0, 2).map(l => `<div>${esc(l.home)} v ${esc(l.away)}</div>`).join('')}${b.legs.length > 2 ? `<div class="mu">+${b.legs.length - 2} mechi zaidi</div>` : ''}</div>
+      <div class="bh-b"><button class="shr" data-code="${esc(b.code)}">Shiriki</button></div></div></div>`; };
+  const draw = () => { const f = window.bFilt || 'all', list = all.filter(b => f === 'all' || b.status === f);
+    $('#mybets').innerHTML = `<div class="bchips">${FL.map(([k, n]) => `<button data-f="${k}" class="${k === f ? 'on' : ''}">${n}</button>`).join('')}</div>` + (list.map(hist).join('') || '<p class="note">Hakuna dau hapa.</p>');
+    $$('#mybets .bchips button').forEach(x => x.onclick = () => { window.bFilt = x.dataset.f; draw(); });
+    $$('#mybets .bh').forEach(x => x.onclick = e => { if (e.target.closest('.shr')) return; openBet(window.BETS[x.dataset.k]); });
+    $$('.shr').forEach(x => x.onclick = e => { e.stopPropagation(); x.dataset.code ? shareCode(x.dataset.code) : toast('Namba haipo'); }); };
+  draw();
+  if (window.curBet && !$('#bdet').classList.contains('hide')) openBet(window.BETS[window.curBet]);
   clearInterval(vTimer);
   if ([...(s.data || []), ...(a.data || []), ...(vb.data || [])].some(x => x.status === 'pending')) vTimer = setInterval(() => { if (!$('#v-bets').classList.contains('hide')) loadBets(); }, 10000);
-  $$('.shr').forEach(b => b.onclick = () => b.dataset.code ? shareCode(b.dataset.code) : toast('Namba haipo'));
+}
+const SL = {won: 'Imeshinda', lost: 'Imepoteza', pending: 'Inasubiri', void: 'Imerudishwa', partial: 'Imerudishwa nusu'};
+function openBet(b) {
+  if (!b) return; window.curBet = b.kind + b.id;
+  const win = b.status === 'won', P = payoutOf(b.stake, b.odds, b.legs.length), pot = b.stake * b.odds, pay = win || b.status === 'partial' ? b.payout : b.status === 'pending' ? P.net : 0;
+  const tax = win ? Math.max(pot - b.payout, 0) : P.tax, d = new Date(b.t);
+  const two = n => String(n).padStart(2, '0'), st = t => { const x = new Date(t); return `${x.getHours() % 12 || 12}:${two(x.getMinutes())} ${x.getHours() < 12 ? 'am' : 'pm'}, ${['Jpl', 'Jtt', 'Jnn', 'Jtn', 'Alh', 'Ijm', 'Jms'][x.getDay()]} ${two(x.getDate())}/${two(x.getMonth() + 1)}`; };
+  const hero = win ? `<div class="bd-hero"><div class="bd-tr">🏆</div><div><small>Hongera kwa</small><b>KUSHINDA TSH ${fmt(b.payout)}</b></div></div>`
+    : `<div class="bd-hero"><div class="bd-tr">${b.status === 'pending' ? '⏳' : b.status === 'lost' ? '✗' : '↺'}</div><div><small>Hali ya mkeka</small><b>${SL[b.status].toUpperCase()}</b></div></div>`;
+  const legs = b.legs.map(l => `<div class="bd-l"><div class="bd-lt">${st(l.t)}</div><div class="bd-lr"><span class="bd-m">⚽ ${esc(l.home)} vs ${esc(l.away)}</span><span class="bd-o s-${l.st}">• ${l.odds}</span></div>
+    <div class="bd-lr"><span class="mu">${esc(l.league)}</span><b class="bd-sc">${l.live ? '<span class="live">● LIVE</span> ' : ''}${esc(l.score)}</b></div><div class="bd-p">${esc(l.pick)}${l.score && !l.live && l.st !== 'pending' ? ' | Full Time - ' + esc(l.score) : ''}</div></div>`).join('');
+  $('#bdet').innerHTML = `<div class="bd-top"><button id="bdBack" aria-label="Rudi">←</button><b>Bet ID # ${esc(b.id)}</b></div><div class="bd-card">${hero}
+    <div class="bd-row1"><b>${b.legs.length > 1 ? 'Multibet' : b.kind === 'Virtual' ? 'Virtual' : 'Single'}${b.legs.length > 1 ? ` <i>${b.legs.length}</i>` : ''}</b><span class="pill s-${b.status}">${win ? '🏆 ' : ''}${SL[b.status]}</span></div>
+    <div class="bd-box"><div class="bd-r"><span>ODDS</span><b>${b.odds}</b></div><div class="bd-r"><span>DAU</span><b>TSH${fmt(b.stake)}</b></div><div class="bd-r"><span>USHINDI TARAJIWA</span><b>TSH${fmt(pot)}</b></div>
+      ${ST.tax_pct > 0 ? `<div class="bd-tax"><span>⌄ Kodi ya Zuio ${ST.tax_pct}%:</span><span>TSH${fmt(tax)}</span></div>` : ''}<div class="bd-r bd-pay"><span>MALIPO</span><b>TSH${fmt(pay)}</b></div></div>
+    ${b.code ? '<button class="bd-share" id="bdShare">⤴ SHIRIKI USHINDI WAKO</button>' : ''}<div class="bd-legs">${legs}</div><p class="bd-pl">Dau liliwekwa ${st(d)}/${d.getFullYear()}</p></div>`;
+  $('#bdet').classList.remove('hide'); document.body.style.overflow = 'hidden';
+  $('#bdBack').onclick = () => { $('#bdet').classList.add('hide'); window.curBet = null; document.body.style.overflow = ''; };
+  if ($('#bdShare')) $('#bdShare').onclick = () => shareCode(b.code);
 }
 async function loadWallet() {
   if (!$('#phn').value && profile?.phone) $('#phn').value = profile.phone;
@@ -1651,7 +1764,7 @@ boot();
 // ===== Lugha / Language (SW <-> EN) =====
 (function () {
   const D = {
-    'Nyumbani':'Home','Dau zangu':'My bets','Akaunti':'Account','Kasino':'Casino','Zijazo':'Upcoming','Matokeo kamili':'Full time results','Matokeo':'Results',
+    'Nyumbani':'Home','Mechi zijazo':'Upcoming events','Endelea':'Continue','Nina akaunti? Ingia':'I have an account? Log in','Bashiri matokeo ya mechi na ushinde pesa!':'Predict match results and win money!','Angalia odds za hivi karibuni na weka dau mtandaoni kwa urahisi.':'View the latest odds and place bets online, easily.','Chagua mechi, weka dau, shinda.':'Pick matches, place bets, win.','Dau zangu':'My bets','Akaunti':'Account','Kasino':'Casino','Zijazo':'Upcoming','Matokeo kamili':'Full time results','Matokeo':'Results',
     'Ingia Thrillobet':'Log in to Thrillobet','Ingia kwanza':'Please log in first','Ingia':'Log in','Toka':'Log out','Jisajili':'Sign up','Fungua akaunti':'Create account',
     'Huna akaunti? Jisajili':"Don't have an account? Sign up",'Una akaunti? Ingia':'Have an account? Log in','Jina kamili':'Full name','Jina':'Name','Nenosiri':'Password',
     'Namba ya simu ya malipo (M-Pesa, Tigo, Airtel, Halotel)':'Payment phone number (M-Pesa, Tigo, Airtel, Halotel)','Namba ya simu si sahihi (mfano 07xxxxxxxx)':'Invalid phone number (e.g. 07xxxxxxxx)','Namba ya simu':'Phone number','Simu':'Phone',
@@ -1823,6 +1936,57 @@ $('#refShare').onclick=async()=>{const link=refLink();if(navigator.share){try{aw
 $('#refClaim').onclick=async()=>{const {data,error}=await sb.rpc('claim_referral_bonus');if(error)return toast(error.message);toast('Umepata TZS '+fmt(data));refreshBal();loadRef()};
 async function loadRefAdmin(){const {data}=await sb.from('site_flags').select('key,val').in('key',['ref_target','ref_bonus']);const m=Object.fromEntries((data||[]).map(r=>[r.key,r.val]));$('#rfT').value=m.ref_target||10;$('#rfB').value=m.ref_bonus||0}
 $('#rfSave').onclick=async()=>{const t=+$('#rfT').value,b=+$('#rfB').value;if(!(t>=1)||b<0)return toast('Jaza thamani sahihi');const {error}=await sb.from('site_flags').upsert([{key:'ref_target',val:String(Math.floor(t))},{key:'ref_bonus',val:String(b)}]);toast(error?error.message:'Imehifadhiwa')};
+</script>
+<script>
+// ===== v4 UI: kadi za mechi, bango, makundi ya ligi =====
+const FBALL='<svg class="bball" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="62" cy="112" rx="40" ry="6" fill="rgba(0,0,0,.35)"/><circle cx="60" cy="60" r="52" fill="#fff" stroke="#d8d8d8" stroke-width="2"/><path d="M60 42 76 54 70 73H50L44 54z" fill="#222"/><path d="M60 42V10M76 54l28-10M70 73l18 24M50 73 32 97M44 54 16 44" stroke="#222" stroke-width="3" fill="none"/><path d="M45 12 60 8 75 12 60 22zM100 40l8 16-8 14-10-12zM20 40l-8 16 8 14 10-12zM38 100l12 8h20l12-8-22-8z" fill="#222" opacity=".85"/></svg>';
+function bannerHtml(b){
+  const img=b&&b.image_url, bg=img?` style="background-image:linear-gradient(270deg,rgba(10,6,20,.88),rgba(10,6,20,.25)),url('${esc(b.image_url)}')"`:'';
+  return `<div class="promo bnc${img?'':' grass'}"${bg}>${b&&b.bonus?'<div class="bbadge">Thrillo<i>bet</i></div>':''}${img?'':FBALL}<b>${esc(b?b.title:'Karibu Thrillobet')}</b><p>${esc(b?b.body:'Chagua mechi, weka dau, shinda.')}</p><button class="btn goDep">Weka pesa</button></div>`;
+}
+const B3=(e,p,o,s)=>`<button class="odd o3b" data-e="${e.id}" data-p="${p}" data-o="${o}" data-t="${esc(e.home)} vs ${esc(e.away)}" title="${s==='h'?esc(e.home):s==='a'?esc(e.away):'X'}">${s==='d'?'<small>X</small><b>'+o+'</b>':'<b>'+o+'</b>'+crest(s==='h'?e.home:e.away)}</button>`;
+row=function(e,live){
+  const M=e.markets||{}, mw=e.mw?.o??M.mw?.o;
+  const n=Object.entries(M).reduce((a,[k,m])=>a+(k==='mw'?0:Object.keys(m.o).length),0);
+  const more=e.markets?moreHtml(e):'';
+  const when=new Date(e.starts_at).toLocaleTimeString('sw-TZ',{hour:'2-digit',minute:'2-digit'});
+  const right=live?`<span class="live">● LIVE${e.live_phase==='HT'?' · Mapumziko':e.live_min?' · '+e.live_min+"'":''}</span>`:`<span>${when}</span>`;
+  const sc=live?`<div class="lsc"><span>${esc(e.home)}</span><b>${e.home_goals??'-'} : ${e.away_goals??'-'}</b><span>${esc(e.away)}</span></div>`:'';
+  const o3=mw?`<div class="o3">${B3(e,'mw|home',mw.home,'h')}${B3(e,'mw|draw',mw.draw,'d')}${B3(e,'mw|away',mw.away,'a')}</div>`:'';
+  let body;
+  if(live) body=e.live_bet&&mw?o3:'<p class="note" style="margin:8px 0 0">Mechi inaendelea. Dau limefungwa.</p>';
+  else body=o3+(e.markets?(more?`<details><summary>+${n} machaguo</summary>${more}</details>`:''):(mw?`<details data-lz="${e.id}"><summary>Machaguo zaidi</summary><div class="lzb"><p class="note">Inapakia...</p></div></details>`:''));
+  return `<div class="ev"><div class="evh"><span class="evt">${esc(e.home)} vs ${esc(e.away)}</span>${right}</div>${sc}${body}</div>`;
+};
+function lgroups(list,fn,showDate){
+  const g=new Map();
+  list.forEach(e=>{const d=showDate?new Date(e.starts_at).toLocaleDateString('sw-TZ',{day:'numeric',month:'long'}):'';const k=e.league+'|'+d;if(!g.has(k))g.set(k,{l:e.league,d,a:[]});g.get(k).a.push(e)});
+  return [...g.values()].map(x=>`<div class="lh"><b>${esc(x.l)}</b>${x.d?`<small>${esc(x.d)}</small>`:''}</div>`+x.a.map(fn).join('')).join('');
+}
+function vrow(m,t=vTab){
+  const O=m.odds, when=new Date(m.starts_at).toLocaleTimeString('sw-TZ',{hour:'2-digit',minute:'2-digit'});
+  const right=t==='live'?`<span class="live">● LIVE ${gmLabel(m.gm)}</span>`:t==='done'?'<span>Imeisha</span>':`<span>${when}</span>`;
+  const vb=(p,o,s)=>`<button class="odd o3b" data-v="1" data-e="v${m.id}" data-p="${p}" data-o="${o}" data-t="${esc(m.home)} vs ${esc(m.away)} (Virtual)">${s==='d'?'<small>X</small><b>'+o+'</b>':'<b>'+o+'</b>'+crest(s==='h'?m.home:m.away)}</button>`;
+  const sc=t==='upcoming'?'':`<div class="lsc"><span>${esc(m.home)}</span><b>${m.hg} : ${m.ag}</b><span>${esc(m.away)}</span></div>`;
+  const o3=t==='upcoming'&&O?`<div class="o3">${vb('home',O.home,'h')}${vb('draw',O.draw,'d')}${vb('away',O.away,'a')}</div>`:'';
+  const more=t==='upcoming'&&O?`<details><summary>+11 machaguo</summary><div class="vgrid">${['1x','x2','12','o15','u15','o25','u25','o35','u35','gg','ng'].map(p=>VBTN(m,p,O[p],NAMES[p])).join('')}</div></details>`:'';
+  const goals=(m.goals||[]).map(g=>`<div>⚽ ${gmLabel(g.m)} ${esc(g.t==='h'?m.home:m.away)}</div>`).join('');
+  const tl=t==='upcoming'?'':`<div class="gl">${goals||'Hakuna goli'}${t==='done'?`<div style="margin-top:4px">Kipindi cha 1: ${m.hh}-${m.ha} · Mwisho: ${m.hg}-${m.ag}</div>`:'<div style="margin-top:4px">Dau limefungwa.</div>'}</div>`;
+  return `<div class="ev"><div class="evh"><span class="evt"><span class="vtag">VIRTUAL</span>${esc(m.home)} vs ${esc(m.away)}</span>${right}</div>${sc}${o3}${more}${tl}</div>`;
+}
+function renderEvents(){
+  const q=($('#evq').value||'').trim().toLowerCase(),now=new Date(),hit=t=>!q||t.toLowerCase().includes(q),
+    all=EV.filter(e=>hit(e.home+' '+e.away+' '+e.league)),vf=l=>l.filter(m=>hit(m.home+' '+m.away+' '+m.league+' '+m.country));
+  const mix=(r,v,live,vt)=>{const vv=vf(v);return lgroups(r.slice(0,EVMAX),e=>row(e,live),!live)
+    +(r.length>EVMAX?`<button class="btn evmore" style="margin:12px 0">Ona mechi zaidi (${r.length-EVMAX})</button>`:'')
+    +(vv.length?'<div class="lh"><b>⚡ Virtual</b></div>'+vv.map(m=>vrow(m,vt)).join(''):'')};
+  $('#events').innerHTML=mix(all.filter(e=>new Date(e.starts_at)>now),VH.upcoming,false,'upcoming')||'<p class="note">Hakuna mechi sasa hivi. Rudi baadaye.'+EVDBG+'</p>';
+  $('#liveList').innerHTML=mix(all.filter(e=>new Date(e.starts_at)<=now),VH.live,true,'live')||'<p class="note">Hakuna mechi za LIVE kwa sasa.</p>';
+  bindOdds();paint();
+}
+$('#srchBtn').onclick=()=>{const i=$('#evq');i.classList.toggle('show');if(i.classList.contains('show'))i.focus()};
+$('#gobGo').onclick=()=>openAuth(true);
+$('#gobIn').onclick=e=>{e.preventDefault();openAuth(false)};
 </script>
 </body>
 </html>
