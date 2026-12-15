@@ -479,7 +479,7 @@ setTimeout(function(){window.splashDone&&window.splashDone()},9000);
   <h2>Huduma kwa Wateja</h2>
   <p class="depNotice hide"></p>
   <div id="supMenu">
-    <button class="btn" id="supNew">💬 Chat na Msaidizi (AI)</button>
+    <button class="btn" id="supNew">💬 Chat Live</button><p class="note" style="margin:6px 2px 0">Msaidizi wa Thrillobet anakujibu papo hapo. Mambo ya akaunti na malipo hupelekwa kwa msimamizi.</p>
     <button class="btn alt" id="supEm" style="margin-top:8px">✉️ Tuma Email</button>
     <h2 style="margin-top:22px">Mazungumzo yangu</h2><div id="supList"></div>
   </div>
@@ -511,6 +511,14 @@ setTimeout(function(){window.splashDone&&window.splashDone()},9000);
   <p class="note">Tangazo la malipo (mfano: "Vodacom inasumbua kwa sasa, tumia Tigo, Airtel au Halotel"). Acha tupu kulizima.</p>
   <input id="noticeIn" class="supTa" placeholder="Tangazo (tupu = limezimwa)"><button class="btn alt" id="noticeSave" style="margin:6px 0 14px">Hifadhi tangazo</button>
   <div id="tkList"></div>
+  <h2 style="margin-top:22px">Maswali ya msaidizi</h2>
+  <p class="note" id="faqCount" style="margin-top:-8px"></p>
+  <div class="grid2"><input id="faqTest" class="supTa" placeholder="Jaribu swali la mteja..."><button class="btn alt" id="faqTestGo" style="margin-top:0">Jaribu</button></div>
+  <p class="note" id="faqTestOut"></p>
+  <div class="grid2"><input id="faqSearch" class="supTa" placeholder="Tafuta swali au jibu..."><button class="btn" id="faqAdd" style="margin-top:0">+ Swali jipya</button></div>
+  <div id="faqForm" class="ev hide"></div>
+  <div id="faqList"></div>
+
   <h2 style="margin-top:28px">Mabango ya Nyumbani</h2>
   <p class="note">Maneno na picha zinazoonekana juu ya ukurasa wa Nyumbani. Washa "Bonasi" ili nembo ya Thrillobet ionekane pembeni.</p>
   <div id="bnList"></div><button class="btn alt" id="bnAdd">+ Ongeza bango</button>
@@ -658,7 +666,7 @@ function show(v) {
   ['matches','live','virtual','casino','bets','wallet','hist','tx','admin','support','ref'].forEach(x => $('#v-' + x).classList.toggle('hide', x !== v)); scrollTo(0, 0);
   $$('nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
   if (v === 'admin') $('#adminTab').classList.remove('hide');
-  ({matches: loadEvents, live: loadEvents, virtual: loadVirtual, casino: loadCasino, bets: loadBets, wallet: loadWallet, hist: loadCHist, tx: loadWallet, admin: loadAdmin, support: loadSupport, ref: loadRef})[v](); if (v === 'wallet') loadNotice();
+  ({matches: loadEvents, live: loadEvents, virtual: loadVirtual, casino: loadCasino, bets: loadBets, wallet: loadWallet, hist: loadCHist, tx: loadWallet, admin: loadAdmin, support: () => loadSupport(), ref: () => loadRef()})[v](); if (v === 'wallet') loadNotice();
 }
 $$('nav button').forEach(b => b.onclick = () => show(b.dataset.v));
 
@@ -1106,7 +1114,7 @@ $('#pq').oninput = renderPlayers;
 async function loadAudit() { const {data: a} = await sb.from('audit_log').select('*').order('created_at', {ascending: false}).limit(15);
   $('#audit').innerHTML = a?.map(x => `<div class="row"><span>${esc(x.action)}</span><span class="meta">${new Date(x.created_at).toLocaleString('sw-TZ')}</span></div>`).join('') || ''; }
 async function loadAdmin() {
-  loadAdminStats(); loadSupportAdmin(); loadSettingsAdmin(); loadPlayers(); loadBannersAdmin(); loadManual(); loadLiveBet();
+  loadAdminStats(); loadSupportAdmin(); loadFaqAdmin(); loadSettingsAdmin(); loadPlayers(); loadBannersAdmin(); loadManual(); loadLiveBet();
   const {data} = await sb.from('events').select('id,home,away,league,starts_at').eq('status', 'open').lt('starts_at', new Date().toISOString()).order('starts_at').limit(100);
   $('#openEvs').innerHTML = data?.map(e => `<div class="ev"><div class="teams">${esc(e.home)} vs ${esc(e.away)}</div>
     <div class="meta">Magoli ya mwisho (dakika 90)</div><div class="grid2"><input type="number" min="0" inputmode="numeric" placeholder="${esc(e.home)}" aria-label="Magoli ya mwisho ${esc(e.home)}" id="hg${e.id}"><input type="number" min="0" inputmode="numeric" placeholder="${esc(e.away)}" aria-label="Magoli ya mwisho ${esc(e.away)}" id="ag${e.id}"></div>
@@ -1890,26 +1898,80 @@ boot();
 })();
 </script>
 <script>
-const SUP_AI='Msaidizi wa Thrillobet'; let supT=null, supPoll, supBusy=false;
+const AGENTS=['Salome','Salima','Juma','Faridi','Neema','Amina','Baraka','Zawadi'], SUP_AI='Msaidizi wa Thrillobet'; let supT=null, supPoll, supBusy=false;
+const agentName=()=>{let h=0;for(const c of String(user?.id||'x'))h=(h*31+c.charCodeAt(0))>>>0;return AGENTS[h%AGENTS.length]};
 const sdelay=ms=>new Promise(r=>setTimeout(r,ms));
 const supMode=m=>{$('#supMenu').classList.toggle('hide',m!=='menu');$('#supChat').classList.toggle('hide',m!=='chat');$('#supMail').classList.toggle('hide',m!=='mail');scrollTo(0,0)};
 async function loadNotice(){const {data}=await sb.from('site_flags').select('val').eq('key','deposit_notice').maybeSingle();const v=(data?.val||'').trim();$$('.depNotice').forEach(e=>{e.textContent=v;e.classList.toggle('hide',!v)})}
 async function loadSupport(){loadNotice();supMode('menu');supT=null;clearInterval(supPoll);const {data}=await sb.from('support_tickets').select('id,subject,status').eq('user_id',user.id).order('updated_at',{ascending:false}).limit(20);$('#supList').innerHTML=(data||[]).map(t=>`<button class="btn alt" data-t="${t.id}" style="text-align:left;margin-bottom:8px">${esc(t.subject)} <small class="note">· ${t.status==='handled'?'Imeshughulikiwa':'Wazi'}</small></button>`).join('')||'<p class="note">Bado hujaandika.</p>'}
-function bubble(m){const me=m.sender==='user';const who=m.sender==='ai'?'<small class="note">'+SUP_AI+' (AI)</small><br>':m.sender==='admin'?'<small class="note">Timu ya Thrillobet</small><br>':'';return `<div style="display:flex;justify-content:${me?'flex-end':'flex-start'};margin:6px 0"><div style="max-width:82%;padding:9px 12px;border-radius:12px;background:${me?'var(--hot)':'var(--card)'};border:1px solid var(--line);white-space:pre-wrap">${who}${esc(m.body)}</div></div>`}
+function bubble(m,adm){const me=m.sender==='user';const who=m.sender==='ai'?'<small class="note">'+(adm?'Jibu la kiotomatiki':agentName()+' · '+SUP_AI)+'</small><br>':m.sender==='admin'?'<small class="note">Timu ya Thrillobet</small><br>':'';return `<div style="display:flex;justify-content:${me?'flex-end':'flex-start'};margin:6px 0"><div style="max-width:82%;padding:9px 12px;border-radius:12px;background:${me?'var(--hot)':'var(--card)'};border:1px solid var(--line);white-space:pre-wrap">${who}${esc(m.body)}</div></div>`}
 async function refreshT(){if(!supT||supBusy)return;const {data}=await sb.from('support_messages').select('*').eq('ticket_id',supT).order('created_at');$('#supMsgs').innerHTML=(data||[]).map(bubble).join('')}
 async function openT(id){supT=id;supMode('chat');await refreshT();clearInterval(supPoll);supPoll=setInterval(()=>{if($('#v-support').classList.contains('hide')||$('#supChat').classList.contains('hide'))return clearInterval(supPoll);refreshT()},8000)}
 $('#supList').onclick=e=>{const b=e.target.closest('[data-t]');if(b)openT(b.dataset.t)};
-$('#supNew').onclick=()=>{supT=null;supMode('chat');$('#supMsgs').innerHTML=bubble({sender:'ai',body:'Habari! Mimi ni '+SUP_AI+', msaidizi wa AI. Niambie changamoto yako. Kama inahitaji mtu halisi, nitaipeleka kwa timu yetu.'})};
+$('#supNew').onclick=()=>{supT=null;supMode('chat');$('#supMsgs').innerHTML=bubble({sender:'ai',body:'Habari! Mimi ni '+agentName()+', msaidizi wa Thrillobet. Niambie unachohitaji, nitakusaidia. Mambo yanayohitaji msimamizi nitamfikishia.'})};
 $('#supEm').onclick=()=>supMode('mail'); $('#supBack').onclick=$('#supBack2').onclick=loadSupport;
+// Injini ya maswali na majibu: inalinganisha swali la mteja na maswali yaliyohifadhiwa (maneno + vipande vya herufi, hufanya kazi hata kwa maneno yenye viambishi)
+const FQ = (() => {
+  const GW = .25;
+  const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+  const STOP = new Set('na ya wa kwa ni je la za cha vya hii hiyo huo hizi yangu wangu langu changu zangu vyangu kwenye katika au kama ili sana tu pia kuna nini gani kipi vipi nifanyeje naweza nawezaje nataka naomba tafadhali mimi wewe yake wake kwamba hapa pale ndio hapana ama bado huu hili hizo basi kule the is a to of i my me do how can what'.split(' '));
+  const SYN = {fedha: 'pesa', hela: 'pesa', shilingi: 'pesa', tsh: 'pesa', tzs: 'pesa', deposit: 'weka pesa', depositi: 'weka pesa', withdraw: 'toa pesa', withdrawal: 'toa pesa', withdrawals: 'toa pesa', cashout: 'toa pesa', password: 'nywila', pasi: 'nywila', passwordi: 'nywila', balance: 'salio', bonus: 'bonasi', tax: 'kodi', login: 'ingia', logout: 'toka', register: 'jisajili', signup: 'jisajili', slip: 'mkeka', ticket: 'mkeka', bet: 'dau', bets: 'dau', hacked: 'dukuliwa', fee: 'ada', fees: 'ada', charges: 'ada', charge: 'ada', refund: 'rudisha', mpesa: 'mpesa', tigopesa: 'mpesa', airtel: 'mpesa', halopesa: 'mpesa', vodacom: 'mpesa', tigo: 'mpesa'};
+  const stem = w => (w.length >= 5 && w.startsWith('ku')) ? w.slice(2) : w;
+  const toks = s => { const o = []; for (const w0 of norm(s).split(' ')) { if (!w0 || STOP.has(w0)) continue; const e = SYN[w0]; if (e) e.split(' ').forEach(x => o.push(x)); else o.push(stem(w0)); } return o; };
+  const feats = s => { const f = new Map(), add = (k, v) => f.set(k, (f.get(k) || 0) + v);
+    for (const w of toks(s)) { add('w:' + w, 1); if (w.length >= 3) { const p = '^' + w + '$'; for (let i = 0; i + 4 <= p.length; i++) add('g:' + p.slice(i, i + 4), GW); } }
+    return f; };
+  let docs = [], idf = new Map();
+  const build = rows => {
+    docs = rows.map(r => ({r, f: feats(r.q + ' ' + r.q + ' ' + (r.kw || ''))}));
+    const df = new Map(); docs.forEach(d => d.f.forEach((_, k) => df.set(k, (df.get(k) || 0) + 1)));
+    idf = new Map([...df].map(([k, n]) => [k, Math.log(1 + docs.length / n)]));
+    docs.forEach(d => { let s = 0; d.f.forEach((v, k) => { const x = v * idf.get(k); d.f.set(k, x); s += x * x; }); d.n = Math.sqrt(s) || 1; });
+  };
+  const rank = text => {
+    const q = feats(text); let qs = 0; q.forEach((v, k) => { const x = v * (idf.get(k) || Math.log(1 + docs.length)); q.set(k, x); qs += x * x; });
+    const qn = Math.sqrt(qs) || 1, out = [];
+    for (const d of docs) { let dot = 0; q.forEach((v, k) => { const o = d.f.get(k); if (o) dot += v * o; }); if (dot) out.push({r: d.r, s: dot / (qn * d.n)}); }
+    return out.sort((a, b) => b.s - a.s);
+  };
+  return {norm, build, rank};
+})();
+
+// ---- Msaidizi: maswali na majibu yaliyohifadhiwa (Admin anabadilisha kwenye Admin > Maswali ya msaidizi)
+let FAQ_ROWS=null, FAQ_AT=0;
+async function loadFaq(force){if(!force&&FAQ_ROWS&&Date.now()-FAQ_AT<600000)return FAQ_ROWS;
+  const {data,error}=await sb.from('support_faq').select('id,q,a,kw,escalate').eq('active',true).order('sort').limit(2000);
+  if(error)throw error;FAQ_ROWS=data||[];FAQ_AT=Date.now();FQ.build(FAQ_ROWS);return FAQ_ROWS}
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const RX_ID=/mtu\s*halisi\s*(yupo|upo|anajibu)|kuna\s*mtu\s*halisi|(wewe|uko|upo|u|ni)\s*(ni\s*)?(binadamu|roboti|robot|bot|ai|kompyuta|mtu\s*kweli|mtu\s*halisi)|nani\s+(anaye)?nijibu|unajibiwa\s+na|ni\s+(roboti|bot|ai)\b|are you (a )?(human|bot|robot|ai)/i;
+const RX_HUMAN=/(nataka|naomba|nipe|nipeleke|nipelekee|niunganishe|ongea|zungumza)[^.?!]{0,40}(msimamizi|mhudumu|mtu\s*halisi|binadamu|meneja|admin|mwenyewe|boss|mkuu)|msimamizi|mhudumu\s+halisi|speak to (a )?(human|person|agent|manager)/i;
+const RX_ESC=/nimeibiwa|nimetapeliwa|tapeli|wizi|polisi|mwanasheria|mahakama|nitashtaki|ninashtaki|lalamiko|nimedukuliwa|imedukuliwa|akaunti[^.?!]{0,25}(imefungwa|imezuiwa|imesimamishwa|imefungiwa)|nimefungiwa|nimezuiwa|nimedanganywa|sijalipwa|hamjanilipa|mmeniibia/i;
+const RX_HI=/^\s*(habari|hujambo|mambo|vipi|niaje|salamu|hello|hi|hey|shikamoo|marahaba|za\s+(asubuhi|mchana|jioni)|hodi)\b[^?]{0,25}$/i;
+const RX_THX=/^\s*(asante|shukrani|ahsante|nashukuru|thanks|thank you|sawa asante|poa)\b/i;
+const RX_BYE=/^\s*(kwa heri|baadae|tutaonana|bye|usiku mwema)\b/i;
+async function faqReply(text){
+  const t=text.trim();
+  if(RX_ID.test(t))return {reply:'Mimi ni msaidizi wa kiotomatiki wa Thrillobet, si binadamu. Ninajibu maswali ya kawaida papo hapo. Mambo ya akaunti na malipo yanayohitaji kuchunguzwa hupelekwa kwa msimamizi (binadamu) ambaye atakujibu hapa hapa. Ukitaka nimfikishie sasa, andika "nataka msimamizi".',escalate:false};
+  if(RX_HUMAN.test(t))return {reply:'Sawa, nimempelekea msimamizi ombi lako pamoja na maelezo yako. Atakujibu hapa hapa kwenye mazungumzo haya mara atakapoliona. Unaweza kuongeza maelezo zaidi hapa chini.',escalate:true};
+  if(RX_HI.test(t))return {reply:pick(['Karibu sana! Niambie, nikusaidie nini leo?','Habari yako! Naweza kukusaidia kuhusu deposit, kutoa pesa, mikeka, bonasi au Kasino. Uliza tu.','Hujambo! Niambie changamoto yako nikusaidie.']),escalate:false};
+  if(RX_THX.test(t))return {reply:pick(['Karibu sana! Kama una swali lingine, niko hapa.','Asante pia! Tunakutakia bahati njema.','Karibu. Ukihitaji kitu kingine, niandikie tu.']),escalate:false};
+  if(RX_BYE.test(t))return {reply:'Kwa heri! Tunakutakia siku njema na ushindi mwema.',escalate:false};
+  await loadFaq();
+  const r=FQ.rank(t), a=r[0], b=r[1], esc=RX_ESC.test(t);
+  if(a&&a.s>=.45)return {reply:a.r.a+((a.r.escalate||esc)?'\n\nNimempa msimamizi taarifa zako ili aangalie kwa ukaribu. Atakujibu hapa hapa.':''),escalate:!!(a.r.escalate||esc)};
+  if(a&&a.s>=.28&&(!b||a.s-b.s>=.08))return {reply:'Kama nimekuelewa vizuri, unauliza: "'+a.r.q.replace(/\?$/,'')+'?"\n'+a.r.a+'\n\nKama sio hili ulilouliza, nielezee kwa maneno mengine au andika "nataka msimamizi".',escalate:esc};
+  return {reply:'Samahani, sijapata jibu la moja kwa moja kwa hili. Nimepeleka ujumbe wako kwa msimamizi, atakujibu hapa hapa hivi karibuni. Unaweza kuongeza maelezo zaidi (kiasi, namba ya simu, muda) ili kumsaidia.',escalate:true};
+}
 async function supSend(){const i=$('#supIn'),txt=i.value.trim();if(!txt||supBusy)return;i.value='';supBusy=true;
  try{if(!supT){const {data,error}=await sb.from('support_tickets').insert({user_id:user.id,name:profile?.full_name||'',user_email:user.email,channel:'chat',subject:txt.slice(0,60)}).select('id').single();if(error)throw error;supT=data.id}
  const {data:t}=await sb.from('support_tickets').select('status').eq('id',supT).single();
  const {error:me}=await sb.from('support_messages').insert({ticket_id:supT,sender:'user',body:txt});if(me)throw me;
  $('#supMsgs').insertAdjacentHTML('beforeend',bubble({sender:'user',body:txt}));
- if(t.status==='open'){const ty=document.createElement('div');ty.className='note';ty.textContent=SUP_AI+' anaandika...';$('#supMsgs').append(ty);
-  const {data,error}=await sb.functions.invoke('support-ai',{body:{ticket_id:supT}});
-  const rp=(!error&&data?.reply)||'Samahani, nimekwama kidogo. Ujumbe wako umepelekwa kwa timu yetu, watakujibu hivi karibuni.';
-  await sdelay(1500+Math.min(rp.length*30,7000));ty.remove();$('#supMsgs').insertAdjacentHTML('beforeend',bubble({sender:'ai',body:rp}))}
+ if(t.status==='open'){const ty=document.createElement('div');ty.className='note';ty.textContent=agentName()+' anaandika...';$('#supMsgs').append(ty);ty.scrollIntoView({block:'end'});
+  let res;try{res=await faqReply(txt)}catch(e){res={reply:'Samahani, nimekwama kidogo. Ujumbe wako umepelekwa kwa msimamizi, atakujibu hapa hapa.',escalate:true}}
+  await sdelay(1100+Math.min(res.reply.length*32,7000));ty.remove();
+  const {error:be}=await sb.rpc('support_bot_reply',{p_ticket:supT,p_body:res.reply,p_escalate:!!res.escalate});
+  $('#supMsgs').insertAdjacentHTML('beforeend',bubble({sender:'ai',body:res.reply}));if(be)console.warn(be.message)}
  }catch(e){toast(e.message||'Imeshindikana')}supBusy=false}
 $('#supSend').onclick=supSend;
 $('#emSend').onclick=async()=>{const sub=$('#emSub').value.trim(),msg=$('#emMsg').value.trim();if(!sub||!msg)return toast('Jaza kichwa na ujumbe');
@@ -1918,12 +1980,36 @@ $('#emSend').onclick=async()=>{const sub=$('#emSub').value.trim(),msg=$('#emMsg'
 async function loadSupportAdmin(){loadRefAdmin();const {data:fl}=await sb.from('site_flags').select('val').eq('key','deposit_notice').maybeSingle();$('#noticeIn').value=fl?.val||'';
  const {data}=await sb.from('support_tickets').select('*').neq('status','handled').order('needs_human',{ascending:false}).order('updated_at',{ascending:false}).limit(40);
  $('#tkList').innerHTML=(data||[]).map(t=>`<div class="ev"><b>${esc(t.name||t.user_email)}</b> <small class="note">${t.channel==='email'?'Email':'Chat'} · ${esc(t.user_email||'')}</small>${t.needs_human?' <b style="color:var(--hot)">• Inahitaji mtu</b>':''}<div>${esc(t.subject)}</div><button class="btn alt" data-tk="${t.id}" style="margin-top:8px">Fungua</button><div id="tk${t.id}"></div></div>`).join('')||'<p class="note">Hakuna tiketi wazi.</p>'}
+
+// ---- Admin: usimamizi wa maswali na majibu ya msaidizi
+let FAQA=[], faqShow=25;
+async function loadFaqAdmin(){const {data,error}=await sb.from('support_faq').select('*').order('sort').order('id').limit(3000);if(error){$('#faqCount').textContent='Hitilafu: '+error.message+' (endesha thrillo_faq.sql)';return}
+  FAQA=data||[];renderFaqAdmin()}
+function renderFaqAdmin(){const q=($('#faqSearch').value||'').toLowerCase().trim(),L=FAQA.filter(r=>!q||(r.q+' '+r.a+' '+(r.kw||'')).toLowerCase().includes(q));
+  $('#faqCount').textContent='Maswali '+FAQA.length+' ('+FAQA.filter(r=>r.active).length+' yanatumika). Mteja haoni orodha hii; msaidizi anajibu pale anapouliza tu.';
+  $('#faqList').innerHTML=L.slice(0,faqShow).map(r=>`<div class="ev" style="${r.active?'':'opacity:.55'}"><b>${esc(r.q)}</b><div class="note" style="margin:4px 0">${esc(r.a.length>140?r.a.slice(0,140)+'...':r.a)}</div>${r.escalate?'<small style="color:var(--gold)">Inapelekwa kwa Admin</small> ':''}${r.active?'':'<small>Imezimwa</small>'}<div class="grid2" style="margin-top:8px"><button class="btn alt" data-fe="${r.id}">Hariri</button><button class="btn alt" data-fd="${r.id}">Futa</button></div></div>`).join('')+(L.length>faqShow?`<button class="btn alt" id="faqMore">Onyesha zaidi (${L.length-faqShow})</button>`:'')||'<p class="note">Hakuna.</p>'}
+function faqForm(r){const f=$('#faqForm');f.classList.remove('hide');f.dataset.id=r?.id||'';
+  f.innerHTML=`<label>Swali</label><textarea id="fq" class="supTa" rows="2">${esc(r?.q||'')}</textarea><label>Jibu (linaloonekana kwa mteja)</label><textarea id="fa" class="supTa" rows="5">${esc(r?.a||'')}</textarea><label>Maneno mengine ya kufanana (hiari, mfano: njia nyingine mteja anazoweza kuuliza)</label><textarea id="fk" class="supTa" rows="2">${esc(r?.kw||'')}</textarea><label class="chk"><input type="checkbox" id="fe" ${r?.escalate?'checked':''}>Mteja akiuliza hili, nipelekee pia mimi (Admin)</label><label class="chk"><input type="checkbox" id="fv" ${r&&!r.active?'':'checked'}>Linatumika</label><div class="grid2"><button class="btn" id="fsave">Hifadhi</button><button class="btn alt" id="fcancel">Ghairi</button></div>`;f.scrollIntoView({block:'center'})}
+$('#faqAdd').onclick=()=>faqForm(null);
+$('#faqSearch').oninput=()=>{faqShow=25;renderFaqAdmin()};
+$('#faqTestGo').onclick=async()=>{const t=$('#faqTest').value.trim();if(!t)return;await loadFaq(true);const r=FQ.rank(t);$('#faqTestOut').textContent=r[0]?`Linalingana na: "${r[0].r.q}" (alama ${r[0].s.toFixed(2)}; zaidi ya 0.45 = jibu moja kwa moja, 0.28-0.45 = jibu la tahadhari, chini yake = linapelekwa kwako)`:'Hakuna linalolingana: litapelekwa kwako.'};
+$('#faqList').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='faqMore'){faqShow+=25;return renderFaqAdmin()}
+  if(b.dataset.fe)return faqForm(FAQA.find(x=>String(x.id)===b.dataset.fe));
+  if(b.dataset.fd){if(!confirm('Futa swali hili?'))return;const {error}=await sb.from('support_faq').delete().eq('id',b.dataset.fd);if(error)return toast(error.message);FAQ_ROWS=null;toast('Limefutwa');loadFaqAdmin()}};
+$('#faqForm').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='fcancel')return $('#faqForm').classList.add('hide');
+  if(b.id==='fsave'){const q=$('#fq').value.trim(),a=$('#fa').value.trim();if(q.length<3||a.length<2)return toast('Jaza swali na jibu');
+    const row={q,a,kw:$('#fk').value.trim(),escalate:$('#fe').checked,active:$('#fv').checked,updated_at:new Date().toISOString()},id=$('#faqForm').dataset.id;
+    const {error}=id?await sb.from('support_faq').update(row).eq('id',id):await sb.from('support_faq').insert({...row,sort:999});
+    if(error)return toast(error.message);FAQ_ROWS=null;$('#faqForm').classList.add('hide');toast('Imehifadhiwa');loadFaqAdmin()}};
 $('#noticeSave').onclick=async()=>{const {error}=await sb.from('site_flags').upsert({key:'deposit_notice',val:$('#noticeIn').value.trim()});toast(error?error.message:'Imehifadhiwa')};
 $('#tkList').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.tk){const {data:m}=await sb.from('support_messages').select('*').eq('ticket_id',d.tk).order('created_at');const {data:t}=await sb.from('support_tickets').select('user_email,subject').eq('id',d.tk).single();
-  $('#tk'+d.tk).innerHTML=(m||[]).map(bubble).join('')+`<textarea id="tr${d.tk}" class="supTa" rows="2" placeholder="Jibu lako"></textarea><button class="btn" data-send="${d.tk}" style="margin-top:6px">Tuma jibu</button><button class="btn alt" data-done="${d.tk}" style="margin-top:6px">Imeshughulikiwa</button><a class="btn alt" style="display:block;text-align:center;margin-top:6px;text-decoration:none" href="mailto:${esc(t.user_email)}?subject=${encodeURIComponent('Re: '+t.subject)}">Jibu kwa Email</a>`}
+  $('#tk'+d.tk).innerHTML=(m||[]).map(x=>bubble(x,true)).join('')+`<button class="btn alt" data-tofaq="${d.tk}" style="margin-top:6px">Hifadhi swali hili kwenye maswali ya msaidizi</button><textarea id="tr${d.tk}" class="supTa" rows="2" placeholder="Jibu lako"></textarea><button class="btn" data-send="${d.tk}" style="margin-top:6px">Tuma jibu</button><button class="btn alt" data-done="${d.tk}" style="margin-top:6px">Imeshughulikiwa</button><a class="btn alt" style="display:block;text-align:center;margin-top:6px;text-decoration:none" href="mailto:${esc(t.user_email)}?subject=${encodeURIComponent('Re: '+t.subject)}">Jibu kwa Email</a>`}
  else if(d.send){const v=$('#tr'+d.send).value.trim();if(!v)return;await sb.from('support_messages').insert({ticket_id:d.send,sender:'admin',body:v});await sb.from('support_tickets').update({status:'human',needs_human:false,updated_at:new Date().toISOString()}).eq('id',d.send);toast('Imetumwa');loadSupportAdmin()}
- else if(d.done){await sb.from('support_tickets').update({status:'handled',needs_human:false}).eq('id',d.done);loadSupportAdmin()}};
+ else if(d.done){await sb.from('support_tickets').update({status:'handled',needs_human:false}).eq('id',d.done);loadSupportAdmin()}
+ else if(d.tofaq){const {data:m}=await sb.from('support_messages').select('body').eq('ticket_id',d.tofaq).eq('sender','user').order('created_at').limit(1);faqForm({q:m?.[0]?.body||'',a:'',kw:'',escalate:false,active:true})}};
 </script>
 <script>
 // Live za kawaida: sasisha magoli/dakika kila sekunde 15 bila kupakia upya ukurasa
