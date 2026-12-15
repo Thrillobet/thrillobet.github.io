@@ -808,7 +808,7 @@ async function loadVHome() {
 async function loadEvents() {
   refreshBal(); loadBanners(); loadSettings();
   const base = 'id,league,home,away,starts_at,status,home_goals,away_goals,mw:markets->mw', qe = c => sb.from('events').select(c).eq('status', 'open').gt('starts_at', new Date(Date.now() - 3 * 3600e3).toISOString()).order('starts_at');
-  let r = await qe(base + ',live_min,live_phase,live_bet,live_extra'); if (r.error) r = await qe(base + ',live_min,live_phase,live_bet'); if (r.error) r = await qe(base); const {data, error} = r;
+  let r = await qe(base + ',live_min,live_phase,live_bet,live_extra,live_upd'); if (r.error) r = await qe(base + ',live_min,live_phase,live_bet,live_extra'); if (r.error) r = await qe(base + ',live_min,live_phase,live_bet'); if (r.error) r = await qe(base); const {data, error} = r;
   EV = data || []; EVDBG = '';
   if (error) EVDBG = ' (Hitilafu ya database: ' + error.message + ')';
   else if (!EV.length) { const c = await sb.from('events').select('id', {count: 'exact', head: true}); EVDBG = ' (Mechi kwenye database: ' + (c.count ?? '?') + ', zilizo wazi na zijazo: 0. Angalia safu status = open na starts_at.)'; }
@@ -892,9 +892,9 @@ async function syncOdds() {
   const reg = picks.filter(x => !x.v), vir = picks.filter(x => x.v), gone = x => { picks = picks.filter(y => y !== x); changed = true; toast('Mechi moja imeondolewa (imeanza au haipo)'); };
   const upd = (x, o) => { if (+o !== x.o) { x.old ??= x.o; x.o = +o; changed = true; } };
   if (reg.length) {
-    const {data} = await sb.from('events').select('id,markets,status,starts_at,live_bet').in('id', reg.map(x => x.e));
+    const {data} = await sb.from('events').select('id,markets,status,starts_at,live_bet,live_upd').in('id', reg.map(x => x.e));
     for (const x of reg) {
-      const ev = data?.find(d => d.id === x.e), [m, ...rest] = x.p.split('|'), o = ev && ev.status === 'open' && (new Date(ev.starts_at) > new Date() || (ev.live_bet && m === 'mw')) ? ev.markets?.[m]?.o?.[rest.join('|')] : null;
+      const ev = data?.find(d => d.id === x.e), [m, ...rest] = x.p.split('|'), o = ev && ev.status === 'open' && (new Date(ev.starts_at) > new Date() || (ev.live_bet && m === 'mw' && liveFresh(ev))) ? ev.markets?.[m]?.o?.[rest.join('|')] : null;
       o ? upd(x, o) : gone(x);
     }
   }
@@ -1986,6 +1986,18 @@ $('#tkList').onclick=async e=>{const b=e.target.closest('button');if(!b)return;c
 </script>
 <script>
 // Live za kawaida: sasisha magoli/dakika kila sekunde 15 bila kupakia upya ukurasa
+const LIVE_STALE=150000; // sekunde 150: data ikizidi hapa, dau la live linafungwa
+function liveFresh(e){return !!e.live_upd&&Date.now()-new Date(e.live_upd).getTime()<LIVE_STALE}
+function lclock(e){ // dakika inayokwenda yenyewe kati ya masasisho
+  if(e.live_phase==='HT')return 'Mapumziko';
+  if(e.live_min==null)return '';
+  let m=+e.live_min,x=+e.live_extra||0;
+  if(e.live_upd&&(e.live_phase==='1H'||e.live_phase==='2H')){const add=Math.min(8,Math.floor((Date.now()-new Date(e.live_upd).getTime())/60000));const cap=e.live_phase==='1H'?45:90;
+    if(x){x+=add}else if(m+add>cap){x=m+add-cap;m=cap}else m+=add}
+  return m+(x?'+'+x:'')+"'";
+}
+function tickClocks(){document.querySelectorAll('[data-lm]').forEach(el=>{const e=EV.find(v=>String(v.id)===el.dataset.lm);if(e){const c=lclock(e),t='● LIVE'+(c?' · '+c:'');if(el.textContent!==t)el.textContent=t}})}
+setInterval(tickClocks,10000);
 let liveBusy=false;
 async function refreshLive(){
   if(liveBusy||document.hidden||typeof EV==='undefined'||!EV.length)return;
@@ -1994,11 +2006,11 @@ async function refreshLive(){
   if(!ids.length){renderEvents();return}
   liveBusy=true;
   try{
-    const {data,error}=await sb.from('events').select('id,status,home_goals,away_goals,live_min,live_phase,live_extra,live_bet,mw:markets->mw').in('id',ids);
+    const {data,error}=await sb.from('events').select('id,status,home_goals,away_goals,live_min,live_phase,live_extra,live_upd,live_bet,mw:markets->mw').in('id',ids);
     if(error||!data)return;
     let ch=false;
     data.forEach(d=>{const e=EV.find(x=>x.id===d.id);if(!e)return;
-      if(['home_goals','away_goals','live_min','live_phase','live_extra','status','live_bet','mw'].some(k=>JSON.stringify(e[k])!==JSON.stringify(d[k]))){Object.assign(e,d);ch=true}});
+      if(['home_goals','away_goals','live_min','live_phase','live_extra','live_upd','status','live_bet','mw'].some(k=>JSON.stringify(e[k])!==JSON.stringify(d[k]))){Object.assign(e,d);ch=true}});
     if(ch){EV=EV.filter(e=>e.status==='open');renderEvents()}
   }finally{liveBusy=false}
 }
@@ -2032,11 +2044,11 @@ row=function(e,live){
   const n=Object.entries(M).reduce((a,[k,m])=>a+(k==='mw'?0:Object.keys(m.o).length),0);
   const more=e.markets?moreHtml(e):'';
   const when=new Date(e.starts_at).toLocaleTimeString('sw-TZ',{hour:'2-digit',minute:'2-digit'});
-  const right=live?`<span class="live">● LIVE${e.live_phase==='HT'?' · Mapumziko':e.live_min?' · '+e.live_min+(e.live_extra?'+'+e.live_extra:'')+"'":''}</span>`:`<span>${when}</span>`;
+  const right=live?`<span class="live" data-lm="${e.id}">● LIVE${lclock(e)?' · '+lclock(e):''}</span>`:`<span>${when}</span>`;
   const sc=live?`<div class="lsc"><span>${esc(e.home)}</span><b>${e.home_goals??'-'} : ${e.away_goals??'-'}</b><span>${esc(e.away)}</span></div>`:'';
   const o3=mw?`<div class="o3">${B3(e,'mw|home',mw.home,'h')}${B3(e,'mw|draw',mw.draw,'d')}${B3(e,'mw|away',mw.away,'a')}</div>`:'';
   let body;
-  if(live) body=e.live_bet&&mw?o3:'<p class="note" style="margin:8px 0 0">Mechi inaendelea. Dau limefungwa.</p>';
+  if(live) body=e.live_bet&&mw?(liveFresh(e)?o3:'<p class="note" style="margin:8px 0 0">⏳ Dau limesimamishwa kwa muda (inasubiri matokeo mapya).</p>'):'<p class="note" style="margin:8px 0 0">Mechi inaendelea. Dau limefungwa.</p>';
   else body=o3+(e.markets?(more?`<details><summary>Markets</summary>${more}</details>`:''):(mw?`<details data-lz="${e.id}"><summary>Markets</summary><div class="lzb"><p class="note">Inapakia...</p></div></details>`:''));
   return `<div class="ev" data-id="${e.id}"><div class="evh"><span class="evt">${esc(e.home)} vs ${esc(e.away)}</span>${right}</div>${sc}${body}</div>`;
 };
