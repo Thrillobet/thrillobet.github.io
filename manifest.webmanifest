@@ -3,6 +3,7 @@
   "short_name": "Thrillobet",
   "description": "Beti mechi, Live, Virtual na Kasino. 18+ pekee.",
   "lang": "sw",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
