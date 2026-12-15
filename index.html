@@ -1100,7 +1100,7 @@ function renderBnAdmin() {
   });
 }
 $('#bnAdd').onclick = () => { bnAdmin.push({id: null, title: '', body: '', image_url: null, bonus: false, active: true, sort: bnAdmin.length}); renderBnAdmin(); };
-const SETF = [['min_deposit', 'Deposit ya chini (TZS)'], ['max_deposit', 'Deposit ya juu (TZS)'], ['min_bet', 'Dau la chini la mkeka (TZS)'], ['min_withdraw', 'Withdrawal ya chini (TZS)'], ['tax_pct', 'Kodi ya zuio (%)'], ['bonus_pct', 'Bonasi ya mkeka (%)'], ['bonus_min_legs', 'Mechi za chini kupata bonasi'], ['casino_max_bet', 'Dau la juu la Kasino (TZS)'], ['casino_max_win', 'Ushindi wa juu wa raundi moja ya Kasino (TZS)']];
+const SETF = [['min_deposit', 'Deposit ya chini (TZS)'], ['max_deposit', 'Deposit ya juu (TZS)'], ['min_bet', 'Dau la chini la mkeka (TZS)'], ['min_withdraw', 'Withdrawal ya chini (TZS)'], ['tax_pct', 'Kodi ya zuio (%)'], ['bonus_pct', 'Bonasi ya mkeka (%)'], ['bonus_min_legs', 'Mechi za chini kupata bonasi'], ['casino_max_win', 'Ushindi wa juu wa raundi moja ya Kasino (TZS)']];
 async function loadAdminStats() {
   const {data, error} = await sb.rpc('admin_stats'); if (error) return $('#stats').innerHTML = `<p class="note">${esc(error.message)}</p>`;
   const c = (l, v) => `<div class="stat"><small>${l}</small><b>${v}</b></div>`, z = n => 'TZS ' + fmt(n);
@@ -1173,9 +1173,9 @@ const cDelay = (fn, ms) => { const t = setTimeout(fn, ms); cT.push(t); return t;
 const mTZS = v => 'TZS ' + fmt(Math.round(v * 100) / 100);
 const kfmt = v => v >= 1e6 ? (v / 1e6) + 'M' : v >= 1000 ? (v / 1000) + 'K' : String(v);
 const cHead = g => `<div class="chead"><button class="cback" data-back>‹ Kasino</button><b>${GNAME[g]}</b><span></span></div>`;
-const stakeUI = (id, def) => `<label for="${id}">Dau (TZS)</label><input id="${id}" type="number" min="${ST.min_bet}" inputmode="numeric" value="${def}">
+const stakeUI = (id, def) => `<label for="${id}">Dau (TZS)</label><input id="${id}" type="number" min="1" inputmode="numeric" value="${def}">
   <div class="chips">${[500, 1000, 5000, 10000, 50000].map(v => `<button data-ss="${id}|${v}">${kfmt(v)}</button>`).join('')}<button data-ss="${id}|x2">2x</button><button data-ss="${id}|h">½</button></div>`;
-const okStake = s => s >= ST.min_bet ? true : (toast(`Dau la chini ni TZS ${fmt(ST.min_bet)}`), false);
+const okStake = s => (s > 0 && isFinite(s)) ? true : (toast('Weka dau lolote'), false);  // Kasino: hakuna kiwango cha chini wala cha juu kwenye app
 
 $('#cgame').addEventListener('click', e => {
   const b = e.target.closest('[data-ss]');
