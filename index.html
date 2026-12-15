@@ -426,6 +426,16 @@ section:not(.hide){animation:vin .26s ease both}
 .gob .tg,.gob .ds{transition:opacity .25s}.gob .fade{opacity:0}
 .gob .dots i{cursor:pointer;transition:background .2s,width .2s}.gob .dots i.on{background:#fff;width:16px;border-radius:3px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ===== v9: bango la video ===== */
+.bnc.vid{min-height:168px;position:relative;overflow:hidden}
+.bnc.vid .bvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;background:#120d1b}
+.bnc.vid .bsnd{position:absolute;top:10px;left:10px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:16px;cursor:pointer;z-index:2}
+.bnc.vid b{font-size:17px}
+/* ===== v10: bango zinazobadilika zenyewe ===== */
+.bn{scrollbar-width:none;scroll-behavior:smooth}.bn::-webkit-scrollbar{display:none}
+.bdots{display:flex;justify-content:center;gap:6px;margin:0 0 14px}
+.bdots i{width:6px;height:6px;border-radius:3px;background:#4a4160;transition:width .25s,background .25s}
+.bdots i.on{width:18px;background:var(--gold)}
 </style>
 <div id="splash" role="status" aria-live="polite"><svg class="sl2" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="spR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc233"/><stop offset=".6" stop-color="#d98e00"/><stop offset="1" stop-color="#8a5a00"/></linearGradient></defs><circle cx="60" cy="60" r="40" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="17"/><circle id="spArc" cx="60" cy="60" r="40" fill="none" stroke="url(#spR)" stroke-width="17" stroke-linecap="round" stroke-dasharray="251.33" stroke-dashoffset="251.33" transform="rotate(-90 60 60)"/><g id="spBall"><g transform="translate(60 20)"><circle r="12" fill="#fff"/><path d="M0-5.5 5.5-1.5 3.3 4.5H-3.3L-5.5-1.5z" fill="#1a1426"/></g></g></svg><div class="sn2">Thrillobet</div><div class="sp" id="spTxt">Loading...</div><div class="s18">18+ Play responsibly</div></div>
 <script>
@@ -1079,13 +1089,15 @@ async function shrink(file) {
   c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
   return new Promise(r => c.toBlob(r, 'image/jpeg', 0.82));
 }
+const isVid = u => /\.(mp4|webm|mov|m4v)(\?|$)/i.test(u || '');
 async function loadBannersAdmin() { const {data} = await sb.from('banners').select('*').order('sort'); bnAdmin = data || []; renderBnAdmin(); }
 function renderBnAdmin() {
   $('#bnList').innerHTML = bnAdmin.map((b, i) => `<div class="ev" data-i="${i}">
     <label>Kichwa (mfano: Weka 1,000 upate bonasi TZS 1,300)</label><input maxlength="80" value="${esc(b.title)}" data-f="title">
     <label>Maelezo</label><input maxlength="200" value="${esc(b.body)}" data-f="body">
-    ${b.image_url ? `<img src="${esc(b.image_url)}" alt="" style="width:100%;border-radius:10px;margin-bottom:8px">` : ''}
-    <label>Picha ya bango (hiari)</label><input type="file" accept="image/*" data-f="file">
+    ${b.image_url ? (isVid(b.image_url) ? `<video src="${esc(b.image_url)}" muted playsinline controls preload="metadata" style="width:100%;border-radius:10px;margin-bottom:8px"></video>` : `<img src="${esc(b.image_url)}" alt="" style="width:100%;border-radius:10px;margin-bottom:8px">`) : ''}
+    <label>Picha au VIDEO ya bango (hiari, video isizidi MB 20)</label><input type="file" accept="image/*,video/mp4,video/webm,video/quicktime" data-f="file">
+    <label>Au weka link ya video/picha (mfano https://...mp4)</label><input type="url" inputmode="url" value="${esc(b.image_url || '')}" data-f="url" placeholder="https://...">
     <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" data-f="bonus" ${b.bonus ? 'checked' : ''} style="width:auto;margin:0">Bonasi (onyesha nembo ya Thrillobet pembeni)</label>
     <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" data-f="active" ${b.active ? 'checked' : ''} style="width:auto;margin:0">Linaonekana kwa wateja</label>
     <label>Mpangilio (namba ndogo inatangulia)</label><input type="number" value="${b.sort ?? 0}" data-f="sort">
@@ -1094,12 +1106,18 @@ function renderBnAdmin() {
     const i = +btn.dataset.save, card = btn.closest('.ev'), f = n => card.querySelector(`[data-f="${n}"]`), b = bnAdmin[i];
     btn.disabled = true; let url = b.image_url || null;
     try {
-      const file = f('file').files[0];
-      if (file) {
+      const file = f('file').files[0], typed = (f('url').value || '').trim();
+      if (file && file.type.startsWith('video/')) {
+        if (file.size > 20 * 1024 * 1024) throw new Error('Video ni kubwa kuliko MB 20. Ipunguze ukubwa kisha jaribu tena.');
+        toast('Inapakia video…');
+        const ext = file.type.includes('webm') ? 'webm' : file.type.includes('quicktime') ? 'mov' : 'mp4', path = 'b' + Date.now() + '.' + ext;
+        const {error} = await sb.storage.from('banners').upload(path, file, {contentType: file.type, cacheControl: '31536000'});
+        if (error) throw error; url = sb.storage.from('banners').getPublicUrl(path).data.publicUrl;
+      } else if (file) {
         const blob = await shrink(file), path = 'b' + Date.now() + '.jpg';
         const {error} = await sb.storage.from('banners').upload(path, blob, {contentType: 'image/jpeg'});
         if (error) throw error; url = sb.storage.from('banners').getPublicUrl(path).data.publicUrl;
-      }
+      } else url = typed || null;
       if (await rpc('admin_save_banner', {p_id: b.id, p_title: f('title').value.trim(), p_body: f('body').value.trim(), p_image: url, p_bonus: f('bonus').checked, p_active: f('active').checked, p_sort: +f('sort').value || 0})) { toast('Bango limehifadhiwa'); loadBannersAdmin(); }
     } catch (e) { toast(e.message || 'Imeshindwa kupakia picha'); }
     btn.disabled = false;
@@ -2082,6 +2100,43 @@ document.addEventListener('click',e=>{if(e.target.closest('.odd'))navigator.vibr
  function start(){clearInterval(tm);tm=setInterval(()=>{if(document.body.classList.contains('guest'))go(k+1)},3800)}
  dots.forEach((d,i)=>d.onclick=()=>{go(i);start()});dots[0]&&dots[0].classList.add('on');start();
  let x0=null;g.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});g.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go(dx<0?k+1:k+SL.length-1);start()}x0=null},{passive:true});
+})();
+</script><script>
+// ===== v9: bango la video =====
+(function(){
+ const old=bannerHtml;
+ bannerHtml=function(b){
+  if(!b||!isVid(b.image_url))return old(b);
+  return `<div class="promo bnc vid">${b.bonus?'<div class="bbadge">Thrillo<i>bet</i></div>':''}<video class="bvid" src="${esc(b.image_url)}" autoplay muted loop playsinline preload="auto"></video><button class="bsnd" aria-label="Sauti" data-snd>🔇</button><b>${esc(b.title)}</b><p>${esc(b.body)}</p><button class="btn goDep">Weka pesa</button></div>`;
+ };
+ // sauti washa/zima
+ document.addEventListener('click',e=>{const t=e.target.closest('[data-snd]');if(!t)return;e.stopPropagation();const v=t.parentNode.querySelector('video');v.muted=!v.muted;t.textContent=v.muted?'🔇':'🔊';if(!v.muted)v.play().catch(()=>{})},true);
+ // cheza ikionekana, simamisha ikiwa nje ya skrini (kuokoa data)
+ const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{const v=x.target;if(x.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.35}):null;
+ const watch=()=>document.querySelectorAll('#promoList video').forEach(v=>{if(v.dataset.w)return;v.dataset.w=1;io&&io.observe(v)});
+ const pl=document.getElementById('promoList');pl&&new MutationObserver(watch).observe(pl,{childList:true});
+})();
+</script><script>
+// ===== v10: carousel ya mabango (kila sekunde 3) =====
+(function(){
+ const pl=document.getElementById('promoList');if(!pl)return;
+ const dots=document.createElement('div');dots.className='bdots hide';pl.after(dots);
+ let cur=0,hold=0,tm=null;
+ const n=()=>pl.children.length, step=i=>pl.children[i].offsetLeft-pl.children[0].offsetLeft;
+ const idxNow=()=>{let b=0,d=1e9;for(let i=0;i<n();i++){const x=Math.abs(pl.scrollLeft-step(i));if(x<d){d=x;b=i}}return b};
+ const paintDots=()=>{[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur))};
+ const build=()=>{dots.classList.toggle('hide',n()<2);dots.innerHTML=Array.from({length:n()},()=>'<i></i>').join('');cur=0;paintDots();schedule()};
+ const dwell=()=>pl.children[cur]&&pl.children[cur].classList.contains('vid')?7000:3000;
+ function schedule(){clearTimeout(tm);if(n()<2)return;tm=setTimeout(tick,dwell())}
+ function tick(){
+  const visible=document.visibilityState==='visible'&&pl.offsetParent!==null;
+  if(visible&&Date.now()>=hold){cur=(idxNow()+1)%n();pl.scrollTo({left:step(cur),behavior:'smooth'});paintDots()}
+  schedule()}
+ pl.addEventListener('scroll',()=>{const i=idxNow();if(i!==cur){cur=i;paintDots()}},{passive:true});
+ ['touchstart','pointerdown','wheel'].forEach(ev=>pl.addEventListener(ev,()=>{hold=Date.now()+6000},{passive:true}));
+ dots.onclick=e=>{const i=[...dots.children].indexOf(e.target);if(i<0)return;hold=Date.now()+6000;cur=i;pl.scrollTo({left:step(i),behavior:'smooth'});paintDots()};
+ new MutationObserver(build).observe(pl,{childList:true});
+ if(n())build();
 })();
 </script></body>
 </html>
