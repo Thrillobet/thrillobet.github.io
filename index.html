@@ -352,6 +352,12 @@ body.guest .gob{display:flex}
 #splash .sp{font:600 13px system-ui,sans-serif;color:#9d93b8;min-height:16px}
 #splash .s18{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));font:600 12px system-ui,sans-serif;color:#6f6590}
 @keyframes spPulse{50%{transform:scale(1.07)}}
+#splash{background:radial-gradient(520px 420px at 50% 40%,rgba(245,168,0,.16),transparent 70%),#130e1d;transition:opacity .3s ease,visibility .3s,transform .38s cubic-bezier(.2,.9,.3,1.2)}
+#splash .sl2{width:132px;height:132px;animation:spRot 6s linear infinite;filter:drop-shadow(0 10px 28px rgba(245,168,0,.35))}
+#splash .sn2{font:700 34px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.5px;color:#fff}
+#splash.pop{transform:scale(1.18);opacity:0}
+@keyframes spRot{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#splash .sl2{animation:none}}
 @media (prefers-reduced-motion:reduce){#splash .sl{animation:none}}
 #instBar{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:9000;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:linear-gradient(135deg,#2a1a5e,#4a1a8c);border:1px solid rgba(255,255,255,.18);box-shadow:0 14px 40px rgba(0,0,0,.55);color:#fff}
 #instBar.hide{display:none}
@@ -367,19 +373,31 @@ body.guest .gob{display:flex}
 #iosHelp ol{margin:0 0 16px;padding-left:20px}
 #iosHelp button{width:100%;border:0;border-radius:12px;padding:12px;font:800 15px system-ui;color:#fff;background:linear-gradient(135deg,#ff2e63,#7b2ff7)}
 #drawer aside>button.m{display:flex;align-items:center;gap:14px;padding:9px 18px}#drawer .di{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none;color:var(--c);background:rgba(255,255,255,.07);background:color-mix(in srgb,var(--c) 16%,transparent)}#drawer .dout.m{margin-top:10px}
+/* ===== v6: new logo + banner text fix ===== */
+.logo{font-style:normal;font-size:21px;font-weight:700;letter-spacing:-.4px;gap:6px}
+.logo .lgm{filter:none}.logo span{color:#fff}.logo em{font-style:normal;color:var(--gold)}
+.logo i{display:none}
+.bbadge{display:none}
+.bnc{isolation:isolate}
+.bnc::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,6,20,0) 25%,rgba(10,6,20,.78) 62%)}
+.bnc b{text-shadow:0 1px 8px rgba(0,0,0,.6);overflow-wrap:anywhere}.bnc p{text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.bnc.grass::before{display:none}
 </style>
-<div id="splash" role="status" aria-live="polite"><svg class="sl" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2e63"/><stop offset="1" stop-color="#7b2ff7"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#spg)"/><path d="M18.5 4 8 18h6.5L13 28l11-15h-6.8z" fill="#fff"/></svg><div class="sn">THRILLO<i>BET</i></div><div class="sb"><b id="spBar"></b></div><div class="sp" id="spTxt">Inapakia...</div><div class="s18">18+ Cheza kwa uwajibikaji</div></div>
+<div id="splash" role="status" aria-live="polite"><svg class="sl2" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="spR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc233"/><stop offset=".6" stop-color="#d98e00"/><stop offset="1" stop-color="#8a5a00"/></linearGradient></defs><circle cx="60" cy="60" r="40" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="17"/><circle id="spArc" cx="60" cy="60" r="40" fill="none" stroke="url(#spR)" stroke-width="17" stroke-linecap="round" stroke-dasharray="251.33" stroke-dashoffset="251.33" transform="rotate(-90 60 60)"/><g id="spBall"><g transform="translate(60 20)"><circle r="12" fill="#fff"/><path d="M0-5.5 5.5-1.5 3.3 4.5H-3.3L-5.5-1.5z" fill="#1a1426"/></g></g></svg><div class="sn2">Thrillobet</div><div class="sp" id="spTxt">Loading...</div><div class="s18">18+ Play responsibly</div></div>
 <script>
-(function(){var bar=document.getElementById('spBar'),txt=document.getElementById('spTxt'),p=6,done=false,t0=Date.now();
-function set(v,m){if(done)return;p=Math.max(p,Math.min(100,v));bar.style.width=p+'%';if(m)txt.textContent=m}
-var iv=setInterval(function(){if(p<88)set(p+(88-p)*.06)},120);
-window.addEventListener('DOMContentLoaded',function(){set(40,'Inapakia...')});
-window.addEventListener('load',function(){set(68,'Inaunganisha...')});
-window.splashDone=function(){if(done)return;set(100,'Tayari!');var w=Math.max(0,700-(Date.now()-t0));setTimeout(function(){done=true;clearInterval(iv);var s=document.getElementById('splash');s.classList.add('off');setTimeout(function(){s.remove()},450)},w+180)};
+(function(){var arc=document.getElementById('spArc'),ball=document.getElementById('spBall'),txt=document.getElementById('spTxt'),C=251.33,shown=0,target=8,fin=false,t0=Date.now(),hold=0;
+function draw(v){arc.style.strokeDashoffset=C*(1-v/100);ball.setAttribute('transform','rotate('+(v*3.6)+' 60 60)')}
+function tick(){if(!fin&&target<88)target+=(88-target)*.012;shown+=(target-shown)*(fin?.16:.08);if(fin&&target-shown<.4)shown=100;draw(shown);
+ if(shown>=100){var s=document.getElementById('splash');if(s&&!hold){hold=1;txt.textContent='Ready!';setTimeout(function(){s.classList.add('pop');setTimeout(function(){s.classList.add('off');setTimeout(function(){s.remove()},300)},380)},220)}return}
+ requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+window.addEventListener('DOMContentLoaded',function(){target=Math.max(target,40)});
+window.addEventListener('load',function(){target=Math.max(target,68);txt.textContent='Connecting...'});
+window.splashDone=function(){if(fin)return;var w=Math.max(0,1500-(Date.now()-t0));setTimeout(function(){fin=true;target=100},w)};
 setTimeout(function(){window.splashDone&&window.splashDone()},9000);
 })();
 </script>
-<header><button id="menuBtn" type="button" aria-label="Menu"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><div class="logo" id="logo" aria-label="Thrillobet"><svg class="lgm" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2e63"/><stop offset="1" stop-color="#7b2ff7"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lgG)"/><path d="M18.5 4 8 18h6.5L13 28l11-15h-6.8z" fill="#fff"/></svg><span>THRILLO</span><i>BET</i></div><div id="gbar"><button class="btn alt" id="gLogin" type="button">Ingia</button><button class="btn" id="gSignup" type="button">Jisajili</button></div><button class="lang" id="langBtn" type="button" aria-label="Switch to English">EN</button><div class="bal hide" id="bal"><span id="balTxt"></span><button class="plus" id="plus" aria-label="Weka pesa">+</button></div></header>
+<header><button id="menuBtn" type="button" aria-label="Menu"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><div class="logo" id="logo" aria-label="Thrillobet"><svg class="lgm" viewBox="0 0 120 120" width="34" height="34" aria-hidden="true"><defs><linearGradient id="lgR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc233"/><stop offset=".6" stop-color="#d98e00"/><stop offset="1" stop-color="#5a3a00" stop-opacity=".6"/></linearGradient></defs><circle cx="60" cy="62" r="40" fill="none" stroke="url(#lgR)" stroke-width="17" stroke-linecap="round" stroke-dasharray="178 74" transform="rotate(-20 60 62)"/><g transform="translate(94 26)"><circle r="12" fill="#fff"/><path d="M0-5.5 5.5-1.5 3.3 4.5H-3.3L-5.5-1.5z" fill="#1a1426"/></g></svg><span>Thrillo<em>bet</em></span></div><div id="gbar"><button class="btn alt" id="gLogin" type="button">Ingia</button><button class="btn" id="gSignup" type="button">Jisajili</button></div><button class="lang" id="langBtn" type="button" aria-label="Switch to English">EN</button><div class="bal hide" id="bal"><span id="balTxt"></span><button class="plus" id="plus" aria-label="Weka pesa">+</button></div></header>
 <div id="toast" role="status"></div>
 <div id="instBar" class="hide" role="dialog" aria-label="Sakinisha Thrillobet"><img src="icon-192.png" alt=""><div class="it"><b>Sakinisha Thrillobet</b>Fungua kama app, kwa haraka zaidi</div><button class="go" id="instGo" type="button">Sakinisha</button><button class="x" id="instX" type="button" aria-label="Funga">&times;</button></div>
 <div id="iosHelp" class="hide"><div class="box"><h3>Weka Thrillobet kwenye simu</h3><ol><li>Bonyeza kitufe cha <b>Share</b> (mraba wenye mshale wa juu) chini ya Safari.</li><li>Chagua <b>Add to Home Screen</b> (Ongeza kwenye Skrini ya Nyumbani).</li><li>Bonyeza <b>Add</b>. Ikoni itaonekana kwenye simu yako.</li></ol><button id="iosOk" type="button">Sawa</button></div></div>
