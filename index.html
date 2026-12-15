@@ -387,6 +387,45 @@ body.guest .gob{display:flex}
 .ev details>summary::-webkit-details-marker{display:none}
 .ev details>summary::after{content:"+";font-size:20px;line-height:1;font-weight:600}
 .ev details[open]>summary::after{content:"\2212"}
+/* ===== v8: polish (mfumo mmoja wa rangi, skeleton, uhuishaji) ===== */
+:root{--mu:#a8a0bd;--lime:#a6e22e;--lose:#ff6b6b}
+section:not(.hide){animation:vin .26s ease both}
+@keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.odd.on{animation:opop .24s ease}
+@keyframes opop{50%{transform:scale(1.06)}}
+.btn:active,.odd:active{transform:scale(.97)}
+/* chips za ligi */
+#chips button.chip{display:inline-flex;align-items:center;gap:6px;max-width:190px;overflow:hidden;text-overflow:ellipsis}
+#chips .fl{font-size:16px;line-height:1}
+/* mechi inayoanza hivi karibuni */
+.ev.soon::before{content:"⏰ Inaanza hivi karibuni";display:inline-block;margin:0 0 8px;padding:3px 10px;border-radius:999px;background:rgba(245,168,0,.15);color:var(--gold);font-size:11px;font-weight:700}
+/* skeleton */
+.skc{background:var(--card);border-radius:14px;padding:14px;margin-bottom:10px}
+.sk{border-radius:8px;background:linear-gradient(90deg,#2a2140 25%,#352b4d 37%,#2a2140 63%);background-size:400% 100%;animation:skm 1.3s ease infinite}
+@keyframes skm{0%{background-position:100% 50%}100%{background-position:0 50%}}
+.sk.t{height:12px;width:55%;margin-bottom:12px}.sk.b{height:54px;border-radius:12px}
+/* ukurasa wa mkeka: rangi za app (giza) */
+#bdet{background:var(--bg);color:var(--tx)}
+.bd-top button{color:var(--tx)}
+.bd-card{background:var(--card);border-color:var(--line)}
+.bd-hero,.bd-legs,.bd-l{border-color:var(--line)}
+.bd-hero small,#bdet .mu,.bd-pl,.bd-lt,.bd-r span,.bd-tax{color:var(--mu)}
+.bd-row1 i{border-color:var(--tx)}
+.bd-box{background:#1a1327}.bd-tax{background:#241b36}
+.bd-share{color:#1a1426}
+.pill{color:#1a1426}
+.bd-o.s-won{color:var(--lime)}.bd-o.s-lost{color:var(--lose)}.bd-o.s-void{color:var(--mu)}
+/* slip sheet: vitufe vya dau la haraka */
+.sh-foot .chips{display:flex;gap:8px;margin:8px 0 10px}
+.sh-foot .chips button{flex:1;border:0;border-radius:10px;background:#2c2340;color:var(--gold);font-weight:700;padding:10px 0;font-size:13px}
+.sh-foot .chips button:active{background:var(--gold);color:#1a1426}
+#placeBtn{font-size:16px;padding:14px;border-radius:14px}
+.sh-done>div:first-child{animation:okp .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes okp{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+/* onboarding slides */
+.gob .tg,.gob .ds{transition:opacity .25s}.gob .fade{opacity:0}
+.gob .dots i{cursor:pointer;transition:background .2s,width .2s}.gob .dots i.on{background:#fff;width:16px;border-radius:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <div id="splash" role="status" aria-live="polite"><svg class="sl2" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="spR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc233"/><stop offset=".6" stop-color="#d98e00"/><stop offset="1" stop-color="#8a5a00"/></linearGradient></defs><circle cx="60" cy="60" r="40" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="17"/><circle id="spArc" cx="60" cy="60" r="40" fill="none" stroke="url(#spR)" stroke-width="17" stroke-linecap="round" stroke-dasharray="251.33" stroke-dashoffset="251.33" transform="rotate(-90 60 60)"/><g id="spBall"><g transform="translate(60 20)"><circle r="12" fill="#fff"/><path d="M0-5.5 5.5-1.5 3.3 4.5H-3.3L-5.5-1.5z" fill="#1a1426"/></g></g></svg><div class="sn2">Thrillobet</div><div class="sp" id="spTxt">Loading...</div><div class="s18">18+ Play responsibly</div></div>
 <script>
@@ -2016,5 +2055,33 @@ $('#srchBtn').onclick=()=>{const i=$('#evq');i.classList.toggle('show');if(i.cla
 $('#gobGo').onclick=()=>openAuth(true);
 $('#gobIn').onclick=e=>{e.preventDefault();openAuth(false)};
 </script>
-</body>
+<script>
+// ===== v8 UI: ligi chips, skeleton, vibration, onboarding slides =====
+const FLG={Portugal:'🇵🇹',Italy:'🇮🇹',Spain:'🇪🇸',England:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',Germany:'🇩🇪',France:'🇫🇷',Netherlands:'🇳🇱',Brazil:'🇧🇷',Argentina:'🇦🇷',Australia:'🇦🇺',Tanzania:'🇹🇿',Kenya:'🇰🇪',Uganda:'🇺🇬',Turkey:'🇹🇷',Scotland:'🏴󠁧󠁢󠁳󠁣󠁴󠁿',Belgium:'🇧🇪',Russia:'🇷🇺',USA:'🇺🇸',Japan:'🇯🇵',Nigeria:'🇳🇬',Egypt:'🇪🇬',Morocco:'🇲🇦',Greece:'🇬🇷',Denmark:'🇩🇰',Sweden:'🇸🇪',Norway:'🇳🇴',Poland:'🇵🇱',Mexico:'🇲🇽',China:'🇨🇳',Korea:'🇰🇷','South Africa':'🇿🇦',Switzerland:'🇨🇭',Austria:'🇦🇹',Croatia:'🇭🇷',Ukraine:'🇺🇦',Colombia:'🇨🇴',Chile:'🇨🇱'};
+function leagueChip(l){const m=String(l).match(/^(.*?)\s*\(([^)]*)\)\s*$/),nm=(m?m[1]:l).trim(),fl=m?(FLG[m[2].trim()]||'⚽'):(/uefa|champions|europa|conference|world|fifa|caf|afc|friendl/i.test(l)?'🏆':'⚽');
+  return `<span class="fl">${fl}</span>${esc(nm.length>22?nm.slice(0,21)+'…':nm)}`}
+extras=function(){
+  const c={};EV.forEach(e=>c[e.league]=(c[e.league]||0)+1);
+  $('#chips').innerHTML='<button class="chip on" data-l="">Zote</button>'+Object.keys(c).sort((a,b)=>c[b]-c[a]).slice(0,10).map(l=>`<button class="chip" data-l="${esc(l)}" title="${esc(l)}">${leagueChip(l)}</button>`).join('');
+  bindOdds();paint();
+};
+// mechi inayoanza ndani ya saa 1
+const _rowV8=row;
+row=function(e,live){let h=_rowV8(e,live);if(!live){const m=(new Date(e.starts_at)-Date.now())/6e4;if(m>0&&m<=60)h=h.replace('<div class="ev" ','<div class="ev soon" ')}return h};
+// skeleton wakati wa kupakia
+const SKC='<div class="skc"><div class="sk t"></div><div class="sk b"></div></div>';
+(function(){const ev=document.getElementById('events');if(ev&&!ev.children.length)ev.innerHTML=SKC.repeat(4);
+ const mb=document.getElementById('mybets');if(mb&&!mb.children.length)mb.innerHTML=SKC.repeat(3)})();
+// mtetemo mdogo
+document.addEventListener('click',e=>{if(e.target.closest('.odd'))navigator.vibrate&&navigator.vibrate(10);if(e.target.closest('#placeBtn'))navigator.vibrate&&navigator.vibrate(25)},true);
+// onboarding: slaidi 3
+(function(){const g=document.querySelector('.gob');if(!g)return;
+ const SL=[['Bashiri matokeo ya mechi na ushinde pesa!','Angalia odds za hivi karibuni na weka dau mtandaoni kwa urahisi.'],['Mechi LIVE kila siku','Fuatilia dakika na matokeo moja kwa moja, na weka dau mechi ikiendelea.'],['Kasino na Virtual','Cheza Crash, Mines, Roulette na mechi za Virtual wakati wowote.']];
+ const tg=g.querySelector('.tg'),ds=g.querySelector('.ds'),dots=[...g.querySelectorAll('.dots i')];let k=0,tm;
+ function go(n){k=n%SL.length;tg.classList.add('fade');ds.classList.add('fade');setTimeout(()=>{tg.textContent=SL[k][0];ds.textContent=SL[k][1];tg.classList.remove('fade');ds.classList.remove('fade')},220);dots.forEach((d,i)=>d.classList.toggle('on',i===k))}
+ function start(){clearInterval(tm);tm=setInterval(()=>{if(document.body.classList.contains('guest'))go(k+1)},3800)}
+ dots.forEach((d,i)=>d.onclick=()=>{go(i);start()});dots[0]&&dots[0].classList.add('on');start();
+ let x0=null;g.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});g.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go(dx<0?k+1:k+SL.length-1);start()}x0=null},{passive:true});
+})();
+</script></body>
 </html>
