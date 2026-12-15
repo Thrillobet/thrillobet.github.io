@@ -382,6 +382,11 @@ body.guest .gob{display:flex}
 .bnc::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,6,20,0) 25%,rgba(10,6,20,.78) 62%)}
 .bnc b{text-shadow:0 1px 8px rgba(0,0,0,.6);overflow-wrap:anywhere}.bnc p{text-shadow:0 1px 6px rgba(0,0,0,.6)}
 .bnc.grass::before{display:none}
+/* ===== v7: Markets + toggle ===== */
+.ev details>summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;padding:10px;border-radius:10px;background:#171021;color:var(--gold);font-weight:700;font-size:14px;cursor:pointer}
+.ev details>summary::-webkit-details-marker{display:none}
+.ev details>summary::after{content:"+";font-size:20px;line-height:1;font-weight:600}
+.ev details[open]>summary::after{content:"\2212"}
 </style>
 <div id="splash" role="status" aria-live="polite"><svg class="sl2" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="spR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc233"/><stop offset=".6" stop-color="#d98e00"/><stop offset="1" stop-color="#8a5a00"/></linearGradient></defs><circle cx="60" cy="60" r="40" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="17"/><circle id="spArc" cx="60" cy="60" r="40" fill="none" stroke="url(#spR)" stroke-width="17" stroke-linecap="round" stroke-dasharray="251.33" stroke-dashoffset="251.33" transform="rotate(-90 60 60)"/><g id="spBall"><g transform="translate(60 20)"><circle r="12" fill="#fff"/><path d="M0-5.5 5.5-1.5 3.3 4.5H-3.3L-5.5-1.5z" fill="#1a1426"/></g></g></svg><div class="sn2">Thrillobet</div><div class="sp" id="spTxt">Loading...</div><div class="s18">18+ Play responsibly</div></div>
 <script>
@@ -708,7 +713,7 @@ let row = (e, live) => {
   return `<div class="ev"><div class="meta" style="display:flex;justify-content:space-between;gap:8px"><span>${live ? '<span class="live">● LIVE' + (e.live_phase === 'HT' ? ' · Mapumziko' : e.live_min ? ' · ' + e.live_min + "'" : '') + '</span> · ' : ''}${esc(e.league)}</span><span>${when}</span></div>
     <div class="mrow"><div class="tm"><div>${crest(e.home)}<span>${esc(e.home)}</span></div><div>${crest(e.away)}<span>${esc(e.away)}</span></div></div>
     ${live ? `<div class="score"><div>${e.home_goals ?? '-'}</div><div>${e.away_goals ?? '-'}</div></div>` : `<div class="odds">${mw ? ['home','draw','away'].map(p => BTN(e, 'mw|' + p, mw[p], TR[p])).join('') : ''}</div>`}</div>
-    ${live ? (e.live_bet && mw ? `<div class="odds" style="margin-top:8px">${['home','draw','away'].map(p => BTN(e, 'mw|' + p, mw[p], TR[p])).join('')}</div>` : '<p class="note" style="margin:6px 0 0">Mechi inaendelea. Dau limefungwa.</p>') : (e.markets ? (more ? `<details><summary>+${n} machaguo</summary>${more}</details>` : '') : (mw ? `<details data-lz="${e.id}"><summary>Machaguo zaidi</summary><div class="lzb"><p class="note">Inapakia...</p></div></details>` : ''))}</div>`;
+    ${live ? (e.live_bet && mw ? `<div class="odds" style="margin-top:8px">${['home','draw','away'].map(p => BTN(e, 'mw|' + p, mw[p], TR[p])).join('')}</div>` : '<p class="note" style="margin:6px 0 0">Mechi inaendelea. Dau limefungwa.</p>') : (e.markets ? (more ? `<details><summary>Markets</summary>${more}</details>` : '') : (mw ? `<details data-lz="${e.id}"><summary>Markets</summary><div class="lzb"><p class="note">Inapakia...</p></div></details>` : ''))}</div>`;
 };
 const SVG_WIN = `<svg class="bsvg" viewBox="0 0 160 120" aria-hidden="true"><g fill="#ffb800"><path d="M62 30h36v22a18 18 0 0 1-36 0z"/><rect x="74" y="68" width="12" height="14"/><rect x="62" y="82" width="36" height="8" rx="3"/></g><path d="M62 36H50a8 12 0 0 0 12 18M98 36h12a8 12 0 0 1-12 18" fill="none" stroke="#ffb800" stroke-width="4"/><g stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"><circle cx="22" cy="46" r="7" fill="#fff"/><path d="M22 54v22M22 60l-12-16M22 60l12-16M22 76l-8 18M22 76l8 18"/><circle cx="138" cy="46" r="7" fill="#fff"/><path d="M138 54v22M138 60l-12-16M138 60l12-16M138 76l-8 18M138 76l8 18"/></g><g><circle cx="46" cy="18" r="3" fill="#ff3d71"/><circle cx="116" cy="14" r="3" fill="#3ddc97"/><circle cx="84" cy="10" r="3" fill="#fff"/><circle cx="30" cy="100" r="3" fill="#ffb800"/><circle cx="130" cy="104" r="3" fill="#ff3d71"/></g></svg>`;
 function bannerHtml(b) {
@@ -902,7 +907,7 @@ function vrow(m, t = vTab) {
   const head = '<span class="vtag">VIRTUAL</span>' + (t === 'live' ? `<span class="live">● LIVE ${gmLabel(m.gm)}</span>` : t === 'done' ? 'Imeisha' : when);
   const score = t === 'upcoming' ? '' : `<div class="score"><div>${m.hg}</div><div>${m.ag}</div></div>`;
   const odds = t === 'upcoming' && O ? `<div class="odds">${['home', 'draw', 'away'].map(p => VBTN(m, p, O[p], TR[p])).join('')}</div>` : '';
-  const more = t === 'upcoming' && O ? `<details><summary>+11 machaguo</summary><div class="vgrid">${['1x', 'x2', '12', 'o15', 'u15', 'o25', 'u25', 'o35', 'u35', 'gg', 'ng'].map(p => VBTN(m, p, O[p], NAMES[p])).join('')}</div></details>` : '';
+  const more = t === 'upcoming' && O ? `<details><summary>Markets</summary><div class="vgrid">${['1x', 'x2', '12', 'o15', 'u15', 'o25', 'u25', 'o35', 'u35', 'gg', 'ng'].map(p => VBTN(m, p, O[p], NAMES[p])).join('')}</div></details>` : '';
   const goals = (m.goals || []).map(g => `<div>⚽ ${gmLabel(g.m)} ${esc(g.t === 'h' ? m.home : m.away)}</div>`).join('');
   const tl = t === 'upcoming' ? '' : `<div class="gl">${goals || 'Hakuna goli'}${t === 'done' ? `<div style="margin-top:4px">Kipindi cha 1: ${m.hh}-${m.ha} · Mwisho: ${m.hg}-${m.ag}</div>` : '<div style="margin-top:4px">Dau limefungwa.</div>'}</div>`;
   return `<div class="ev"><div class="meta" style="display:flex;justify-content:space-between;gap:8px"><span>${head}</span><span>${esc(m.league)}</span></div><div class="mrow"><div class="tm"><div>${esc(m.home)}</div><div>${esc(m.away)}</div></div>${score}${odds}</div>${more}${tl}</div>`;
@@ -1973,8 +1978,8 @@ row=function(e,live){
   const o3=mw?`<div class="o3">${B3(e,'mw|home',mw.home,'h')}${B3(e,'mw|draw',mw.draw,'d')}${B3(e,'mw|away',mw.away,'a')}</div>`:'';
   let body;
   if(live) body=e.live_bet&&mw?o3:'<p class="note" style="margin:8px 0 0">Mechi inaendelea. Dau limefungwa.</p>';
-  else body=o3+(e.markets?(more?`<details><summary>+${n} machaguo</summary>${more}</details>`:''):(mw?`<details data-lz="${e.id}"><summary>Machaguo zaidi</summary><div class="lzb"><p class="note">Inapakia...</p></div></details>`:''));
-  return `<div class="ev"><div class="evh"><span class="evt">${esc(e.home)} vs ${esc(e.away)}</span>${right}</div>${sc}${body}</div>`;
+  else body=o3+(e.markets?(more?`<details><summary>Markets</summary>${more}</details>`:''):(mw?`<details data-lz="${e.id}"><summary>Markets</summary><div class="lzb"><p class="note">Inapakia...</p></div></details>`:''));
+  return `<div class="ev" data-id="${e.id}"><div class="evh"><span class="evt">${esc(e.home)} vs ${esc(e.away)}</span>${right}</div>${sc}${body}</div>`;
 };
 function lgroups(list,fn,showDate){
   const g=new Map();
@@ -1987,11 +1992,14 @@ function vrow(m,t=vTab){
   const vb=(p,o,s)=>`<button class="odd o3b" data-v="1" data-e="v${m.id}" data-p="${p}" data-o="${o}" data-t="${esc(m.home)} vs ${esc(m.away)} (Virtual)">${s==='d'?'<small>X</small><b>'+o+'</b>':'<b>'+o+'</b>'+crest(s==='h'?m.home:m.away)}</button>`;
   const sc=t==='upcoming'?'':`<div class="lsc"><span>${esc(m.home)}</span><b>${m.hg} : ${m.ag}</b><span>${esc(m.away)}</span></div>`;
   const o3=t==='upcoming'&&O?`<div class="o3">${vb('home',O.home,'h')}${vb('draw',O.draw,'d')}${vb('away',O.away,'a')}</div>`:'';
-  const more=t==='upcoming'&&O?`<details><summary>+11 machaguo</summary><div class="vgrid">${['1x','x2','12','o15','u15','o25','u25','o35','u35','gg','ng'].map(p=>VBTN(m,p,O[p],NAMES[p])).join('')}</div></details>`:'';
+  const more=t==='upcoming'&&O?`<details><summary>Markets</summary><div class="vgrid">${['1x','x2','12','o15','u15','o25','u25','o35','u35','gg','ng'].map(p=>VBTN(m,p,O[p],NAMES[p])).join('')}</div></details>`:'';
   const goals=(m.goals||[]).map(g=>`<div>⚽ ${gmLabel(g.m)} ${esc(g.t==='h'?m.home:m.away)}</div>`).join('');
   const tl=t==='upcoming'?'':`<div class="gl">${goals||'Hakuna goli'}${t==='done'?`<div style="margin-top:4px">Kipindi cha 1: ${m.hh}-${m.ha} · Mwisho: ${m.hg}-${m.ag}</div>`:'<div style="margin-top:4px">Dau limefungwa.</div>'}</div>`;
-  return `<div class="ev"><div class="evh"><span class="evt"><span class="vtag">VIRTUAL</span>${esc(m.home)} vs ${esc(m.away)}</span>${right}</div>${sc}${o3}${more}${tl}</div>`;
+  return `<div class="ev" data-id="v${m.id}"><div class="evh"><span class="evt"><span class="vtag">VIRTUAL</span>${esc(m.home)} vs ${esc(m.away)}</span>${right}</div>${sc}${o3}${more}${tl}</div>`;
 }
+const OPENM=new Set();
+document.addEventListener('toggle',ev=>{const d=ev.target,c=d.closest&&d.closest('.ev[data-id]');if(!c||d.tagName!=='DETAILS')return;d.open?OPENM.add(c.dataset.id):OPENM.delete(c.dataset.id)},true);
+function restoreOpen(){OPENM.forEach(id=>{const d=document.querySelector('.ev[data-id="'+id+'"] details');if(d&&!d.open)d.open=true})}
 function renderEvents(){
   const q=($('#evq').value||'').trim().toLowerCase(),now=new Date(),hit=t=>!q||t.toLowerCase().includes(q),
     all=EV.filter(e=>hit(e.home+' '+e.away+' '+e.league)),vf=l=>l.filter(m=>hit(m.home+' '+m.away+' '+m.league+' '+m.country));
@@ -2000,7 +2008,7 @@ function renderEvents(){
     +(vv.length?'<div class="lh"><b>⚡ Virtual</b></div>'+vv.map(m=>vrow(m,vt)).join(''):'')};
   $('#events').innerHTML=mix(all.filter(e=>new Date(e.starts_at)>now),VH.upcoming,false,'upcoming')||'<p class="note">Hakuna mechi sasa hivi. Rudi baadaye.'+EVDBG+'</p>';
   $('#liveList').innerHTML=mix(all.filter(e=>new Date(e.starts_at)<=now),VH.live,true,'live')||'<p class="note">Hakuna mechi za LIVE kwa sasa.</p>';
-  bindOdds();paint();
+  bindOdds();paint();restoreOpen();
 }
 $('#srchBtn').onclick=()=>{const i=$('#evq');i.classList.toggle('show');if(i.classList.contains('show'))i.focus()};
 $('#gobGo').onclick=()=>openAuth(true);
