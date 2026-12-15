@@ -336,9 +336,6 @@ body.guest .gob{display:flex}
 .bd-legs{border-top:1px solid #d8dee3}.bd-l{padding:14px 0;border-bottom:1px solid #d8dee3}.bd-lt{color:#6a737c;font-size:15px}.bd-lr{display:flex;justify-content:space-between;gap:10px;margin-top:6px;align-items:baseline}
 .bd-m{font-weight:600;font-size:16px}.bd-o{font-size:20px;font-weight:600;white-space:nowrap}.bd-o.s-won{color:#7ac51f}.bd-o.s-lost{color:#d64545}.bd-o.s-pending{color:#c08a00}.bd-o.s-void{color:#6a737c}
 #bdet .mu{color:#6a737c;font-size:15px}.bd-sc{font-size:17px}.bd-p{font-weight:600;margin-top:8px;font-size:15px}.bd-pl{text-align:center;color:#6a737c;font-size:14px;margin:18px 0 4px}
-.afst{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}.afst small{color:var(--mu);display:block}.afst b{font-size:19px;color:var(--gold)}
-.afof{border-left:3px solid var(--gold);background:var(--card);border-radius:10px;padding:12px 14px;margin-bottom:10px}.afof b{color:var(--gold)}.afof p{margin:4px 0 0;color:var(--tx)}
-.afbadge{display:inline-block;background:linear-gradient(135deg,#ff3d71,#7b2ff7);color:#fff;border-radius:999px;padding:3px 12px;font-weight:800;font-size:13px}
 </style>
 </head>
 <body>
@@ -478,15 +475,11 @@ setTimeout(function(){window.splashDone&&window.splashDone()},9000);
   <button class="btn alt" id="refClaim" style="margin-top:8px" disabled>Chukua bonasi</button>
   <p class="note">Rafiki anahesabiwa baada ya kuweka pesa mara ya kwanza.</p>
 </section>
-<section id="v-aff" class="hide">
-  <h2>Affiliate <span class="afbadge" id="affBadge"></span></h2>
-  <div id="affBox"><p class="note">Inapakia...</p></div>
-</section>
 <section id="v-support" class="hide">
   <h2>Huduma kwa Wateja</h2>
   <p class="depNotice hide"></p>
   <div id="supMenu">
-    <button class="btn" id="supNew">💬 Chat Live</button><p class="note" style="margin:6px 2px 0">Msaidizi wa Thrillobet anakujibu papo hapo. Mambo ya akaunti na malipo hupelekwa kwa msimamizi.</p>
+    <button class="btn" id="supNew">💬 Chat na Msaidizi (AI)</button>
     <button class="btn alt" id="supEm" style="margin-top:8px">✉️ Tuma Email</button>
     <h2 style="margin-top:22px">Mazungumzo yangu</h2><div id="supList"></div>
   </div>
@@ -514,30 +507,10 @@ setTimeout(function(){window.splashDone&&window.splashDone()},9000);
   <label for="rfT">Idadi ya marafiki walioweka pesa</label><input id="rfT" type="number" min="1" class="supTa">
   <label for="rfB">Bonasi (TZS) kwa kila hatua</label><input id="rfB" type="number" min="0" class="supTa">
   <button class="btn alt" id="rfSave" style="margin:6px 0 14px">Hifadhi bonasi</button>
-  <h2 style="margin-top:28px">Affiliates</h2>
-  <p class="note">Unamteua mtu kwa namba yake ya simu. Anapata asilimia ya kila deposit ya watu aliowaalika kupitia link yake. Mapato yanaonekana kwenye dashibodi yake ya affiliate pekee, na hayaingii kwenye salio la kawaida.</p>
-  <div class="grid2"><div><label for="afMin">Kutoa kwa chini (TZS)</label><input id="afMin" type="number" min="0" class="supTa"></div><div><label for="afDef">Asilimia ya kawaida (%)</label><input id="afDef" type="number" step="0.01" min="0" class="supTa"></div></div>
-  <button class="btn alt" id="afSet" style="margin:2px 0 14px">Hifadhi mipangilio ya affiliate</button>
-  <div class="ev"><b>Mteue affiliate mpya</b>
-    <label for="afPhone" style="margin-top:8px">Namba ya simu ya mchezaji</label><input id="afPhone" type="tel" class="supTa" placeholder="07xxxxxxxx">
-    <div class="grid2"><div><label for="afCode">Code ya link</label><input id="afCode" class="supTa" placeholder="mfano: juma"></div><div><label for="afPct">Asilimia (%)</label><input id="afPct" type="number" step="0.01" min="0" class="supTa" placeholder="tupu = ya kawaida"></div></div>
-    <button class="btn" id="afAdd">Mteue</button></div>
-  <div id="afList"></div>
-  <h2 style="margin-top:22px">Maombi ya kutoa (affiliate)</h2><div id="afWd"></div>
-  <h2 style="margin-top:22px">Special offers za affiliate</h2>
-  <div id="afOf"></div><button class="btn alt" id="afOfAdd">+ Offer mpya</button>
   <h2 style="margin-top:28px">Huduma kwa Wateja</h2>
   <p class="note">Tangazo la malipo (mfano: "Vodacom inasumbua kwa sasa, tumia Tigo, Airtel au Halotel"). Acha tupu kulizima.</p>
   <input id="noticeIn" class="supTa" placeholder="Tangazo (tupu = limezimwa)"><button class="btn alt" id="noticeSave" style="margin:6px 0 14px">Hifadhi tangazo</button>
   <div id="tkList"></div>
-  <h2 style="margin-top:22px">Maswali ya msaidizi</h2>
-  <p class="note" id="faqCount" style="margin-top:-8px"></p>
-  <div class="grid2"><input id="faqTest" class="supTa" placeholder="Jaribu swali la mteja..."><button class="btn alt" id="faqTestGo" style="margin-top:0">Jaribu</button></div>
-  <p class="note" id="faqTestOut"></p>
-  <div class="grid2"><input id="faqSearch" class="supTa" placeholder="Tafuta swali au jibu..."><button class="btn" id="faqAdd" style="margin-top:0">+ Swali jipya</button></div>
-  <div id="faqForm" class="ev hide"></div>
-  <div id="faqList"></div>
-
   <h2 style="margin-top:28px">Mabango ya Nyumbani</h2>
   <p class="note">Maneno na picha zinazoonekana juu ya ukurasa wa Nyumbani. Washa "Bonasi" ili nembo ya Thrillobet ionekane pembeni.</p>
   <div id="bnList"></div><button class="btn alt" id="bnAdd">+ Ongeza bango</button>
@@ -601,10 +574,9 @@ setTimeout(function(){window.splashDone&&window.splashDone()},9000);
 </div>
 
 <div id="drawer" class="hide"><div id="drBg"></div><aside><div class="dh"><div><b id="drName"></b><small>Salio</small><strong id="drBal"></strong></div><button type="button" data-go="close" aria-label="Funga">&times;</button></div>
-<button data-go="install" id="drInst" class="m" style="margin:10px 12px 4px;border-radius:14px;background:linear-gradient(135deg,#ff2e63,#7b2ff7);color:#fff;font-weight:800;width:calc(100% - 24px)"><i class="di" style="--c:#ffffff33"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="m8 10 4 4 4-4"/><path d="M5 19h14"/></svg></i>Pakua App (Download)</button>
 <div class="dg">Akaunti</div><button data-go="wallet" class="m"><i class="di" style="--c:#3ddc97"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="m8 10 4 4 4-4"/><path d="M5 19h14"/></svg></i>Weka pesa</button><button data-go="wallet" class="m"><i class="di" style="--c:#ff8a5c"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V5"/><path d="m8 9 4-4 4 4"/><path d="M5 19h14"/></svg></i>Toa pesa</button><button data-go="tx" class="m"><i class="di" style="--c:#8aa4ff"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v16l-2-1.5-1.5 1.5L12 18.5 10.5 20 9 18.5 7 20z"/><path d="M10 9h4M10 13h4"/></svg></i>Miamala</button>
 <div class="dg">Michezo</div><button data-go="bets" class="m"><i class="di" style="--c:#ffd166"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2.5"/></svg></i>Dau zangu</button><button data-go="hist" class="m"><i class="di" style="--c:#b69cff"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></i>Historia ya kasino</button><button data-go="live" class="m"><i class="di" style="--c:#ff4d7d"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4"/><path d="M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg></i>Live</button><button data-go="virtual" class="m"><i class="di" style="--c:#5ac8fa"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m12 8 3.4 2.5-1.3 4h-4.2l-1.3-4z"/><path d="M12 3v5M20.5 9.3 15.4 10.5M17.3 19.3l-3.2-4.8M6.7 19.3l3.2-4.8M3.5 9.3l5.1 1.2"/></svg></i>Virtual</button><button data-go="casino" class="m"><i class="di" style="--c:#ff9f43"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.2"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg></i>Kasino</button>
-<div class="dg">Mengine</div><button data-go="lang" class="m"><i class="di" style="--c:#5ac8fa"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></i>Lugha: Kiswahili / English</button><button data-go="aff" id="drAff" class="m hide"><i class="di" style="--c:#ffb800"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M17 8v6M14 11h6"/></svg></i>Affiliate</button><button data-go="ref" class="m"><i class="di" style="--c:#ff6fb5"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M12 9v11M3.5 9h17"/><path d="M12 9c-3 0-4.5-1-4.5-2.5S9 4 10.5 5 12 9 12 9zM12 9c3 0 4.5-1 4.5-2.5S15 4 13.5 5 12 9 12 9z"/></svg></i>Alika marafiki (Referral)</button><button data-go="support" class="m"><i class="di" style="--c:#3ddc97"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1.5-2 2-5 2"/></svg></i>Huduma kwa Wateja</button><button data-go="rg" class="m"><i class="di" style="--c:#8aa4ff"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9.5 12 1.8 1.8 3.2-3.6"/></svg></i>Cheza kwa kuwajibika</button><button data-go="out" class="dout m"><i class="di" style="--c:#ff3d71"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="m15 8 4 4-4 4M19 12H9"/></svg></i>Toka</button></aside></div>
+<div class="dg">Mengine</div><button data-go="lang" class="m"><i class="di" style="--c:#5ac8fa"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></i>Lugha: Kiswahili / English</button><button data-go="ref" class="m"><i class="di" style="--c:#ff6fb5"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M12 9v11M3.5 9h17"/><path d="M12 9c-3 0-4.5-1-4.5-2.5S9 4 10.5 5 12 9 12 9zM12 9c3 0 4.5-1 4.5-2.5S15 4 13.5 5 12 9 12 9z"/></svg></i>Alika marafiki (Referral)</button><button data-go="support" class="m"><i class="di" style="--c:#3ddc97"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1.5-2 2-5 2"/></svg></i>Huduma kwa Wateja</button><button data-go="rg" class="m"><i class="di" style="--c:#8aa4ff"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9.5 12 1.8 1.8 3.2-3.6"/></svg></i>Cheza kwa kuwajibika</button><button data-go="out" class="dout m"><i class="di" style="--c:#ff3d71"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="m15 8 4 4-4 4M19 12H9"/></svg></i>Toka</button></aside></div>
 <nav id="nav" class="hide">
   <button data-v="matches" class="on"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/></svg><span>Nyumbani</span></button>
   <button data-v="live" class="nlive"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4"/><path d="M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg><span>Live</span></button>
@@ -631,7 +603,7 @@ const crest = n => { n = String(n); let h = 0; for (const c of n) h = (h * 31 + 
 const fmt = n => Number(n).toLocaleString('en-US', {maximumFractionDigits: 2});
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let user = null, profile = null, slip = null, signup = false, taps = 0, tapTimer;
-let ST = {min_deposit: 1000, max_deposit: 5000000, min_bet: 500, casino_min_bet: 100, min_withdraw: 5000, tax_pct: 15, bonus_pct: 3, bonus_min_legs: 3, casino_max_bet: 1000000, casino_max_win: 20000000}, vTimer;
+let ST = {min_deposit: 1000, max_deposit: 5000000, min_bet: 500, min_withdraw: 5000, tax_pct: 15, bonus_pct: 3, bonus_min_legs: 3, casino_max_bet: 1000000, casino_max_win: 20000000}, vTimer;
 async function loadSettings() { const {data} = await sb.from('settings').select('key,val'); (data || []).forEach(r => ST[r.key] = +r.val); calc(); }
 const NAMES0 = {}; const NAMES = {home: '1', draw: 'X', away: '2', '1x': '1X', '12': '12', x2: 'X2', o15: 'Over 1.5', u15: 'Under 1.5', o25: 'Over 2.5', u25: 'Under 2.5', gg: 'GG', ng: 'NG', o35: 'Over 3.5', u35: 'Under 3.5'};
 
@@ -683,10 +655,10 @@ $('#logo').onclick = () => {
 function show(v) {
   if (v === 'admin' && !profile?.is_admin) return;
   clearInterval(vTimer); casinoStop(); document.body.classList.toggle('incasino', v === 'casino');
-  ['matches','live','virtual','casino','bets','wallet','hist','tx','admin','support','ref','aff'].forEach(x => $('#v-' + x).classList.toggle('hide', x !== v)); scrollTo(0, 0);
+  ['matches','live','virtual','casino','bets','wallet','hist','tx','admin','support','ref'].forEach(x => $('#v-' + x).classList.toggle('hide', x !== v)); scrollTo(0, 0);
   $$('nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
   if (v === 'admin') $('#adminTab').classList.remove('hide');
-  ({matches: loadEvents, live: loadEvents, virtual: loadVirtual, casino: loadCasino, bets: loadBets, wallet: loadWallet, hist: loadCHist, tx: loadWallet, admin: loadAdmin, support: () => loadSupport(), ref: () => loadRef(), aff: () => loadAff()})[v](); if (v === 'wallet') loadNotice();
+  ({matches: loadEvents, live: loadEvents, virtual: loadVirtual, casino: loadCasino, bets: loadBets, wallet: loadWallet, hist: loadCHist, tx: loadWallet, admin: loadAdmin, support: loadSupport, ref: loadRef})[v](); if (v === 'wallet') loadNotice();
 }
 $$('nav button').forEach(b => b.onclick = () => show(b.dataset.v));
 
@@ -695,7 +667,7 @@ $$('nav button').forEach(b => b.onclick = () => show(b.dataset.v));
 const openDr = () => { $('#drName').textContent = profile?.full_name || user?.email || ''; $('#drBal').textContent = $('#balTxt').textContent; $('#drawer').classList.remove('hide'); document.body.style.overflow = 'hidden'; };
 const closeDr = () => { $('#drawer').classList.add('hide'); document.body.style.overflow = ''; };
 $('#menuBtn').onclick = openDr; $('#drBg').onclick = closeDr;
-$('#drawer').onclick = e => { const b = e.target.closest('[data-go]'); if (!b) return; const g = b.dataset.go; closeDr(); if (g === 'close') return; if (g === 'admin' && !profile?.is_admin) return; if (g === 'lang') $('#langBtn').click(); else if (g === 'install') window.tbInstall(); else if (g === 'out') sb.auth.signOut(); else if (g === 'rg') toast('18+ Cheza kwa kuwajibika. Usicheze kwa pesa usiyoweza kupoteza.'); else show(g); };
+$('#drawer').onclick = e => { const b = e.target.closest('[data-go]'); if (!b) return; const g = b.dataset.go; closeDr(); if (g === 'close') return; if (g === 'admin' && !profile?.is_admin) return; if (g === 'lang') $('#langBtn').click(); else if (g === 'out') sb.auth.signOut(); else if (g === 'rg') toast('18+ Cheza kwa kuwajibika. Usicheze kwa pesa usiyoweza kupoteza.'); else show(g); };
 async function boot() {
   try { const {data} = await sb.auth.getSession(); user = data.session?.user || null; await render(); } finally { window.splashDone && window.splashDone(); }
   sb.auth.onAuthStateChange((_, s) => { setTimeout(() => { user = s?.user || null; render(); }, 0); });
@@ -706,7 +678,6 @@ async function render2() {
   document.body.classList.toggle('guest', !on); closeAuth(); $('#nav').classList.toggle('hide', !on); $('#bal').classList.toggle('hide', !on);
   if (!on) { profile = null; clearInterval(vTimer); casinoStop(); show('matches'); return; }
   ({data: profile} = await sb.from('profiles').select('*').eq('id', user.id).single());
-  await affInit();
   show('matches');
   if (pendingCode) { const c = pendingCode; pendingCode = null; history.replaceState(null, '', location.pathname); loadCode(c); }
 }
@@ -739,7 +710,7 @@ let row = (e, live) => {
   const n = Object.entries(M).reduce((a, [k, m]) => a + (k === 'mw' ? 0 : Object.keys(m.o).length), 0);
   const more = e.markets ? moreHtml(e) : '';
   const when = new Date(e.starts_at).toLocaleString('sw-TZ', {dateStyle: 'medium', timeStyle: 'short'});
-  return `<div class="ev"><div class="meta" style="display:flex;justify-content:space-between;gap:8px"><span>${live ? '<span class="live">● LIVE' + (e.live_phase === 'HT' ? ' · Mapumziko' : e.live_min ? ' · ' + e.live_min + "'" : '') + '</span> · ' : ''}${esc(e.league)}</span><span>${when}</span></div>
+  return `<div class="ev"><div class="meta" style="display:flex;justify-content:space-between;gap:8px"><span>${live ? '<span class="live">● LIVE' + (e.live_phase === 'HT' ? ' · Mapumziko' : e.live_min ? ' · ' + e.live_min + (e.live_extra ? '+' + e.live_extra : '') + "'" : '') + '</span> · ' : ''}${esc(e.league)}</span><span>${when}</span></div>
     <div class="mrow"><div class="tm"><div>${crest(e.home)}<span>${esc(e.home)}</span></div><div>${crest(e.away)}<span>${esc(e.away)}</span></div></div>
     ${live ? `<div class="score"><div>${e.home_goals ?? '-'}</div><div>${e.away_goals ?? '-'}</div></div>` : `<div class="odds">${mw ? ['home','draw','away'].map(p => BTN(e, 'mw|' + p, mw[p], TR[p])).join('') : ''}</div>`}</div>
     ${live ? (e.live_bet && mw ? `<div class="odds" style="margin-top:8px">${['home','draw','away'].map(p => BTN(e, 'mw|' + p, mw[p], TR[p])).join('')}</div>` : '<p class="note" style="margin:6px 0 0">Mechi inaendelea. Dau limefungwa.</p>') : (e.markets ? (more ? `<details><summary>Markets</summary>${more}</details>` : '') : (mw ? `<details data-lz="${e.id}"><summary>Markets</summary><div class="lzb"><p class="note">Inapakia...</p></div></details>` : ''))}</div>`;
@@ -788,7 +759,7 @@ async function loadVHome() {
 async function loadEvents() {
   refreshBal(); loadBanners(); loadSettings();
   const base = 'id,league,home,away,starts_at,status,home_goals,away_goals,mw:markets->mw', qe = c => sb.from('events').select(c).eq('status', 'open').gt('starts_at', new Date(Date.now() - 3 * 3600e3).toISOString()).order('starts_at');
-  let r = await qe(base + ',live_min,live_phase,live_bet'); if (r.error) r = await qe(base); const {data, error} = r;
+  let r = await qe(base + ',live_min,live_phase,live_bet,live_extra'); if (r.error) r = await qe(base + ',live_min,live_phase,live_bet'); if (r.error) r = await qe(base); const {data, error} = r;
   EV = data || []; EVDBG = '';
   if (error) EVDBG = ' (Hitilafu ya database: ' + error.message + ')';
   else if (!EV.length) { const c = await sb.from('events').select('id', {count: 'exact', head: true}); EVDBG = ' (Mechi kwenye database: ' + (c.count ?? '?') + ', zilizo wazi na zijazo: 0. Angalia safu status = open na starts_at.)'; }
@@ -965,8 +936,8 @@ $('#vq').oninput = () => { vLimit = 40; renderVirtual(); };
 // ---- my bets / wallet
 async function loadBets() {
   const [s, a, vb] = await Promise.all([
-    sb.from('bets').select('*, events(home, away, league, starts_at, home_goals, away_goals)').order('created_at', {ascending: false}).limit(50),
-    sb.from('accas').select('*, acca_legs(pick, odds, status, mult, events(home, away, league, starts_at, home_goals, away_goals))').order('created_at', {ascending: false}).limit(50),
+    sb.from('bets').select('*, events(home, away, league, starts_at, home_goals, away_goals, live_min, live_phase, live_extra)').order('created_at', {ascending: false}).limit(50),
+    sb.from('accas').select('*, acca_legs(pick, odds, status, mult, events(home, away, league, starts_at, home_goals, away_goals, live_min, live_phase, live_extra))').order('created_at', {ascending: false}).limit(50),
     sb.from('vbets').select('*, vlegs(match_id, pick, odds, status, vmatches(home, away, league, starts_at))').order('created_at', {ascending: false}).limit(50)]);
   const ids = [...new Set((vb.data || []).flatMap(k => k.vlegs.map(l => l.match_id)).filter(Boolean))]; let VS = {};
   if (ids.length) { const r = await sb.rpc('v_my_scores', {p_ids: ids.slice(0, 100)}); VS = r.data || {}; }
@@ -975,7 +946,8 @@ async function loadBets() {
   const MON = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ago', 'Sep', 'Okt', 'Nov', 'Des'];
   const legSt = (st, mult) => st === 'pending' ? 'pending' : mult === undefined ? (st === 'won' ? 'won' : st === 'lost' ? 'lost' : 'void') : mult > 1 ? 'won' : mult == 0 ? 'lost' : 'void';
   const evScore = (ev, st) => ev && ev.home_goals != null && ev.away_goals != null && (st !== 'pending' || new Date(ev.starts_at) <= new Date()) ? `${ev.home_goals}-${ev.away_goals}` : '';
-  const mkLeg = (ev, pick, odds, st, score, live) => ({home: ev.home, away: ev.away, league: ev.league || '', t: ev.starts_at, pick: pl(pick), odds, st, score, live});
+  const clk = ev => ev.live_phase === 'HT' ? 'Mapumziko' : ev.live_min ? ev.live_min + (ev.live_extra ? '+' + ev.live_extra : '') + "'" : '';
+  const mkLeg = (ev, pick, odds, st, score, live) => ({home: ev.home, away: ev.away, league: ev.league || '', t: ev.starts_at, pick: pl(pick), odds, st, score, live, clock: live ? clk(ev) : ''});
   const vScore = l => { const v = VS[l.match_id]; return v ? `${v.hg}-${v.ag}` : ''; };
   const norm = (x, kind, legs) => ({id: x.code || x.id, code: x.code || '', kind, status: x.status, stake: +x.stake, odds: +(x.total_odds ?? x.odds), payout: +(x.payout || 0), t: x.created_at, legs});
   const all = [
@@ -1010,7 +982,7 @@ function openBet(b) {
   const hero = win ? `<div class="bd-hero"><div class="bd-tr">🏆</div><div><small>Hongera kwa</small><b>KUSHINDA TSH ${fmt(b.payout)}</b></div></div>`
     : `<div class="bd-hero"><div class="bd-tr">${b.status === 'pending' ? '⏳' : b.status === 'lost' ? '✗' : '↺'}</div><div><small>Hali ya mkeka</small><b>${SL[b.status].toUpperCase()}</b></div></div>`;
   const legs = b.legs.map(l => `<div class="bd-l"><div class="bd-lt">${st(l.t)}</div><div class="bd-lr"><span class="bd-m">⚽ ${esc(l.home)} vs ${esc(l.away)}</span><span class="bd-o s-${l.st}">• ${l.odds}</span></div>
-    <div class="bd-lr"><span class="mu">${esc(l.league)}</span><b class="bd-sc">${l.live ? '<span class="live">● LIVE</span> ' : ''}${esc(l.score)}</b></div><div class="bd-p">${esc(l.pick)}${l.score && !l.live && l.st !== 'pending' ? ' | Full Time - ' + esc(l.score) : ''}</div></div>`).join('');
+    <div class="bd-lr"><span class="mu">${esc(l.league)}</span><b class="bd-sc">${l.live ? '<span class="live">● LIVE' + (l.clock ? ' · ' + esc(l.clock) : '') + '</span> ' : ''}${esc(l.score)}</b></div><div class="bd-p">${esc(l.pick)}${l.score && !l.live && l.st !== 'pending' ? ' | Full Time - ' + esc(l.score) : ''}</div></div>`).join('');
   $('#bdet').innerHTML = `<div class="bd-top"><button id="bdBack" aria-label="Rudi">←</button><b>Bet ID # ${esc(b.id)}</b></div><div class="bd-card">${hero}
     <div class="bd-row1"><b>${b.legs.length > 1 ? 'Multibet' : b.kind === 'Virtual' ? 'Virtual' : 'Single'}${b.legs.length > 1 ? ` <i>${b.legs.length}</i>` : ''}</b><span class="pill s-${b.status}">${win ? '🏆 ' : ''}${SL[b.status]}</span></div>
     <div class="bd-box"><div class="bd-r"><span>ODDS</span><b>${b.odds}</b></div><div class="bd-r"><span>DAU</span><b>TSH${fmt(b.stake)}</b></div><div class="bd-r"><span>USHINDI TARAJIWA</span><b>TSH${fmt(pot)}</b></div>
@@ -1100,7 +1072,7 @@ function renderBnAdmin() {
   });
 }
 $('#bnAdd').onclick = () => { bnAdmin.push({id: null, title: '', body: '', image_url: null, bonus: false, active: true, sort: bnAdmin.length}); renderBnAdmin(); };
-const SETF = [['min_deposit', 'Deposit ya chini (TZS)'], ['max_deposit', 'Deposit ya juu (TZS)'], ['min_bet', 'Dau la chini la mkeka (TZS)'], ['casino_min_bet', 'Dau la chini la Kasino (TZS)'], ['min_withdraw', 'Withdrawal ya chini (TZS)'], ['tax_pct', 'Kodi ya zuio (%)'], ['bonus_pct', 'Bonasi ya mkeka (%)'], ['bonus_min_legs', 'Mechi za chini kupata bonasi'], ['casino_max_win', 'Ushindi wa juu wa raundi moja ya Kasino (TZS)']];
+const SETF = [['min_deposit', 'Deposit ya chini (TZS)'], ['max_deposit', 'Deposit ya juu (TZS)'], ['min_bet', 'Dau la chini la mkeka (TZS)'], ['min_withdraw', 'Withdrawal ya chini (TZS)'], ['tax_pct', 'Kodi ya zuio (%)'], ['bonus_pct', 'Bonasi ya mkeka (%)'], ['bonus_min_legs', 'Mechi za chini kupata bonasi'], ['casino_max_bet', 'Dau la juu la Kasino (TZS)'], ['casino_max_win', 'Ushindi wa juu wa raundi moja ya Kasino (TZS)']];
 async function loadAdminStats() {
   const {data, error} = await sb.rpc('admin_stats'); if (error) return $('#stats').innerHTML = `<p class="note">${esc(error.message)}</p>`;
   const c = (l, v) => `<div class="stat"><small>${l}</small><b>${v}</b></div>`, z = n => 'TZS ' + fmt(n);
@@ -1135,7 +1107,7 @@ $('#pq').oninput = renderPlayers;
 async function loadAudit() { const {data: a} = await sb.from('audit_log').select('*').order('created_at', {ascending: false}).limit(15);
   $('#audit').innerHTML = a?.map(x => `<div class="row"><span>${esc(x.action)}</span><span class="meta">${new Date(x.created_at).toLocaleString('sw-TZ')}</span></div>`).join('') || ''; }
 async function loadAdmin() {
-  loadAdminStats(); loadSupportAdmin(); loadFaqAdmin(); loadSettingsAdmin(); loadPlayers(); loadBannersAdmin(); loadManual(); loadLiveBet();
+  loadAdminStats(); loadSupportAdmin(); loadSettingsAdmin(); loadPlayers(); loadBannersAdmin(); loadManual(); loadLiveBet();
   const {data} = await sb.from('events').select('id,home,away,league,starts_at').eq('status', 'open').lt('starts_at', new Date().toISOString()).order('starts_at').limit(100);
   $('#openEvs').innerHTML = data?.map(e => `<div class="ev"><div class="teams">${esc(e.home)} vs ${esc(e.away)}</div>
     <div class="meta">Magoli ya mwisho (dakika 90)</div><div class="grid2"><input type="number" min="0" inputmode="numeric" placeholder="${esc(e.home)}" aria-label="Magoli ya mwisho ${esc(e.home)}" id="hg${e.id}"><input type="number" min="0" inputmode="numeric" placeholder="${esc(e.away)}" aria-label="Magoli ya mwisho ${esc(e.away)}" id="ag${e.id}"></div>
@@ -1173,9 +1145,9 @@ const cDelay = (fn, ms) => { const t = setTimeout(fn, ms); cT.push(t); return t;
 const mTZS = v => 'TZS ' + fmt(Math.round(v * 100) / 100);
 const kfmt = v => v >= 1e6 ? (v / 1e6) + 'M' : v >= 1000 ? (v / 1000) + 'K' : String(v);
 const cHead = g => `<div class="chead"><button class="cback" data-back>‹ Kasino</button><b>${GNAME[g]}</b><span></span></div>`;
-const stakeUI = (id, def) => `<label for="${id}">Dau (TZS)</label><input id="${id}" type="number" min="${ST.casino_min_bet}" inputmode="numeric" value="${def}">
+const stakeUI = (id, def) => `<label for="${id}">Dau (TZS)</label><input id="${id}" type="number" min="${ST.min_bet}" inputmode="numeric" value="${def}">
   <div class="chips">${[500, 1000, 5000, 10000, 50000].map(v => `<button data-ss="${id}|${v}">${kfmt(v)}</button>`).join('')}<button data-ss="${id}|x2">2x</button><button data-ss="${id}|h">½</button></div>`;
-const okStake = s => (s > 0 && isFinite(s) && s >= ST.casino_min_bet) ? true : (toast(s > 0 && isFinite(s) ? `Dau la chini ni TZS ${fmt(ST.casino_min_bet)}` : 'Weka dau lolote'), false);  // Kasino: hakuna kiwango cha chini wala cha juu kwenye app
+const okStake = s => s >= ST.min_bet ? true : (toast(`Dau la chini ni TZS ${fmt(ST.min_bet)}`), false);
 
 $('#cgame').addEventListener('click', e => {
   const b = e.target.closest('[data-ss]');
@@ -1763,14 +1735,14 @@ async function nvHist() {
 
 let MAN = {};
 async function loadManual() {
-  const {data, error} = await sb.from('events').select('id,home,away,league,starts_at,home_goals,away_goals,live_min,live_phase,ht_home,ht_away').eq('status', 'open').eq('manual', true).order('starts_at').limit(50), box = $('#manEvs');
+  const {data, error} = await sb.from('events').select('id,home,away,league,starts_at,home_goals,away_goals,live_min,live_phase,live_extra,live_auto,ht_home,ht_away').eq('status', 'open').eq('manual', true).order('starts_at').limit(50), box = $('#manEvs');
   if (error) { box.innerHTML = '<p class="note">Endesha manual_matches.sql kwenye Supabase kwanza.</p>'; return; }
   MAN = {}; (data || []).forEach(e => MAN[e.id] = e);
   box.innerHTML = (data || []).map(e => `<div class="ev" data-m="${e.id}"><div class="teams">${esc(e.home)} vs ${esc(e.away)}</div><div class="meta">${esc(e.league)} · ${new Date(e.starts_at).toLocaleString('sw-TZ', {dateStyle: 'medium', timeStyle: 'short'})}</div>
     <div class="grid2"><input type="number" min="0" inputmode="numeric" data-f="h" value="${e.home_goals ?? 0}" aria-label="Magoli ${esc(e.home)}"><input type="number" min="0" inputmode="numeric" data-f="a" value="${e.away_goals ?? 0}" aria-label="Magoli ${esc(e.away)}"></div>
-    <div class="grid2"><input type="number" min="0" max="130" inputmode="numeric" data-f="m" placeholder="Dakika" value="${e.live_min ?? ''}" aria-label="Dakika"><select data-f="p" aria-label="Hatua ya mechi">${[['1H', 'Kipindi cha 1'], ['HT', 'Mapumziko'], ['2H', 'Kipindi cha 2']].map(([v, t]) => `<option value="${v}" ${(e.live_phase || '1H') === v ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+    ${e.live_auto && new Date(e.starts_at) <= new Date() ? `<p class="note" style="margin:8px 0">⏱ Saa ya otomatiki: ${e.live_phase === 'HT' ? 'Mapumziko' : (e.live_min ?? 1) + (e.live_extra ? '+' + e.live_extra : '') + "'"} · mfumo utamaliza mechi wenyewe</p><input type="hidden" data-f="m" value=""><input type="hidden" data-f="p" value="${e.live_phase || '1H'}">` : e.live_auto ? `<p class="note" style="margin:8px 0">⏱ Saa itaanza yenyewe mechi ikifika muda wake. Wewe weka magoli tu.</p><input type="hidden" data-f="m" value=""><input type="hidden" data-f="p" value="1H">` : `<div class="grid2"><input type="number" min="0" max="130" inputmode="numeric" data-f="m" placeholder="Dakika" value="${e.live_min ?? ''}" aria-label="Dakika"><select data-f="p" aria-label="Hatua ya mechi">${[['1H', 'Kipindi cha 1'], ['HT', 'Mapumziko'], ['2H', 'Kipindi cha 2']].map(([v, t]) => `<option value="${v}" ${(e.live_phase || '1H') === v ? 'selected' : ''}>${t}</option>`).join('')}</select></div>`}
     <div class="grid2"><button class="btn alt" data-g="h">+1 ${esc(e.home)}</button><button class="btn alt" data-g="a">+1 ${esc(e.away)}</button></div>
-    <button class="btn" data-sv>Hifadhi LIVE</button><button class="btn alt" data-fin style="margin-top:8px">Maliza mechi (FT)</button></div>`).join('') || '<p class="note">Hakuna mechi za mkono. Ziongeze kwa fomu ya "Ongeza mechi" hapo juu.</p>';
+    <button class="btn" data-sv>${e.live_auto ? 'Hifadhi magoli' : 'Hifadhi LIVE'}</button><button class="btn alt" data-fin style="margin-top:8px">Maliza mechi sasa (FT)</button></div>`).join('') || '<p class="note">Hakuna mechi za mkono. Ziongeze kwa fomu ya "Ongeza mechi" hapo juu.</p>';
 }
 $('#manEvs').onclick = async ev => {
   const c = ev.target.closest('[data-m]'), b = ev.target.closest('button'); if (!c || !b) return;
@@ -1784,6 +1756,7 @@ $('#manEvs').onclick = async ev => {
     if (confirm(`Maliza mechi: ${e.home} ${h}-${a} ${e.away} (kipindi 1: ${hh}-${ha})? Haibadilishwi baadaye na dau zitalipwa.`) && await rpc('admin_settle', {p_event: id, p_home: h, p_away: a, p_hh: hh, p_ha: ha})) { toast('Imemalizwa'); loadAdmin(); }
     return;
   }
+  if (e.live_auto) { if (await rpc('admin_score', {p_event: id, p_home: h, p_away: a})) toast('Magoli yamehifadhiwa'); return; }
   if (await rpc('admin_live', {p_event: id, p_home: h, p_away: a, p_min: mn, p_phase: ph})) toast('LIVE imehifadhiwa');
 };
 setInterval(() => { if (user && !$('#v-live').classList.contains('hide')) loadEvents(); }, 20000);
@@ -1805,12 +1778,10 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) window
   $('#instGo').onclick = async () => {
     if (ev) { bar.classList.add('hide'); ev.prompt(); try { await ev.userChoice; } catch (e) {} ev = null; }
     else if (ios) { bar.classList.add('hide'); $('#iosHelp').classList.remove('hide'); }
-    else toast('Bonyeza ⋮ (juu kulia kwenye Chrome) kisha chagua "Install app" au "Add to Home screen"');
+    else toast('Fungua menyu ya kivinjari kisha chagua "Install app" au "Add to Home screen"');
   };
   $('#iosOk').onclick = () => { $('#iosHelp').classList.add('hide'); snooze(30); };
-  window.tbInstall = () => { if (standalone) return toast('Tayari umesakinisha'); $('#instGo').click(); };
-  if (standalone) $('#drInst').classList.add('hide');
-  window.addEventListener('appinstalled', () => $('#drInst').classList.add('hide'));
+  window.tbInstall = () => { if (standalone) return toast('Tayari umesakinisha'); bar.classList.remove('hide'); };
 })();
 boot();
 </script>
@@ -1921,118 +1892,40 @@ boot();
 })();
 </script>
 <script>
-const AGENTS=['Salome','Salima','Juma','Faridi','Neema','Amina','Baraka','Zawadi'], SUP_AI='Msaidizi wa Thrillobet'; let supT=null, supPoll, supBusy=false;
-const agentName=()=>{let h=0;for(const c of String(user?.id||'x'))h=(h*31+c.charCodeAt(0))>>>0;return AGENTS[h%AGENTS.length]};
+const SUP_AI='Msaidizi wa Thrillobet'; let supT=null, supPoll, supBusy=false;
 const sdelay=ms=>new Promise(r=>setTimeout(r,ms));
 const supMode=m=>{$('#supMenu').classList.toggle('hide',m!=='menu');$('#supChat').classList.toggle('hide',m!=='chat');$('#supMail').classList.toggle('hide',m!=='mail');scrollTo(0,0)};
 async function loadNotice(){const {data}=await sb.from('site_flags').select('val').eq('key','deposit_notice').maybeSingle();const v=(data?.val||'').trim();$$('.depNotice').forEach(e=>{e.textContent=v;e.classList.toggle('hide',!v)})}
 async function loadSupport(){loadNotice();supMode('menu');supT=null;clearInterval(supPoll);const {data}=await sb.from('support_tickets').select('id,subject,status').eq('user_id',user.id).order('updated_at',{ascending:false}).limit(20);$('#supList').innerHTML=(data||[]).map(t=>`<button class="btn alt" data-t="${t.id}" style="text-align:left;margin-bottom:8px">${esc(t.subject)} <small class="note">· ${t.status==='handled'?'Imeshughulikiwa':'Wazi'}</small></button>`).join('')||'<p class="note">Bado hujaandika.</p>'}
-function bubble(m,adm){const me=m.sender==='user';const who=m.sender==='ai'?'<small class="note">'+(adm?'Jibu la kiotomatiki':agentName()+' · '+SUP_AI)+'</small><br>':m.sender==='admin'?'<small class="note">Timu ya Thrillobet</small><br>':'';return `<div style="display:flex;justify-content:${me?'flex-end':'flex-start'};margin:6px 0"><div style="max-width:82%;padding:9px 12px;border-radius:12px;background:${me?'var(--hot)':'var(--card)'};border:1px solid var(--line);white-space:pre-wrap">${who}${esc(m.body)}</div></div>`}
+function bubble(m){const me=m.sender==='user';const who=m.sender==='ai'?'<small class="note">'+SUP_AI+' (AI)</small><br>':m.sender==='admin'?'<small class="note">Timu ya Thrillobet</small><br>':'';return `<div style="display:flex;justify-content:${me?'flex-end':'flex-start'};margin:6px 0"><div style="max-width:82%;padding:9px 12px;border-radius:12px;background:${me?'var(--hot)':'var(--card)'};border:1px solid var(--line);white-space:pre-wrap">${who}${esc(m.body)}</div></div>`}
 async function refreshT(){if(!supT||supBusy)return;const {data}=await sb.from('support_messages').select('*').eq('ticket_id',supT).order('created_at');$('#supMsgs').innerHTML=(data||[]).map(bubble).join('')}
 async function openT(id){supT=id;supMode('chat');await refreshT();clearInterval(supPoll);supPoll=setInterval(()=>{if($('#v-support').classList.contains('hide')||$('#supChat').classList.contains('hide'))return clearInterval(supPoll);refreshT()},8000)}
 $('#supList').onclick=e=>{const b=e.target.closest('[data-t]');if(b)openT(b.dataset.t)};
-$('#supNew').onclick=()=>{supT=null;supMode('chat');$('#supMsgs').innerHTML=bubble({sender:'ai',body:'Habari! Mimi ni '+agentName()+', msaidizi wa Thrillobet. Niambie unachohitaji, nitakusaidia. Mambo yanayohitaji msimamizi nitamfikishia.'})};
+$('#supNew').onclick=()=>{supT=null;supMode('chat');$('#supMsgs').innerHTML=bubble({sender:'ai',body:'Habari! Mimi ni '+SUP_AI+', msaidizi wa AI. Niambie changamoto yako. Kama inahitaji mtu halisi, nitaipeleka kwa timu yetu.'})};
 $('#supEm').onclick=()=>supMode('mail'); $('#supBack').onclick=$('#supBack2').onclick=loadSupport;
-// Injini ya maswali na majibu: inalinganisha swali la mteja na maswali yaliyohifadhiwa (maneno + vipande vya herufi, hufanya kazi hata kwa maneno yenye viambishi)
-const FQ = (() => {
-  const GW = .25;
-  const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
-  const STOP = new Set('na ya wa kwa ni je la za cha vya hii hiyo huo hizi yangu wangu langu changu zangu vyangu kwenye katika au kama ili sana tu pia kuna nini gani kipi vipi nifanyeje naweza nawezaje nataka naomba tafadhali mimi wewe yake wake kwamba hapa pale ndio hapana ama bado huu hili hizo basi kule the is a to of i my me do how can what'.split(' '));
-  const SYN = {fedha: 'pesa', hela: 'pesa', shilingi: 'pesa', tsh: 'pesa', tzs: 'pesa', deposit: 'weka pesa', depositi: 'weka pesa', withdraw: 'toa pesa', withdrawal: 'toa pesa', withdrawals: 'toa pesa', cashout: 'toa pesa', password: 'nywila', pasi: 'nywila', passwordi: 'nywila', balance: 'salio', bonus: 'bonasi', tax: 'kodi', login: 'ingia', logout: 'toka', register: 'jisajili', signup: 'jisajili', slip: 'mkeka', ticket: 'mkeka', bet: 'dau', bets: 'dau', hacked: 'dukuliwa', fee: 'ada', fees: 'ada', charges: 'ada', charge: 'ada', refund: 'rudisha', mpesa: 'mpesa', tigopesa: 'mpesa', airtel: 'mpesa', halopesa: 'mpesa', vodacom: 'mpesa', tigo: 'mpesa'};
-  const stem = w => (w.length >= 5 && w.startsWith('ku')) ? w.slice(2) : w;
-  const toks = s => { const o = []; for (const w0 of norm(s).split(' ')) { if (!w0 || STOP.has(w0)) continue; const e = SYN[w0]; if (e) e.split(' ').forEach(x => o.push(x)); else o.push(stem(w0)); } return o; };
-  const feats = s => { const f = new Map(), add = (k, v) => f.set(k, (f.get(k) || 0) + v);
-    for (const w of toks(s)) { add('w:' + w, 1); if (w.length >= 3) { const p = '^' + w + '$'; for (let i = 0; i + 4 <= p.length; i++) add('g:' + p.slice(i, i + 4), GW); } }
-    return f; };
-  let docs = [], idf = new Map();
-  const build = rows => {
-    docs = rows.map(r => ({r, f: feats(r.q + ' ' + r.q + ' ' + (r.kw || ''))}));
-    const df = new Map(); docs.forEach(d => d.f.forEach((_, k) => df.set(k, (df.get(k) || 0) + 1)));
-    idf = new Map([...df].map(([k, n]) => [k, Math.log(1 + docs.length / n)]));
-    docs.forEach(d => { let s = 0; d.f.forEach((v, k) => { const x = v * idf.get(k); d.f.set(k, x); s += x * x; }); d.n = Math.sqrt(s) || 1; });
-  };
-  const rank = text => {
-    const q = feats(text); let qs = 0; q.forEach((v, k) => { const x = v * (idf.get(k) || Math.log(1 + docs.length)); q.set(k, x); qs += x * x; });
-    const qn = Math.sqrt(qs) || 1, out = [];
-    for (const d of docs) { let dot = 0; q.forEach((v, k) => { const o = d.f.get(k); if (o) dot += v * o; }); if (dot) out.push({r: d.r, s: dot / (qn * d.n)}); }
-    return out.sort((a, b) => b.s - a.s);
-  };
-  return {norm, build, rank};
-})();
-
-// ---- Msaidizi: maswali na majibu yaliyohifadhiwa (Admin anabadilisha kwenye Admin > Maswali ya msaidizi)
-let FAQ_ROWS=null, FAQ_AT=0;
-async function loadFaq(force){if(!force&&FAQ_ROWS&&Date.now()-FAQ_AT<600000)return FAQ_ROWS;
-  const {data,error}=await sb.from('support_faq').select('id,q,a,kw,escalate').eq('active',true).order('sort').limit(2000);
-  if(error)throw error;FAQ_ROWS=data||[];FAQ_AT=Date.now();FQ.build(FAQ_ROWS);return FAQ_ROWS}
-const pick=a=>a[Math.floor(Math.random()*a.length)];
-const RX_ID=/mtu\s*halisi\s*(yupo|upo|anajibu)|kuna\s*mtu\s*halisi|(wewe|uko|upo|u|ni)\s*(ni\s*)?(binadamu|roboti|robot|bot|ai|kompyuta|mtu\s*kweli|mtu\s*halisi)|nani\s+(anaye)?nijibu|unajibiwa\s+na|ni\s+(roboti|bot|ai)\b|are you (a )?(human|bot|robot|ai)/i;
-const RX_HUMAN=/(nataka|naomba|nipe|nipeleke|nipelekee|niunganishe|ongea|zungumza)[^.?!]{0,40}(msimamizi|mhudumu|mtu\s*halisi|binadamu|meneja|admin|mwenyewe|boss|mkuu)|msimamizi|mhudumu\s+halisi|speak to (a )?(human|person|agent|manager)/i;
-const RX_ESC=/nimeibiwa|nimetapeliwa|tapeli|wizi|polisi|mwanasheria|mahakama|nitashtaki|ninashtaki|lalamiko|nimedukuliwa|imedukuliwa|akaunti[^.?!]{0,25}(imefungwa|imezuiwa|imesimamishwa|imefungiwa)|nimefungiwa|nimezuiwa|nimedanganywa|sijalipwa|hamjanilipa|mmeniibia/i;
-const RX_HI=/^\s*(habari|hujambo|mambo|vipi|niaje|salamu|hello|hi|hey|shikamoo|marahaba|za\s+(asubuhi|mchana|jioni)|hodi)\b[^?]{0,25}$/i;
-const RX_THX=/^\s*(asante|shukrani|ahsante|nashukuru|thanks|thank you|sawa asante|poa)\b/i;
-const RX_BYE=/^\s*(kwa heri|baadae|tutaonana|bye|usiku mwema)\b/i;
-async function faqReply(text){
-  const t=text.trim();
-  if(RX_ID.test(t))return {reply:'Mimi ni msaidizi wa kiotomatiki wa Thrillobet, si binadamu. Ninajibu maswali ya kawaida papo hapo. Mambo ya akaunti na malipo yanayohitaji kuchunguzwa hupelekwa kwa msimamizi (binadamu) ambaye atakujibu hapa hapa. Ukitaka nimfikishie sasa, andika "nataka msimamizi".',escalate:false};
-  if(RX_HUMAN.test(t))return {reply:'Sawa, nimempelekea msimamizi ombi lako pamoja na maelezo yako. Atakujibu hapa hapa kwenye mazungumzo haya mara atakapoliona. Unaweza kuongeza maelezo zaidi hapa chini.',escalate:true};
-  if(RX_HI.test(t))return {reply:pick(['Karibu sana! Niambie, nikusaidie nini leo?','Habari yako! Naweza kukusaidia kuhusu deposit, kutoa pesa, mikeka, bonasi au Kasino. Uliza tu.','Hujambo! Niambie changamoto yako nikusaidie.']),escalate:false};
-  if(RX_THX.test(t))return {reply:pick(['Karibu sana! Kama una swali lingine, niko hapa.','Asante pia! Tunakutakia bahati njema.','Karibu. Ukihitaji kitu kingine, niandikie tu.']),escalate:false};
-  if(RX_BYE.test(t))return {reply:'Kwa heri! Tunakutakia siku njema na ushindi mwema.',escalate:false};
-  await loadFaq();
-  const r=FQ.rank(t), a=r[0], b=r[1], esc=RX_ESC.test(t);
-  if(a&&a.s>=.45)return {reply:a.r.a+((a.r.escalate||esc)?'\n\nNimempa msimamizi taarifa zako ili aangalie kwa ukaribu. Atakujibu hapa hapa.':''),escalate:!!(a.r.escalate||esc)};
-  if(a&&a.s>=.28&&(!b||a.s-b.s>=.08))return {reply:'Kama nimekuelewa vizuri, unauliza: "'+a.r.q.replace(/\?$/,'')+'?"\n'+a.r.a+'\n\nKama sio hili ulilouliza, nielezee kwa maneno mengine au andika "nataka msimamizi".',escalate:esc};
-  return {reply:'Samahani, sijapata jibu la moja kwa moja kwa hili. Nimepeleka ujumbe wako kwa msimamizi, atakujibu hapa hapa hivi karibuni. Unaweza kuongeza maelezo zaidi (kiasi, namba ya simu, muda) ili kumsaidia.',escalate:true};
-}
 async function supSend(){const i=$('#supIn'),txt=i.value.trim();if(!txt||supBusy)return;i.value='';supBusy=true;
  try{if(!supT){const {data,error}=await sb.from('support_tickets').insert({user_id:user.id,name:profile?.full_name||'',user_email:user.email,channel:'chat',subject:txt.slice(0,60)}).select('id').single();if(error)throw error;supT=data.id}
  const {data:t}=await sb.from('support_tickets').select('status').eq('id',supT).single();
  const {error:me}=await sb.from('support_messages').insert({ticket_id:supT,sender:'user',body:txt});if(me)throw me;
  $('#supMsgs').insertAdjacentHTML('beforeend',bubble({sender:'user',body:txt}));
- if(t.status==='open'){const ty=document.createElement('div');ty.className='note';ty.textContent=agentName()+' anaandika...';$('#supMsgs').append(ty);ty.scrollIntoView({block:'end'});
-  let res;try{res=await faqReply(txt)}catch(e){res={reply:'Samahani, nimekwama kidogo. Ujumbe wako umepelekwa kwa msimamizi, atakujibu hapa hapa.',escalate:true}}
-  await sdelay(1100+Math.min(res.reply.length*32,7000));ty.remove();
-  const {error:be}=await sb.rpc('support_bot_reply',{p_ticket:supT,p_body:res.reply,p_escalate:!!res.escalate});
-  $('#supMsgs').insertAdjacentHTML('beforeend',bubble({sender:'ai',body:res.reply}));if(be)console.warn(be.message)}
+ if(t.status==='open'){const ty=document.createElement('div');ty.className='note';ty.textContent=SUP_AI+' anaandika...';$('#supMsgs').append(ty);
+  const {data,error}=await sb.functions.invoke('support-ai',{body:{ticket_id:supT}});
+  const rp=(!error&&data?.reply)||'Samahani, nimekwama kidogo. Ujumbe wako umepelekwa kwa timu yetu, watakujibu hivi karibuni.';
+  await sdelay(1500+Math.min(rp.length*30,7000));ty.remove();$('#supMsgs').insertAdjacentHTML('beforeend',bubble({sender:'ai',body:rp}))}
  }catch(e){toast(e.message||'Imeshindikana')}supBusy=false}
 $('#supSend').onclick=supSend;
 $('#emSend').onclick=async()=>{const sub=$('#emSub').value.trim(),msg=$('#emMsg').value.trim();if(!sub||!msg)return toast('Jaza kichwa na ujumbe');
  const {data,error}=await sb.from('support_tickets').insert({user_id:user.id,name:profile?.full_name||'',user_email:user.email,channel:'email',subject:sub}).select('id').single();if(error)return toast(error.message);
  await sb.from('support_messages').insert({ticket_id:data.id,sender:'user',body:msg});$('#emSub').value=$('#emMsg').value='';toast('Imetumwa. Tutakujibu hapa na kwa email.');loadSupport()};
-async function loadSupportAdmin(){loadRefAdmin();loadAffAdmin();const {data:fl}=await sb.from('site_flags').select('val').eq('key','deposit_notice').maybeSingle();$('#noticeIn').value=fl?.val||'';
+async function loadSupportAdmin(){loadRefAdmin();const {data:fl}=await sb.from('site_flags').select('val').eq('key','deposit_notice').maybeSingle();$('#noticeIn').value=fl?.val||'';
  const {data}=await sb.from('support_tickets').select('*').neq('status','handled').order('needs_human',{ascending:false}).order('updated_at',{ascending:false}).limit(40);
  $('#tkList').innerHTML=(data||[]).map(t=>`<div class="ev"><b>${esc(t.name||t.user_email)}</b> <small class="note">${t.channel==='email'?'Email':'Chat'} · ${esc(t.user_email||'')}</small>${t.needs_human?' <b style="color:var(--hot)">• Inahitaji mtu</b>':''}<div>${esc(t.subject)}</div><button class="btn alt" data-tk="${t.id}" style="margin-top:8px">Fungua</button><div id="tk${t.id}"></div></div>`).join('')||'<p class="note">Hakuna tiketi wazi.</p>'}
-
-// ---- Admin: usimamizi wa maswali na majibu ya msaidizi
-let FAQA=[], faqShow=25;
-async function loadFaqAdmin(){const {data,error}=await sb.from('support_faq').select('*').order('sort').order('id').limit(3000);if(error){$('#faqCount').textContent='Hitilafu: '+error.message+' (endesha thrillo_faq.sql)';return}
-  FAQA=data||[];renderFaqAdmin()}
-function renderFaqAdmin(){const q=($('#faqSearch').value||'').toLowerCase().trim(),L=FAQA.filter(r=>!q||(r.q+' '+r.a+' '+(r.kw||'')).toLowerCase().includes(q));
-  $('#faqCount').textContent='Maswali '+FAQA.length+' ('+FAQA.filter(r=>r.active).length+' yanatumika). Mteja haoni orodha hii; msaidizi anajibu pale anapouliza tu.';
-  $('#faqList').innerHTML=L.slice(0,faqShow).map(r=>`<div class="ev" style="${r.active?'':'opacity:.55'}"><b>${esc(r.q)}</b><div class="note" style="margin:4px 0">${esc(r.a.length>140?r.a.slice(0,140)+'...':r.a)}</div>${r.escalate?'<small style="color:var(--gold)">Inapelekwa kwa Admin</small> ':''}${r.active?'':'<small>Imezimwa</small>'}<div class="grid2" style="margin-top:8px"><button class="btn alt" data-fe="${r.id}">Hariri</button><button class="btn alt" data-fd="${r.id}">Futa</button></div></div>`).join('')+(L.length>faqShow?`<button class="btn alt" id="faqMore">Onyesha zaidi (${L.length-faqShow})</button>`:'')||'<p class="note">Hakuna.</p>'}
-function faqForm(r){const f=$('#faqForm');f.classList.remove('hide');f.dataset.id=r?.id||'';
-  f.innerHTML=`<label>Swali</label><textarea id="fq" class="supTa" rows="2">${esc(r?.q||'')}</textarea><label>Jibu (linaloonekana kwa mteja)</label><textarea id="fa" class="supTa" rows="5">${esc(r?.a||'')}</textarea><label>Maneno mengine ya kufanana (hiari, mfano: njia nyingine mteja anazoweza kuuliza)</label><textarea id="fk" class="supTa" rows="2">${esc(r?.kw||'')}</textarea><label class="chk"><input type="checkbox" id="fe" ${r?.escalate?'checked':''}>Mteja akiuliza hili, nipelekee pia mimi (Admin)</label><label class="chk"><input type="checkbox" id="fv" ${r&&!r.active?'':'checked'}>Linatumika</label><div class="grid2"><button class="btn" id="fsave">Hifadhi</button><button class="btn alt" id="fcancel">Ghairi</button></div>`;f.scrollIntoView({block:'center'})}
-$('#faqAdd').onclick=()=>faqForm(null);
-$('#faqSearch').oninput=()=>{faqShow=25;renderFaqAdmin()};
-$('#faqTestGo').onclick=async()=>{const t=$('#faqTest').value.trim();if(!t)return;await loadFaq(true);const r=FQ.rank(t);$('#faqTestOut').textContent=r[0]?`Linalingana na: "${r[0].r.q}" (alama ${r[0].s.toFixed(2)}; zaidi ya 0.45 = jibu moja kwa moja, 0.28-0.45 = jibu la tahadhari, chini yake = linapelekwa kwako)`:'Hakuna linalolingana: litapelekwa kwako.'};
-$('#faqList').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.id==='faqMore'){faqShow+=25;return renderFaqAdmin()}
-  if(b.dataset.fe)return faqForm(FAQA.find(x=>String(x.id)===b.dataset.fe));
-  if(b.dataset.fd){if(!confirm('Futa swali hili?'))return;const {error}=await sb.from('support_faq').delete().eq('id',b.dataset.fd);if(error)return toast(error.message);FAQ_ROWS=null;toast('Limefutwa');loadFaqAdmin()}};
-$('#faqForm').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.id==='fcancel')return $('#faqForm').classList.add('hide');
-  if(b.id==='fsave'){const q=$('#fq').value.trim(),a=$('#fa').value.trim();if(q.length<3||a.length<2)return toast('Jaza swali na jibu');
-    const row={q,a,kw:$('#fk').value.trim(),escalate:$('#fe').checked,active:$('#fv').checked,updated_at:new Date().toISOString()},id=$('#faqForm').dataset.id;
-    const {error}=id?await sb.from('support_faq').update(row).eq('id',id):await sb.from('support_faq').insert({...row,sort:999});
-    if(error)return toast(error.message);FAQ_ROWS=null;$('#faqForm').classList.add('hide');toast('Imehifadhiwa');loadFaqAdmin()}};
 $('#noticeSave').onclick=async()=>{const {error}=await sb.from('site_flags').upsert({key:'deposit_notice',val:$('#noticeIn').value.trim()});toast(error?error.message:'Imehifadhiwa')};
 $('#tkList').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.tk){const {data:m}=await sb.from('support_messages').select('*').eq('ticket_id',d.tk).order('created_at');const {data:t}=await sb.from('support_tickets').select('user_email,subject').eq('id',d.tk).single();
-  $('#tk'+d.tk).innerHTML=(m||[]).map(x=>bubble(x,true)).join('')+`<button class="btn alt" data-tofaq="${d.tk}" style="margin-top:6px">Hifadhi swali hili kwenye maswali ya msaidizi</button><textarea id="tr${d.tk}" class="supTa" rows="2" placeholder="Jibu lako"></textarea><button class="btn" data-send="${d.tk}" style="margin-top:6px">Tuma jibu</button><button class="btn alt" data-done="${d.tk}" style="margin-top:6px">Imeshughulikiwa</button><a class="btn alt" style="display:block;text-align:center;margin-top:6px;text-decoration:none" href="mailto:${esc(t.user_email)}?subject=${encodeURIComponent('Re: '+t.subject)}">Jibu kwa Email</a>`}
+  $('#tk'+d.tk).innerHTML=(m||[]).map(bubble).join('')+`<textarea id="tr${d.tk}" class="supTa" rows="2" placeholder="Jibu lako"></textarea><button class="btn" data-send="${d.tk}" style="margin-top:6px">Tuma jibu</button><button class="btn alt" data-done="${d.tk}" style="margin-top:6px">Imeshughulikiwa</button><a class="btn alt" style="display:block;text-align:center;margin-top:6px;text-decoration:none" href="mailto:${esc(t.user_email)}?subject=${encodeURIComponent('Re: '+t.subject)}">Jibu kwa Email</a>`}
  else if(d.send){const v=$('#tr'+d.send).value.trim();if(!v)return;await sb.from('support_messages').insert({ticket_id:d.send,sender:'admin',body:v});await sb.from('support_tickets').update({status:'human',needs_human:false,updated_at:new Date().toISOString()}).eq('id',d.send);toast('Imetumwa');loadSupportAdmin()}
- else if(d.done){await sb.from('support_tickets').update({status:'handled',needs_human:false}).eq('id',d.done);loadSupportAdmin()}
- else if(d.tofaq){const {data:m}=await sb.from('support_messages').select('body').eq('ticket_id',d.tofaq).eq('sender','user').order('created_at').limit(1);faqForm({q:m?.[0]?.body||'',a:'',kw:'',escalate:false,active:true})}};
+ else if(d.done){await sb.from('support_tickets').update({status:'handled',needs_human:false}).eq('id',d.done);loadSupportAdmin()}};
 </script>
 <script>
 // Live za kawaida: sasisha magoli/dakika kila sekunde 15 bila kupakia upya ukurasa
@@ -2044,11 +1937,11 @@ async function refreshLive(){
   if(!ids.length){renderEvents();return}
   liveBusy=true;
   try{
-    const {data,error}=await sb.from('events').select('id,status,home_goals,away_goals,live_min,live_phase,live_bet,mw:markets->mw').in('id',ids);
+    const {data,error}=await sb.from('events').select('id,status,home_goals,away_goals,live_min,live_phase,live_extra,live_bet,mw:markets->mw').in('id',ids);
     if(error||!data)return;
     let ch=false;
     data.forEach(d=>{const e=EV.find(x=>x.id===d.id);if(!e)return;
-      if(['home_goals','away_goals','live_min','live_phase','status','live_bet','mw'].some(k=>JSON.stringify(e[k])!==JSON.stringify(d[k]))){Object.assign(e,d);ch=true}});
+      if(['home_goals','away_goals','live_min','live_phase','live_extra','status','live_bet','mw'].some(k=>JSON.stringify(e[k])!==JSON.stringify(d[k]))){Object.assign(e,d);ch=true}});
     if(ch){EV=EV.filter(e=>e.status==='open');renderEvents()}
   }finally{liveBusy=false}
 }
@@ -2082,7 +1975,7 @@ row=function(e,live){
   const n=Object.entries(M).reduce((a,[k,m])=>a+(k==='mw'?0:Object.keys(m.o).length),0);
   const more=e.markets?moreHtml(e):'';
   const when=new Date(e.starts_at).toLocaleTimeString('sw-TZ',{hour:'2-digit',minute:'2-digit'});
-  const right=live?`<span class="live">● LIVE${e.live_phase==='HT'?' · Mapumziko':e.live_min?' · '+e.live_min+"'":''}</span>`:`<span>${when}</span>`;
+  const right=live?`<span class="live">● LIVE${e.live_phase==='HT'?' · Mapumziko':e.live_min?' · '+e.live_min+(e.live_extra?'+'+e.live_extra:'')+"'":''}</span>`:`<span>${when}</span>`;
   const sc=live?`<div class="lsc"><span>${esc(e.home)}</span><b>${e.home_goals??'-'} : ${e.away_goals??'-'}</b><span>${esc(e.away)}</span></div>`:'';
   const o3=mw?`<div class="o3">${B3(e,'mw|home',mw.home,'h')}${B3(e,'mw|draw',mw.draw,'d')}${B3(e,'mw|away',mw.away,'a')}</div>`:'';
   let body;
@@ -2122,101 +2015,6 @@ function renderEvents(){
 $('#srchBtn').onclick=()=>{const i=$('#evq');i.classList.toggle('show');if(i.classList.contains('show'))i.focus()};
 $('#gobGo').onclick=()=>openAuth(true);
 $('#gobIn').onclick=e=>{e.preventDefault();openAuth(false)};
-</script>
-<script>
-// ===== AFFILIATE =====
-(function(){try{const a=(new URLSearchParams(location.search).get('aff')||'').replace(/[^a-z0-9_-]/gi,'').slice(0,24).toLowerCase();if(a){localStorage.setItem('thrillo_aff',a);setTimeout(()=>{if(!user)openAuth(true)},900)}}catch(e){}})();
-let AFF=null;
-const affLink=c=>location.origin+'/?aff='+encodeURIComponent(c);
-async function affInit(){
-  try{
-    let code='';try{code=localStorage.getItem('thrillo_aff')||''}catch(e){}
-    if(code){const {error}=await sb.rpc('aff_attach',{p_code:code});if(!error){try{localStorage.removeItem('thrillo_aff')}catch(e){}}}
-    const {data}=await sb.from('affiliates').select('user_id,active').eq('user_id',user.id).maybeSingle();
-    AFF=data&&data.active?data:null;
-  }catch(e){AFF=null}
-  $('#drAff').classList.toggle('hide',!AFF);
-}
-const AFS={pending:['Inasubiri','pending'],paid:['Imelipwa','won'],rejected:['Imekataliwa','lost']};
-async function loadAff(){
-  const box=$('#affBox');
-  const [{data:d,error},{data:of}]=await Promise.all([sb.rpc('aff_dashboard'),sb.from('affiliate_offers').select('*').eq('active',true).order('sort')]);
-  if(error||!d||!d.is_affiliate){box.innerHTML='<p class="note">'+esc(error?error.message:'Huna akaunti ya affiliate.')+'</p>';return}
-  $('#affBadge').textContent=d.rate+'%';
-  const link=affLink(d.code),T=x=>'TZS '+fmt(x),D=x=>new Date(x).toLocaleString('sw-TZ');
-  box.innerHTML=`
-  <div class="balcard"><small>Mapato ya affiliate (yanayotolewa)</small><b id="affBal">${T(d.balance)}</b></div>
-  <div class="grid2" style="margin-bottom:14px">
-    <div class="afst"><small>Leo</small><b>${T(d.today)}</b></div>
-    <div class="afst"><small>Jumla uliyopata</small><b>${T(d.total_earned)}</b></div>
-    <div class="afst"><small>Walioalikwa</small><b>${fmt(d.invited)}</b></div>
-    <div class="afst"><small>Walioweka pesa</small><b>${fmt(d.depositors)}</b></div>
-  </div>
-  <p class="note">Unapata <b style="color:var(--gold)">${d.rate}%</b> ya kila deposit itakayowekwa na watu wote unaowaalika kupitia link yako. Pesa hii inalipwa na Thrillobet, haikatwi kwa mchezaji.</p>
-  <label for="affLn">Link yako</label><input id="affLn" readonly value="${esc(link)}">
-  <div class="grid2"><button class="btn" id="affShare">Shiriki link</button><button class="btn alt" id="affCopy">Nakili</button></div>
-  <h2 style="margin-top:24px">Toa mapato</h2>
-  <p class="note">Unatoa kiasi chochote kuanzia TZS ${fmt(d.min_withdraw)}. Ombi hulipwa na admin kwa namba ya simu uliyoweka.</p>
-  <label for="affPh">Namba ya simu ya kupokea</label><input id="affPh" type="tel" inputmode="tel" placeholder="07xxxxxxxx" value="${esc(profile?.phone||'')}">
-  <label for="affAmt">Kiasi (TZS)</label><input id="affAmt" type="number" inputmode="numeric" min="${d.min_withdraw}" placeholder="${d.min_withdraw}">
-  <button class="btn" id="affWd">Omba kutoa</button>
-  ${(of&&of.length)?`<h2 style="margin-top:24px">Special offers zako</h2>${of.map(o=>`<div class="afof"><b>${esc(o.title)}</b><p>${esc(o.body)}</p></div>`).join('')}`:''}
-  <h2 style="margin-top:24px">Mapato ya hivi karibuni</h2>
-  ${d.recent.map(r=>`<div class="row"><div>${esc(r.player)} aliweka TZS ${fmt(r.deposit_amount)}<div class="meta">${D(r.created_at)}</div></div><b class="won">+${fmt(r.amount)}</b></div>`).join('')||'<p class="note">Bado hakuna deposit kutoka kwa uliowaalika.</p>'}
-  <h2 style="margin-top:24px">Maombi yako ya kutoa</h2>
-  ${d.withdrawals.map(w=>{const s=AFS[w.status]||[w.status,''];return `<div class="row"><div>TZS ${fmt(w.amount)}<div class="meta">${D(w.created_at)}</div></div><b class="${s[1]}">${s[0]}</b></div>`}).join('')||'<p class="note">Hakuna maombi bado.</p>'}`;
-  $('#affShare').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'Thrillobet',text:'Jisajili Thrillobet kupitia link yangu:',url:link});return}catch(_){}}try{await navigator.clipboard.writeText(link)}catch(_){}toast('Link imenakiliwa')};
-  $('#affCopy').onclick=async()=>{try{await navigator.clipboard.writeText(link);toast('Link imenakiliwa')}catch(_){$('#affLn').select();toast('Bonyeza nakili')}};
-  $('#affWd').onclick=async()=>{
-    const a=Math.floor(+$('#affAmt').value),ph=normPhone($('#affPh').value);
-    if(!ph)return toast('Namba ya simu si sahihi (mfano 07xxxxxxxx)');
-    if(!(a>=d.min_withdraw))return toast(`Kiwango cha chini cha kutoa ni TZS ${fmt(d.min_withdraw)}`);
-    if(a>d.balance)return toast('Mapato yako hayatoshi');
-    if(!confirm(`Omba kutoa TZS ${fmt(a)} kwenda ${ph}?`))return;
-    const b=$('#affWd');b.disabled=true;
-    const {error}=await sb.rpc('aff_withdraw',{p_amount:a,p_phone:ph});b.disabled=false;
-    if(error)return toast(error.message);
-    toast('Ombi limetumwa');loadAff();
-  };
-}
-// ---- admin
-async function loadAffAdmin(){
-  const {data:fl}=await sb.from('site_flags').select('key,val').in('key',['aff_default_rate','aff_min_withdraw']);
-  const m=Object.fromEntries((fl||[]).map(r=>[r.key,r.val]));$('#afMin').value=m.aff_min_withdraw||1000;$('#afDef').value=m.aff_default_rate||1;
-  const [L,W,O]=await Promise.all([sb.rpc('admin_aff_list'),sb.rpc('admin_aff_withdrawals'),sb.from('affiliate_offers').select('*').order('sort')]);
-  $('#afList').innerHTML=(L.data||[]).map(a=>`<details class="ev" data-uid="${esc(a.user_id)}"><summary style="text-align:left;display:flex;justify-content:space-between;gap:8px;margin:0"><span>${esc(a.code)} · ${esc(a.phone||a.full_name||'')} ${a.active?'':'⏸'}</span><span style="color:var(--gold)">TZS ${fmt(a.balance)}</span></summary>
-    <div class="meta" style="margin:8px 0">Walioalikwa: ${fmt(a.invited)} · Amepata: TZS ${fmt(a.total_earned)} · Amelipwa: TZS ${fmt(a.total_paid)}</div>
-    <div class="grid2"><div><label>Code</label><input data-f="code" value="${esc(a.code)}"></div><div><label>Asilimia (%)</label><input data-f="rate" type="number" step="0.01" value="${esc(a.rate_pct)}"></div></div>
-    <label class="chk"><input type="checkbox" data-f="active" ${a.active?'checked':''}>Yupo hai (anapata kamisheni)</label>
-    <button class="btn" data-asave data-ph="${esc(a.phone||'')}" style="margin-top:8px">Hifadhi</button></details>`).join('')||'<p class="note">Hakuna affiliate bado.</p>';
-  $$('[data-asave]').forEach(b=>b.onclick=async()=>{const d=b.closest('details'),f=n=>d.querySelector(`[data-f="${n}"]`);
-    if(await rpc('admin_aff_save',{p_phone:b.dataset.ph,p_code:f('code').value.trim(),p_rate:+f('rate').value,p_active:f('active').checked})){toast('Imehifadhiwa');loadAffAdmin()}});
-  $('#afWd').innerHTML=(W.data||[]).map(w=>`<div class="ev"><b>TZS ${fmt(w.amount)}</b> · ${esc(w.code)}<div class="meta">${esc(w.phone)} · ${new Date(w.created_at).toLocaleString('sw-TZ')}</div>
-    <div class="grid2" style="margin-top:8px"><button class="btn" data-wok="${w.id}">Imelipwa</button><button class="btn alt" data-wno="${w.id}">Kataa (rudisha)</button></div></div>`).join('')||'<p class="note">Hakuna maombi yanayosubiri.</p>';
-  $$('[data-wok],[data-wno]').forEach(b=>b.onclick=async()=>{const ok=b.dataset.wok!==undefined,id=+(b.dataset.wok||b.dataset.wno);
-    if(!confirm(ok?'Thibitisha umeshalipa kwa simu?':'Kataa na urudishe pesa kwa affiliate?'))return;
-    if(await rpc('admin_aff_withdraw_done',{p_id:id,p_ok:ok})){toast('Imekamilika');loadAffAdmin()}});
-  OFR=O.data||[];renderOfr();
-}
-let OFR=[];
-function renderOfr(){
-  $('#afOf').innerHTML=OFR.map((o,i)=>`<div class="ev" data-i="${i}"><label>Kichwa</label><input data-f="title" value="${esc(o.title)}"><label>Maelezo</label><input data-f="body" value="${esc(o.body)}">
-    <div class="grid2"><div><label>Nafasi (namba)</label><input data-f="sort" type="number" value="${esc(o.sort||0)}"></div><label class="chk" style="align-self:end"><input type="checkbox" data-f="active" ${o.active?'checked':''}>Inaonekana</label></div>
-    <div class="grid2" style="margin-top:8px"><button class="btn" data-osave>Hifadhi</button><button class="btn alt" data-odel>Futa</button></div></div>`).join('')||'<p class="note">Hakuna offer bado.</p>';
-  $$('[data-osave]').forEach(b=>b.onclick=async()=>{const d=b.closest('.ev'),o=OFR[+d.dataset.i],f=n=>d.querySelector(`[data-f="${n}"]`);
-    const row={title:f('title').value.trim(),body:f('body').value.trim(),sort:+f('sort').value||0,active:f('active').checked};
-    if(!row.title)return toast('Weka kichwa');
-    const {error}=o.id?await sb.from('affiliate_offers').update(row).eq('id',o.id):await sb.from('affiliate_offers').insert(row);
-    if(error)return toast(error.message);toast('Imehifadhiwa');loadAffAdmin()});
-  $$('[data-odel]').forEach(b=>b.onclick=async()=>{const o=OFR[+b.closest('.ev').dataset.i];
-    if(!o.id){OFR.splice(+b.closest('.ev').dataset.i,1);return renderOfr()}
-    if(!confirm('Futa offer hii?'))return;const {error}=await sb.from('affiliate_offers').delete().eq('id',o.id);if(error)return toast(error.message);loadAffAdmin()});
-}
-$('#afOfAdd').onclick=()=>{OFR.push({id:null,title:'',body:'',sort:OFR.length,active:true});renderOfr()};
-$('#afSet').onclick=async()=>{const mn=+$('#afMin').value,df=+$('#afDef').value;if(!(mn>=0)||!(df>=0&&df<=100))return toast('Jaza thamani sahihi');
-  const {error}=await sb.from('site_flags').upsert([{key:'aff_min_withdraw',val:String(Math.floor(mn))},{key:'aff_default_rate',val:String(df)}]);toast(error?error.message:'Imehifadhiwa')};
-$('#afAdd').onclick=async()=>{const rt=$('#afPct').value.trim();
-  if(await rpc('admin_aff_save',{p_phone:$('#afPhone').value.trim(),p_code:$('#afCode').value.trim(),p_rate:rt===''?null:+rt,p_active:true})){toast('Affiliate ameteuliwa');$('#afPhone').value=$('#afCode').value=$('#afPct').value='';loadAffAdmin()}};
 </script>
 </body>
 </html>
