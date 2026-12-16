@@ -436,6 +436,24 @@ section:not(.hide){animation:vin .26s ease both}
 .bdots{display:flex;justify-content:center;gap:6px;margin:0 0 14px}
 .bdots i{width:6px;height:6px;border-radius:3px;background:#4a4160;transition:width .25s,background .25s}
 .bdots i.on{width:18px;background:var(--gold)}
+
+/* compact cards: Markets beside the 1X2 row */
+.ev{padding:8px 10px!important;margin-bottom:6px!important;border-radius:12px!important}
+.evh{font-size:11px}
+.lh{margin:12px 0 6px!important}.lh b{font-size:14px!important}
+.ow{position:relative;margin-top:6px}.ow:empty{display:none}
+.ow>.o3{margin-top:0!important;margin-right:64px}
+.odd.o3b{height:42px!important;gap:6px!important}.o3b b{font-size:16px!important}.o3b small{font-size:12px!important}.o3b .cr{width:20px!important;height:20px!important}
+.ow>details>summary{position:absolute;top:0;right:0;width:58px;height:42px;margin:0!important;padding:0!important;box-sizing:border-box;flex-direction:column;gap:0!important;font-size:10px!important;line-height:1.1;border-radius:12px!important}
+.ow>details>summary::after{font-size:16px!important}
+.ow>details>*:not(summary){margin-top:6px}
+.lsc{font-size:13px}
+/* admin sections */
+.admgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 14px}
+.admgrid button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-weight:600;font-size:14px;text-align:left;cursor:pointer}
+.admgrid button i{font-style:normal;font-size:22px}
+.admback{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--gold);font-weight:700;width:100%;text-align:left;cursor:pointer}
+.admsec>h2:first-of-type{display:none}
 </style>
 <div id="splash" role="status" aria-live="polite"><svg class="sl2" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="spR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc233"/><stop offset=".6" stop-color="#d98e00"/><stop offset="1" stop-color="#8a5a00"/></linearGradient></defs><circle cx="60" cy="60" r="40" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="17"/><circle id="spArc" cx="60" cy="60" r="40" fill="none" stroke="url(#spR)" stroke-width="17" stroke-linecap="round" stroke-dasharray="251.33" stroke-dashoffset="251.33" transform="rotate(-90 60 60)"/><g id="spBall"><g transform="translate(60 20)"><circle r="12" fill="#fff"/><path d="M0-5.5 5.5-1.5 3.3 4.5H-3.3L-5.5-1.5z" fill="#1a1426"/></g></g></svg><div class="sn2">Thrillobet</div><div class="sp" id="spTxt">Loading...</div><div class="s18">18+ Play responsibly</div></div>
 <script>
@@ -2135,7 +2153,7 @@ row=function(e,live){
   const o3=mw?`<div class="o3">${B3(e,'mw|home',mw.home,'h')}${B3(e,'mw|draw',mw.draw,'d')}${B3(e,'mw|away',mw.away,'a')}</div>`:'';
   let body;
   if(live) body=e.live_bet&&mw?(liveFresh(e)?o3:'<p class="note" style="margin:8px 0 0">⏳ Dau limesimamishwa kwa muda (inasubiri matokeo mapya).</p>'):'<p class="note" style="margin:8px 0 0">Mechi inaendelea. Dau limefungwa.</p>';
-  else body=o3+(e.markets?(more?`<details><summary>Markets</summary>${more}</details>`:''):(mw?`<details data-lz="${e.id}"><summary>Markets</summary><div class="lzb"><p class="note">Inapakia...</p></div></details>`:''));
+  else body='<div class="ow">'+o3+(e.markets?(more?`<details><summary>Markets</summary>${more}</details>`:''):(mw?`<details data-lz="${e.id}"><summary>Markets</summary><div class="lzb"><p class="note">Inapakia...</p></div></details>`:''))+'</div>';
   return `<div class="ev" data-id="${e.id}"><div class="evh"><span class="evt">${esc(e.home)} vs ${esc(e.away)}</span>${right}</div>${sc}${body}</div>`;
 };
 function lgroups(list,fn,showDate){
@@ -2152,7 +2170,7 @@ function vrow(m,t=vTab){
   const more=t==='upcoming'&&O?`<details><summary>Markets</summary><div class="vgrid">${['1x','x2','12','o15','u15','o25','u25','o35','u35','gg','ng'].map(p=>VBTN(m,p,O[p],NAMES[p])).join('')}</div></details>`:'';
   const goals=(m.goals||[]).map(g=>`<div>⚽ ${gmLabel(g.m)} ${esc(g.t==='h'?m.home:m.away)}</div>`).join('');
   const tl=t==='upcoming'?'':`<div class="gl">${goals||'Hakuna goli'}${t==='done'?`<div style="margin-top:4px">Kipindi cha 1: ${m.hh}-${m.ha} · Mwisho: ${m.hg}-${m.ag}</div>`:'<div style="margin-top:4px">Dau limefungwa.</div>'}</div>`;
-  return `<div class="ev" data-id="v${m.id}"><div class="evh"><span class="evt"><span class="vtag">VIRTUAL</span>${esc(m.home)} vs ${esc(m.away)}</span>${right}</div>${sc}${o3}${more}${tl}</div>`;
+  return `<div class="ev" data-id="v${m.id}"><div class="evh"><span class="evt"><span class="vtag">VIRTUAL</span>${esc(m.home)} vs ${esc(m.away)}</span>${right}</div>${sc}<div class="ow">${o3}${more}</div>${tl}</div>`;
 }
 const OPENM=new Set();
 document.addEventListener('toggle',ev=>{const d=ev.target,c=d.closest&&d.closest('.ev[data-id]');if(!c||d.tagName!=='DETAILS')return;d.open?OPENM.add(c.dataset.id):OPENM.delete(c.dataset.id)},true);
@@ -2235,6 +2253,27 @@ document.addEventListener('click',e=>{if(e.target.closest('.odd'))navigator.vibr
  dots.onclick=e=>{const i=[...dots.children].indexOf(e.target);if(i<0)return;hold=Date.now()+6000;cur=i;pl.scrollTo({left:step(i),behavior:'smooth'});paintDots()};
  new MutationObserver(build).observe(pl,{childList:true});
  if(n())build();
+})();
+</script><script>
+(function(){
+ const sec=document.getElementById('v-admin'); if(!sec||sec.dataset.grp)return; sec.dataset.grp='1';
+ const ICON={'Muhtasari wa leo':'📊','Mipangilio ya mfumo':'⚙️','Wachezaji':'👥','Bonasi ya Referral':'🎁','Huduma kwa Wateja':'💬','Maswali ya msaidizi':'🤖','Mabango ya Nyumbani':'🖼️','Ongeza mechi':'➕','Mechi za mkono (LIVE)':'✍️','Live betting':'🔴','Maliza mechi':'🏁','Kumbukumbu za admin':'📜'};
+ const kids=[...sec.children],groups=[];let cur=null;
+ kids.forEach(n=>{if(n.tagName==='H2'){cur={t:n.textContent.trim(),nodes:[]};groups.push(cur)} if(cur)cur.nodes.push(n)});
+ const menu=document.createElement('div');menu.className='admgrid';menu.id='admMenu';
+ const wrap=[];
+ groups.forEach((g,i)=>{
+  const d=document.createElement('div');d.className='admsec hide';d.dataset.k=i;
+  const back=document.createElement('button');back.type='button';back.className='admback';back.innerHTML='‹ Admin · <span style="color:var(--tx)">'+g.t.replace(/</g,'&lt;')+'</span>';
+  back.onclick=()=>open(-1);d.appendChild(back);
+  g.nodes.forEach(n=>{n.style&&(n.tagName==='H2'&&(n.style.marginTop='0'));d.appendChild(n)});
+  sec.appendChild(d);wrap.push(d);
+  const b=document.createElement('button');b.type='button';b.innerHTML='<i>'+(ICON[g.t]||'📁')+'</i>'+g.t.replace(/</g,'&lt;');
+  b.onclick=()=>open(i);menu.appendChild(b);
+ });
+ sec.insertBefore(menu,sec.firstChild);
+ function open(i){menu.classList.toggle('hide',i>=0);wrap.forEach((d,k)=>d.classList.toggle('hide',k!==i));window.scrollTo(0,0)}
+ open(-1);
 })();
 </script></body>
 </html>
