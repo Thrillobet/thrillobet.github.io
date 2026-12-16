@@ -542,6 +542,10 @@ setTimeout(function(){window.splashDone&&window.splashDone()},9000);
   <button class="btn alt" id="refClaim" style="margin-top:8px" disabled>Chukua bonasi</button>
   <p class="note">Rafiki anahesabiwa baada ya kuweka pesa mara ya kwanza.</p>
 </section>
+<section id="v-aff" class="hide">
+  <h2>Affiliate</h2>
+  <div id="affBody"><p class="note">Inapakia...</p></div>
+</section>
 <section id="v-support" class="hide">
   <h2>Huduma kwa Wateja</h2>
   <p class="depNotice hide"></p>
@@ -586,6 +590,24 @@ setTimeout(function(){window.splashDone&&window.splashDone()},9000);
   <div id="faqForm" class="ev hide"></div>
   <div id="faqList"></div>
 
+  <h2 style="margin-top:28px">Affiliate</h2>
+  <p class="note">Wape wachezaji ruhusa ya kuwa affiliate. Wanapata asilimia ya kila deposit ya wateja wanaowaleta kwa link yao.</p>
+  <div class="grid2"><div><label for="afRate">Asilimia ya kawaida (%)</label><input id="afRate" type="number" min="0" max="100" step="0.1" class="supTa"></div><div><label for="afMin">Kutoa chini (TZS)</label><input id="afMin" type="number" min="0" class="supTa"></div></div>
+  <button class="btn alt" id="afSetSave" style="margin:6px 0 14px">Hifadhi mipangilio ya affiliate</button>
+  <div class="ev" id="afForm">
+    <b id="afFormT">Mpe mchezaji ruhusa ya affiliate</b>
+    <label for="afPhone">Namba ya simu ya mchezaji (aliyejisajili)</label><input id="afPhone" inputmode="tel" class="supTa" placeholder="mfano 0712345678">
+    <label for="afCode">Code ya link (herufi/namba, angalau 3)</label><input id="afCode" class="supTa" placeholder="mfano juma" autocapitalize="none">
+    <label for="afPct">Asilimia (%) (tupu = ya kawaida)</label><input id="afPct" type="number" min="0" max="100" step="0.1" class="supTa">
+    <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="afAct" checked style="width:auto;margin:0">Akaunti iko hai</label>
+    <div class="grid2"><button class="btn" id="afSave">Hifadhi</button><button class="btn alt" id="afClear">Futa fomu</button></div>
+  </div>
+  <div id="afList"></div>
+  <p class="note" style="margin-top:18px"><b>Ofa za affiliate</b> (zinaonekana kwenye ukurasa wa mshirika)</p>
+  <div id="afOffers"></div><button class="btn alt" id="afOfferAdd">+ Ongeza ofa</button>
+  <h2 style="margin-top:28px">Malipo ya affiliate</h2>
+  <p class="note">Maombi ya kutoa pesa yanayosubiri. Tuma pesa kwa simu kisha bonyeza "Nimelipa". "Kataa" inarudisha salio kwa mshirika.</p>
+  <div id="afWd"></div>
   <h2 style="margin-top:28px">Mabango ya Nyumbani</h2>
   <p class="note">Maneno na picha zinazoonekana juu ya ukurasa wa Nyumbani. Washa "Bonasi" ili nembo ya Thrillobet ionekane pembeni.</p>
   <div id="bnList"></div><button class="btn alt" id="bnAdd">+ Ongeza bango</button>
@@ -651,7 +673,7 @@ setTimeout(function(){window.splashDone&&window.splashDone()},9000);
 <div id="drawer" class="hide"><div id="drBg"></div><aside><div class="dh"><div><b id="drName"></b><small>Salio</small><strong id="drBal"></strong></div><button type="button" data-go="close" aria-label="Funga">&times;</button></div>
 <div class="dg">Akaunti</div><button data-go="wallet" class="m"><i class="di" style="--c:#3ddc97"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="m8 10 4 4 4-4"/><path d="M5 19h14"/></svg></i>Weka pesa</button><button data-go="wallet" class="m"><i class="di" style="--c:#ff8a5c"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V5"/><path d="m8 9 4-4 4 4"/><path d="M5 19h14"/></svg></i>Toa pesa</button><button data-go="tx" class="m"><i class="di" style="--c:#8aa4ff"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v16l-2-1.5-1.5 1.5L12 18.5 10.5 20 9 18.5 7 20z"/><path d="M10 9h4M10 13h4"/></svg></i>Miamala</button>
 <div class="dg">Michezo</div><button data-go="bets" class="m"><i class="di" style="--c:#ffd166"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2.5"/></svg></i>Dau zangu</button><button data-go="hist" class="m"><i class="di" style="--c:#b69cff"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></i>Historia ya kasino</button><button data-go="live" class="m"><i class="di" style="--c:#ff4d7d"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4"/><path d="M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg></i>Live</button><button data-go="virtual" class="m"><i class="di" style="--c:#5ac8fa"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m12 8 3.4 2.5-1.3 4h-4.2l-1.3-4z"/><path d="M12 3v5M20.5 9.3 15.4 10.5M17.3 19.3l-3.2-4.8M6.7 19.3l3.2-4.8M3.5 9.3l5.1 1.2"/></svg></i>Virtual</button><button data-go="casino" class="m"><i class="di" style="--c:#ff9f43"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.2"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg></i>Kasino</button>
-<div class="dg">Mengine</div><button data-go="lang" class="m"><i class="di" style="--c:#5ac8fa"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></i>Lugha: Kiswahili / English</button><button data-go="ref" class="m"><i class="di" style="--c:#ff6fb5"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M12 9v11M3.5 9h17"/><path d="M12 9c-3 0-4.5-1-4.5-2.5S9 4 10.5 5 12 9 12 9zM12 9c3 0 4.5-1 4.5-2.5S15 4 13.5 5 12 9 12 9z"/></svg></i>Alika marafiki (Referral)</button><button data-go="support" class="m"><i class="di" style="--c:#3ddc97"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1.5-2 2-5 2"/></svg></i>Huduma kwa Wateja</button><button data-go="rg" class="m"><i class="di" style="--c:#8aa4ff"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9.5 12 1.8 1.8 3.2-3.6"/></svg></i>Cheza kwa kuwajibika</button><button data-go="out" class="dout m"><i class="di" style="--c:#ff3d71"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="m15 8 4 4-4 4M19 12H9"/></svg></i>Toka</button></aside></div>
+<div class="dg">Mengine</div><button data-go="lang" class="m"><i class="di" style="--c:#5ac8fa"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></i>Lugha: Kiswahili / English</button><button data-go="ref" class="m"><i class="di" style="--c:#ff6fb5"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M12 9v11M3.5 9h17"/><path d="M12 9c-3 0-4.5-1-4.5-2.5S9 4 10.5 5 12 9 12 9zM12 9c3 0 4.5-1 4.5-2.5S15 4 13.5 5 12 9 12 9z"/></svg></i>Alika marafiki (Referral)</button><button data-go="aff" id="drAff" class="m hide"><i class="di" style="--c:#ffb800"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.5-3.2 2.6-5 5.5-5s5 1.8 5.5 5"/><path d="M17 7v6M14 10h6"/></svg></i>Affiliate</button><button data-go="support" class="m"><i class="di" style="--c:#3ddc97"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1.5-2 2-5 2"/></svg></i>Huduma kwa Wateja</button><button data-go="rg" class="m"><i class="di" style="--c:#8aa4ff"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9.5 12 1.8 1.8 3.2-3.6"/></svg></i>Cheza kwa kuwajibika</button><button data-go="out" class="dout m"><i class="di" style="--c:#ff3d71"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="m15 8 4 4-4 4M19 12H9"/></svg></i>Toka</button></aside></div>
 <nav id="nav" class="hide">
   <button data-v="matches" class="on"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/></svg><span>Nyumbani</span></button>
   <button data-v="live" class="nlive"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4"/><path d="M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg><span>Live</span></button>
@@ -730,10 +752,10 @@ $('#logo').onclick = () => {
 function show(v) {
   if (v === 'admin' && !profile?.is_admin) return;
   clearInterval(vTimer); casinoStop(); document.body.classList.toggle('incasino', v === 'casino');
-  ['matches','live','virtual','casino','bets','wallet','hist','tx','admin','support','ref'].forEach(x => $('#v-' + x).classList.toggle('hide', x !== v)); scrollTo(0, 0);
+  ['matches','live','virtual','casino','bets','wallet','hist','tx','admin','support','ref','aff'].forEach(x => $('#v-' + x).classList.toggle('hide', x !== v)); scrollTo(0, 0);
   $$('nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
   if (v === 'admin') $('#adminTab').classList.remove('hide');
-  ({matches: loadEvents, live: loadEvents, virtual: loadVirtual, casino: loadCasino, bets: loadBets, wallet: loadWallet, hist: loadCHist, tx: loadWallet, admin: loadAdmin, support: () => loadSupport(), ref: () => loadRef()})[v](); if (v === 'wallet') loadNotice();
+  ({matches: loadEvents, live: loadEvents, virtual: loadVirtual, casino: loadCasino, bets: loadBets, wallet: loadWallet, hist: loadCHist, tx: loadWallet, admin: loadAdmin, support: () => loadSupport(), ref: () => loadRef(), aff: () => loadAff()})[v](); if (v === 'wallet') loadNotice();
 }
 $$('nav button').forEach(b => b.onclick = () => show(b.dataset.v));
 
@@ -753,6 +775,7 @@ async function render2() {
   document.body.classList.toggle('guest', !on); closeAuth(); $('#nav').classList.toggle('hide', !on); $('#bal').classList.toggle('hide', !on);
   if (!on) { profile = null; clearInterval(vTimer); casinoStop(); show('matches'); return; }
   ({data: profile} = await sb.from('profiles').select('*').eq('id', user.id).single());
+  affAttach(); checkAff();
   show('matches');
   if (pendingCode) { const c = pendingCode; pendingCode = null; history.replaceState(null, '', location.pathname); loadCode(c); }
 }
@@ -1190,7 +1213,7 @@ $('#pq').oninput = renderPlayers;
 async function loadAudit() { const {data: a} = await sb.from('audit_log').select('*').order('created_at', {ascending: false}).limit(15);
   $('#audit').innerHTML = a?.map(x => `<div class="row"><span>${esc(x.action)}</span><span class="meta">${new Date(x.created_at).toLocaleString('sw-TZ')}</span></div>`).join('') || ''; }
 async function loadAdmin() {
-  loadAdminStats(); loadSupportAdmin(); loadFaqAdmin(); loadSettingsAdmin(); loadPlayers(); loadBannersAdmin(); loadManual(); loadLiveBet();
+  loadAdminStats(); loadSupportAdmin(); loadFaqAdmin(); loadSettingsAdmin(); loadPlayers(); loadBannersAdmin(); loadAffAdmin(); loadManual(); loadLiveBet();
   const {data} = await sb.from('events').select('id,home,away,league,starts_at').eq('status', 'open').lt('starts_at', new Date().toISOString()).order('starts_at').limit(100);
   $('#openEvs').innerHTML = data?.map(e => `<div class="ev"><div class="teams">${esc(e.home)} vs ${esc(e.away)}</div>
     <div class="meta">Magoli ya mwisho (dakika 90)</div><div class="grid2"><input type="number" min="0" inputmode="numeric" placeholder="${esc(e.home)}" aria-label="Magoli ya mwisho ${esc(e.home)}" id="hg${e.id}"><input type="number" min="0" inputmode="numeric" placeholder="${esc(e.away)}" aria-label="Magoli ya mwisho ${esc(e.away)}" id="ag${e.id}"></div>
@@ -2255,9 +2278,105 @@ document.addEventListener('click',e=>{if(e.target.closest('.odd'))navigator.vibr
  if(n())build();
 })();
 </script><script>
+// ===== AFFILIATE (imerudishwa) =====
+let isAff = false, AFF = null;
+const AFF_ST = {pending: 'Inasubiri', paid: 'Imelipwa', done: 'Imelipwa', approved: 'Imelipwa', rejected: 'Imekataliwa', failed: 'Imekataliwa', cancelled: 'Imekataliwa'};
+const affDate = t => new Date(t).toLocaleString('sw-TZ', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'});
+const affLink = c => location.origin + '/?aff=' + encodeURIComponent(c);
+// nasa ?aff=CODE kutoka kwenye link
+(function () { try { const q = new URLSearchParams(location.search), c = (q.get('aff') || q.get('affiliate') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
+  if (c) { localStorage.setItem('thrillo_aff', JSON.stringify({c, t: Date.now()})); setTimeout(() => { if (!user) openAuth(true); }, 900); } } catch (e) {} })();
+// mchezaji mpya akishaingia: unganisha na affiliate (akaunti mpya tu, siku 3)
+async function affAttach() {
+  if (!user) return; let o = null; try { o = JSON.parse(localStorage.getItem('thrillo_aff') || 'null'); } catch (e) {}
+  if (!o || !o.c) return;
+  if (Date.now() - o.t > 3 * 864e5) { try { localStorage.removeItem('thrillo_aff'); } catch (e) {} return; }
+  const {data, error} = await sb.rpc('aff_attach', {p_code: o.c});
+  if (!error && data === true) { try { localStorage.removeItem('thrillo_aff'); } catch (e) {} }
+}
+async function checkAff() {
+  const b = $('#drAff'); if (!user) { isAff = false; AFF = null; b.classList.add('hide'); return; }
+  const {data, error} = await sb.rpc('aff_dashboard'); AFF = !error && data ? data : null; isAff = !!AFF?.is_affiliate; b.classList.toggle('hide', !isAff);
+}
+function affPhone(v) { let d = String(v || '').replace(/\D/g, ''); if (d.startsWith('0')) d = '255' + d.slice(1); else if (/^[67]\d{8}$/.test(d)) d = '255' + d; return d; }
+async function loadAff() {
+  if (!user) return; const box = $('#affBody'); box.innerHTML = '<p class="note">Inapakia...</p>';
+  const [{data: d, error}, {data: offers}] = await Promise.all([sb.rpc('aff_dashboard'), sb.from('affiliate_offers').select('title,body').eq('active', true).order('sort')]);
+  if (error || !d?.is_affiliate) { isAff = false; $('#drAff').classList.add('hide'); box.innerHTML = '<p class="note">Huna ruhusa ya affiliate. Wasiliana na timu ya Thrillobet.</p>'; return; }
+  AFF = d; isAff = true; const link = affLink(d.code), money = n => 'TZS ' + fmt(Math.round((+n || 0) * 100) / 100);
+  const stat = (l, v, big) => `<div class="ev" style="margin:0"><div class="note" style="margin:0">${l}</div><div style="font-size:${big ? 22 : 18}px;font-weight:700;margin-top:4px">${v}</div></div>`;
+  box.innerHTML = `
+    <div class="ev"><p class="note" style="margin:0 0 6px">Link yako ya affiliate · Asilimia yako: <b>${+d.rate}%</b> ya kila deposit</p>
+      <input class="supTa" id="affLinkIn" readonly value="${esc(link)}">
+      <div class="grid2" style="margin-top:8px"><button class="btn" id="affCopy">Nakili link</button><button class="btn alt" id="affShare">Shiriki</button></div>
+      <p class="note" style="margin:8px 0 0">Mteja anayejisajili kupitia link hii (akaunti mpya) anahesabiwa kwako. Unapata asilimia kila anapoweka pesa.</p></div>
+    <div class="grid2" style="margin:12px 0">${stat('Salio la kutoa', money(d.balance), 1)}${stat('Leo', money(d.today), 1)}${stat('Jumla ya mapato', money(d.total_earned))}${stat('Jumla iliyolipwa', money(d.total_paid))}${stat('Waliojisajili', fmt(d.invited || 0))}${stat('Walioweka pesa', fmt(d.depositors || 0))}</div>
+    <div class="ev"><b>Toa pesa</b><p class="note" style="margin:4px 0 8px">Kiwango cha chini: ${money(d.min_withdraw)}</p>
+      <input class="supTa" id="affAmt" type="number" inputmode="numeric" min="${+d.min_withdraw || 0}" placeholder="Kiasi (TZS)">
+      <input class="supTa" id="affPh" inputmode="tel" placeholder="Namba ya simu (mfano 0712345678)" value="${esc(affPhone(profile?.phone || ''))}">
+      <button class="btn" id="affWd" style="margin-top:8px">Omba kutoa</button></div>
+    ${(offers || []).length ? '<h2 style="margin-top:22px">Ofa</h2>' + offers.map(o => `<div class="ev"><b>${esc(o.title)}</b><p class="note" style="margin:6px 0 0;white-space:pre-line">${esc(o.body)}</p></div>`).join('') : ''}
+    <h2 style="margin-top:22px">Mapato ya karibuni</h2>
+    ${(d.recent || []).map(r => `<div class="row" style="padding:8px 0"><span>${esc(r.player)}<br><small class="note">${affDate(r.created_at)} · deposit ${money(r.deposit_amount)}</small></span><b style="color:var(--ok)">+${money(r.amount)}</b></div>`).join('') || '<p class="note">Bado hakuna mapato.</p>'}
+    <h2 style="margin-top:22px">Maombi ya kutoa</h2>
+    ${(d.withdrawals || []).map(w => `<div class="row" style="padding:8px 0"><span>${money(w.amount)}<br><small class="note">${affDate(w.created_at)}</small></span><b>${AFF_ST[w.status] || esc(w.status)}</b></div>`).join('') || '<p class="note">Hakuna maombi bado.</p>'}`;
+  $('#affCopy').onclick = async () => { try { await navigator.clipboard.writeText(link); toast('Link imenakiliwa'); } catch (e) { $('#affLinkIn').select(); toast('Nakili link kwa mkono'); } };
+  $('#affShare').onclick = async () => { if (navigator.share) { try { await navigator.share({title: 'Thrillobet', text: 'Jisajili Thrillobet kupitia link yangu:', url: link}); return; } catch (e) {} } $('#affCopy').click(); };
+  $('#affWd').onclick = async () => {
+    const amt = Math.floor(+$('#affAmt').value), ph = affPhone($('#affPh').value);
+    if (!(amt > 0)) return toast('Weka kiasi');
+    if (!/^255[67]\d{8}$/.test(ph)) return toast('Namba ya simu si sahihi');
+    if (!confirm(`Omba kutoa TZS ${fmt(amt)} kwenda ${ph}?`)) return;
+    const btn = $('#affWd'); btn.disabled = true;
+    const {error: e} = await sb.rpc('aff_withdraw', {p_amount: amt, p_phone: ph}); btn.disabled = false;
+    if (e) return toast(e.message); toast('Ombi limetumwa. Utalipwa hivi karibuni.'); loadAff();
+  };
+}
+// ----- admin -----
+let afRows = [];
+async function loadAffAdmin() {
+  const {data: fl} = await sb.from('site_flags').select('key,val').in('key', ['aff_default_rate', 'aff_min_withdraw']), m = Object.fromEntries((fl || []).map(r => [r.key, r.val]));
+  $('#afRate').value = m.aff_default_rate ?? 1; $('#afMin').value = m.aff_min_withdraw ?? 1000;
+  const [{data: rows, error: e1}, {data: wd, error: e2}, {data: of}] = await Promise.all([sb.rpc('admin_aff_list'), sb.rpc('admin_aff_withdrawals'), sb.from('affiliate_offers').select('*').order('sort')]);
+  afRows = rows || [];
+  $('#afList').innerHTML = e1 ? `<p class="note">${esc(e1.message)}</p>` : afRows.map((a, i) => `<div class="ev"><b>${esc(a.full_name || 'Mchezaji')}</b> · ${esc(a.phone || '')} <span class="note">${a.active ? '' : '(imezimwa)'}</span>
+    <p class="note" style="margin:4px 0">Code: <b>${esc(a.code)}</b> · ${+a.rate_pct}% · Waliojisajili: ${a.invited} · Salio: TZS ${fmt(+a.balance)} · Mapato: TZS ${fmt(+a.total_earned)} · Imelipwa: TZS ${fmt(+a.total_paid)}</p>
+    <div class="note" style="word-break:break-all;margin:0 0 6px">${esc(affLink(a.code))}</div>
+    <div class="grid2"><button class="btn alt" data-afedit="${i}">Hariri</button><button class="btn alt" data-aftog="${i}">${a.active ? 'Zima' : 'Washa'}</button></div></div>`).join('') || '<p class="note">Hakuna affiliate bado. Mpe mchezaji ruhusa kwa fomu ya juu.</p>';
+  $('#afWd').innerHTML = e2 ? `<p class="note">${esc(e2.message)}</p>` : (wd || []).map(w => `<div class="ev"><b>TZS ${fmt(+w.amount)}</b> · ${esc(w.code)}<p class="note" style="margin:4px 0">Simu: <b>${esc(w.phone)}</b> · ${affDate(w.created_at)}</p>
+    <div class="grid2"><button class="btn" data-afpaid="${w.id}" data-amt="${+w.amount}" data-ph="${esc(w.phone)}">Nimelipa</button><button class="btn alt" data-afrej="${w.id}">Kataa</button></div></div>`).join('') || '<p class="note">Hakuna maombi yanayosubiri.</p>';
+  afOffers = of || []; renderAfOffers();
+}
+let afOffers = [];
+function renderAfOffers() {
+  $('#afOffers').innerHTML = afOffers.map((o, i) => `<div class="ev" data-i="${i}"><label>Kichwa</label><input maxlength="80" value="${esc(o.title)}" data-f="title"><label>Maelezo</label><textarea rows="3" maxlength="400" data-f="body" class="supTa">${esc(o.body)}</textarea>
+    <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" data-f="active" ${o.active ? 'checked' : ''} style="width:auto;margin:0">Inaonekana</label><label>Mpangilio</label><input type="number" value="${o.sort ?? 0}" data-f="sort">
+    <div class="grid2"><button class="btn" data-ofsave="${i}">Hifadhi</button><button class="btn alt" data-ofdel="${i}">Futa</button></div></div>`).join('') || '<p class="note">Hakuna ofa.</p>';
+}
+function afFill(a) { $('#afPhone').value = a?.phone || ''; $('#afCode').value = a?.code || ''; $('#afPct').value = a ? +a.rate_pct : ''; $('#afAct').checked = a ? !!a.active : true; $('#afFormT').textContent = a ? 'Hariri affiliate' : 'Mpe mchezaji ruhusa ya affiliate'; }
+$('#afSetSave').onclick = async () => { const r = +$('#afRate').value, mn = +$('#afMin').value; if (!(r >= 0 && r <= 100) || !(mn >= 0)) return toast('Jaza thamani sahihi');
+  const {error} = await sb.from('site_flags').upsert([{key: 'aff_default_rate', val: String(r)}, {key: 'aff_min_withdraw', val: String(Math.floor(mn))}]); toast(error ? error.message : 'Imehifadhiwa'); };
+$('#afSave').onclick = async () => { const pct = $('#afPct').value.trim();
+  if (await rpc('admin_aff_save', {p_phone: $('#afPhone').value.trim(), p_code: $('#afCode').value.trim(), p_rate: pct === '' ? null : +pct, p_active: $('#afAct').checked})) { toast('Imehifadhiwa'); afFill(null); loadAffAdmin(); } };
+$('#afClear').onclick = () => afFill(null);
+$('#afOfferAdd').onclick = () => { afOffers.push({id: null, title: '', body: '', active: true, sort: afOffers.length}); renderAfOffers(); };
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-afedit],[data-aftog],[data-afpaid],[data-afrej],[data-ofsave],[data-ofdel]'); if (!t || !t.closest('#v-admin')) return;
+  if (t.dataset.afedit != null) { afFill(afRows[+t.dataset.afedit]); $('#afForm').scrollIntoView({behavior: 'smooth', block: 'center'}); return; }
+  if (t.dataset.aftog != null) { const a = afRows[+t.dataset.aftog]; if (confirm(`${a.active ? 'Zima' : 'Washa'} affiliate ${a.code}?`) && await rpc('admin_aff_save', {p_phone: a.phone, p_code: a.code, p_rate: +a.rate_pct, p_active: !a.active})) { toast('Imebadilishwa'); loadAffAdmin(); } return; }
+  if (t.dataset.afpaid) { if (confirm(`Thibitisha umetuma TZS ${fmt(+t.dataset.amt)} kwa ${t.dataset.ph}?`) && await rpc('admin_aff_withdraw_done', {p_id: +t.dataset.afpaid, p_ok: true})) { toast('Imewekwa kama imelipwa'); loadAffAdmin(); } return; }
+  if (t.dataset.afrej) { if (confirm('Kataa ombi hili? Salio litarudishwa kwa mshirika.') && await rpc('admin_aff_withdraw_done', {p_id: +t.dataset.afrej, p_ok: false})) { toast('Ombi limekataliwa'); loadAffAdmin(); } return; }
+  if (t.dataset.ofsave != null) { const i = +t.dataset.ofsave, c = t.closest('.ev'), f = n => c.querySelector(`[data-f="${n}"]`), o = afOffers[i];
+    const row = {title: f('title').value.trim(), body: f('body').value.trim(), active: f('active').checked, sort: +f('sort').value || 0}; if (!row.title) return toast('Weka kichwa');
+    const {error} = o.id ? await sb.from('affiliate_offers').update(row).eq('id', o.id) : await sb.from('affiliate_offers').insert(row); toast(error ? error.message : 'Ofa imehifadhiwa'); if (!error) loadAffAdmin(); return; }
+  if (t.dataset.ofdel != null) { const i = +t.dataset.ofdel, o = afOffers[i]; if (!o.id) { afOffers.splice(i, 1); return renderAfOffers(); }
+    if (confirm('Futa ofa hii?')) { const {error} = await sb.from('affiliate_offers').delete().eq('id', o.id); toast(error ? error.message : 'Imefutwa'); if (!error) loadAffAdmin(); } }
+});
+</script>
+<script>
 (function(){
  const sec=document.getElementById('v-admin'); if(!sec||sec.dataset.grp)return; sec.dataset.grp='1';
- const ICON={'Muhtasari wa leo':'📊','Mipangilio ya mfumo':'⚙️','Wachezaji':'👥','Bonasi ya Referral':'🎁','Huduma kwa Wateja':'💬','Maswali ya msaidizi':'🤖','Mabango ya Nyumbani':'🖼️','Ongeza mechi':'➕','Mechi za mkono (LIVE)':'✍️','Live betting':'🔴','Maliza mechi':'🏁','Kumbukumbu za admin':'📜'};
+ const ICON={'Muhtasari wa leo':'📊','Mipangilio ya mfumo':'⚙️','Wachezaji':'👥','Bonasi ya Referral':'🎁','Affiliate':'🤝','Malipo ya affiliate':'💸','Huduma kwa Wateja':'💬','Maswali ya msaidizi':'🤖','Mabango ya Nyumbani':'🖼️','Ongeza mechi':'➕','Mechi za mkono (LIVE)':'✍️','Live betting':'🔴','Maliza mechi':'🏁','Kumbukumbu za admin':'📜'};
  const kids=[...sec.children],groups=[];let cur=null;
  kids.forEach(n=>{if(n.tagName==='H2'){cur={t:n.textContent.trim(),nodes:[]};groups.push(cur)} if(cur)cur.nodes.push(n)});
  const menu=document.createElement('div');menu.className='admgrid';menu.id='admMenu';
