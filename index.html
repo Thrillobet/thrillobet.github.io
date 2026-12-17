@@ -67,6 +67,7 @@ summary{cursor:pointer;color:var(--gold);margin-top:12px;font-weight:600}
 .balcard{background:#0b0813;border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center;margin-bottom:14px}.balcard small{color:var(--mu)}.balcard b{display:block;font-size:30px;color:var(--gold)}
 .disc{color:var(--mu);font-size:12px;border-top:1px solid var(--line);margin-top:24px;padding-top:12px}
 .void,.partial{color:var(--mu)}
+.bh-t.s-cashed{background:#0e7490}.pill.s-cashed{background:#67e8f9}
 .bn{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-bottom:16px;-webkit-overflow-scrolling:touch}
 .bnc{flex:0 0 92%;scroll-snap-align:start;position:relative;overflow:hidden;background-size:cover;background-position:center;min-height:170px;margin:0}.bnc:only-child{flex-basis:100%}
 .bnc b,.bnc p,.bnc .btn{position:relative}.bnc b{display:block;max-width:78%;font-size:22px;line-height:1.2}.bnc p{max-width:75%}
@@ -1047,7 +1048,7 @@ async function loadBets() {
   const clk = ev => ev.live_phase === 'HT' ? 'Mapumziko' : ev.live_min ? ev.live_min + (ev.live_extra ? '+' + ev.live_extra : '') + "'" : '';
   const mkLeg = (ev, pick, odds, st, score, live) => ({home: ev.home, away: ev.away, league: ev.league || '', t: ev.starts_at, pick: pl(pick), odds, st, score, live, clock: live ? clk(ev) : ''});
   const vScore = l => { const v = VS[l.match_id]; return v ? `${v.hg}-${v.ag}` : ''; };
-  const norm = (x, kind, legs) => ({id: x.code || x.id, code: x.code || '', kind, status: x.status, stake: +x.stake, odds: +(x.total_odds ?? x.odds), payout: +(x.payout || 0), t: x.created_at, legs});
+  const norm = (x, kind, legs) => ({id: x.code || x.id, dbid: x.id, code: x.code || '', kind, status: x.status, stake: +x.stake, odds: +(x.total_odds ?? x.odds), payout: +(x.payout || 0), t: x.created_at, legs});
   const all = [
     ...(s.data || []).map(x => norm(x, 'Single', [mkLeg(x.events, x.pick, x.odds, x.status, evScore(x.events, x.status), x.status === 'pending' && new Date(x.events.starts_at) <= new Date())])),
     ...(a.data || []).map(k => norm(k, 'Multiple', k.acca_legs.map(l => mkLeg(l.events, l.pick, l.odds, legSt(l.status, l.mult), evScore(l.events, l.status), l.status === 'pending' && new Date(l.events.starts_at) <= new Date())))),
@@ -1055,7 +1056,7 @@ async function loadBets() {
   ].sort((x, y) => new Date(y.t) - new Date(x.t));
   window.BETS = Object.fromEntries(all.map((b, i) => [b.kind + b.id, b]));
   const FL = [['all', 'Zote'], ['pending', 'Zinasubiri'], ['won', 'Zimeshinda'], ['lost', 'Zimepoteza']];
-  const ret = b => b.status === 'won' || b.status === 'partial' ? b.payout : b.status === 'pending' ? payoutOf(b.stake, b.odds, b.legs.length).net : 0;
+  const ret = b => b.status === 'won' || b.status === 'partial' || b.status === 'cashed' ? b.payout : b.status === 'pending' ? payoutOf(b.stake, b.odds, b.legs.length).net : 0;
   const hist = b => { const d = new Date(b.t), tr = b.status === 'won' ? 'Jumla ya Malipo' : b.status === 'pending' ? 'Malipo Tarajiwa' : 'Jumla ya Malipo';
     return `<div class="bh" data-k="${b.kind}${esc(b.id)}"><div class="bh-d"><b>${d.getDate()}</b><small>${MON[d.getMonth()]}</small></div><div class="bh-c"><div class="bh-t s-${b.status}"><span>${b.kind}${b.legs.length > 1 ? ' (' + b.legs.length + ')' : ''}</span><span>${b.status === 'won' ? '🏆 ' : ''}${SL[b.status]} ›</span></div>
       <div class="bh-r"><span>Dau (TZS)</span><b>${fmt(b.stake)}</b></div><div class="bh-r"><span>${tr}</span><b class="${b.status === 'won' ? 'rw' : ''}">${fmt(ret(b))}</b></div>
@@ -1071,24 +1072,51 @@ async function loadBets() {
   clearInterval(vTimer);
   if ([...(s.data || []), ...(a.data || []), ...(vb.data || [])].some(x => x.status === 'pending')) vTimer = setInterval(() => { if (!$('#v-bets').classList.contains('hide')) loadBets(); }, 10000);
 }
-const SL = {won: 'Imeshinda', lost: 'Imepoteza', pending: 'Inasubiri', void: 'Imerudishwa', partial: 'Imerudishwa nusu'};
+const SL = {won: 'Imeshinda', lost: 'Imepoteza', pending: 'Inasubiri', void: 'Imerudishwa', partial: 'Imerudishwa nusu', cashed: 'Cash Out'};
 function openBet(b) {
   if (!b) return; window.curBet = b.kind + b.id;
-  const win = b.status === 'won', P = payoutOf(b.stake, b.odds, b.legs.length), pot = b.stake * b.odds, pay = win || b.status === 'partial' ? b.payout : b.status === 'pending' ? P.net : 0;
-  const tax = win ? Math.max(pot - b.payout, 0) : P.tax, d = new Date(b.t);
+  const win = b.status === 'won', P = payoutOf(b.stake, b.odds, b.legs.length), pot = b.stake * b.odds, pay = win || b.status === 'partial' || b.status === 'cashed' ? b.payout : b.status === 'pending' ? P.net : 0;
+  const tax = b.status === 'cashed' ? 0 : win ? Math.max(pot - b.payout, 0) : P.tax, d = new Date(b.t);
   const two = n => String(n).padStart(2, '0'), st = t => { const x = new Date(t); return `${x.getHours() % 12 || 12}:${two(x.getMinutes())} ${x.getHours() < 12 ? 'am' : 'pm'}, ${['Jpl', 'Jtt', 'Jnn', 'Jtn', 'Alh', 'Ijm', 'Jms'][x.getDay()]} ${two(x.getDate())}/${two(x.getMonth() + 1)}`; };
   const hero = win ? `<div class="bd-hero"><div class="bd-tr">🏆</div><div><small>Hongera kwa</small><b>KUSHINDA TSH ${fmt(b.payout)}</b></div></div>`
-    : `<div class="bd-hero"><div class="bd-tr">${b.status === 'pending' ? '⏳' : b.status === 'lost' ? '✗' : '↺'}</div><div><small>Hali ya mkeka</small><b>${SL[b.status].toUpperCase()}</b></div></div>`;
+    : `<div class="bd-hero"><div class="bd-tr">${b.status === 'pending' ? '⏳' : b.status === 'lost' ? '✗' : b.status === 'cashed' ? '💰' : '↺'}</div><div><small>Hali ya mkeka</small><b>${SL[b.status].toUpperCase()}</b></div></div>`;
   const legs = b.legs.map(l => `<div class="bd-l"><div class="bd-lt">${st(l.t)}</div><div class="bd-lr"><span class="bd-m">⚽ ${esc(l.home)} vs ${esc(l.away)}</span><span class="bd-o s-${l.st}">• ${l.odds}</span></div>
     <div class="bd-lr"><span class="mu">${esc(l.league)}</span><b class="bd-sc">${l.live ? '<span class="live">● LIVE' + (l.clock ? ' · ' + esc(l.clock) : '') + '</span> ' : ''}${esc(l.score)}</b></div><div class="bd-p">${esc(l.pick)}${l.score && !l.live && l.st !== 'pending' ? ' | Full Time - ' + esc(l.score) : ''}</div></div>`).join('');
   $('#bdet').innerHTML = `<div class="bd-top"><button id="bdBack" aria-label="Rudi">←</button><b>Bet ID # ${esc(b.id)}</b></div><div class="bd-card">${hero}
     <div class="bd-row1"><b>${b.legs.length > 1 ? 'Multibet' : b.kind === 'Virtual' ? 'Virtual' : 'Single'}${b.legs.length > 1 ? ` <i>${b.legs.length}</i>` : ''}</b><span class="pill s-${b.status}">${win ? '🏆 ' : ''}${SL[b.status]}</span></div>
     <div class="bd-box"><div class="bd-r"><span>ODDS</span><b>${b.odds}</b></div><div class="bd-r"><span>DAU</span><b>TSH${fmt(b.stake)}</b></div><div class="bd-r"><span>USHINDI TARAJIWA</span><b>TSH${fmt(pot)}</b></div>
-      ${ST.tax_pct > 0 ? `<div class="bd-tax"><span>⌄ Kodi ya Zuio ${ST.tax_pct}%:</span><span>TSH${fmt(tax)}</span></div>` : ''}<div class="bd-r bd-pay"><span>MALIPO</span><b>TSH${fmt(pay)}</b></div></div>
-    ${b.code ? '<button class="bd-share" id="bdShare">⤴ SHIRIKI USHINDI WAKO</button>' : ''}<div class="bd-legs">${legs}</div><p class="bd-pl">Dau liliwekwa ${st(d)}/${d.getFullYear()}</p></div>`;
+      ${ST.tax_pct > 0 && b.status !== 'cashed' ? `<div class="bd-tax"><span>⌄ Kodi ya Zuio ${ST.tax_pct}%:</span><span>TSH${fmt(tax)}</span></div>` : ''}<div class="bd-r bd-pay"><span>MALIPO</span><b>TSH${fmt(pay)}</b></div></div>
+    <div id="coBox"></div>${b.code ? '<button class="bd-share" id="bdShare">⤴ SHIRIKI USHINDI WAKO</button>' : ''}<div class="bd-legs">${legs}</div><p class="bd-pl">Dau liliwekwa ${st(d)}/${d.getFullYear()}</p></div>`;
   $('#bdet').classList.remove('hide'); document.body.style.overflow = 'hidden';
   $('#bdBack').onclick = () => { $('#bdet').classList.add('hide'); window.curBet = null; document.body.style.overflow = ''; };
   if ($('#bdShare')) $('#bdShare').onclick = () => shareCode(b.code);
+  coInit(b);
+}
+// ---- Cash Out (kiasi kinahesabiwa na server; hapa ni kuonyesha na kuomba tu)
+const CO_KIND = {Single: 'bet', Multiple: 'acca', Virtual: 'v'};
+async function coInit(b) {
+  const box = $('#coBox'); if (!box || b.status !== 'pending' || !b.dbid) return;
+  const kind = CO_KIND[b.kind], key = window.curBet;
+  const {data} = await sb.rpc('cashout_quote', {p_kind: kind, p_id: b.dbid});
+  if (window.curBet !== key || !$('#coBox')) return;
+  if (!data?.ok) { box.innerHTML = data?.reason ? `<p class="note" style="margin:10px 0 0">${esc(data.reason)}</p>` : ''; return; }
+  box.innerHTML = `<button class="btn" id="coBtn" style="margin:12px 0 0">CASH OUT TSH ${fmt(data.amount)}</button>`;
+  $('#coBtn').onclick = async () => {
+    const btn = $('#coBtn'); let amt = data.amount; btn.disabled = true;
+    try {
+      if (!confirm(`Toa dau sasa kwa TZS ${fmt(amt)}? Dau litafungwa.`)) return;
+      const args = {p_kind: kind, p_id: b.dbid};
+      let r = await sb.rpc('cashout_bet', {...args, p_expect: amt});
+      if (r.data?.changed) {
+        amt = r.data.amount;
+        if (!confirm(`Kiasi kimebadilika: TZS ${fmt(amt)}. Endelea?`)) return;
+        r = await sb.rpc('cashout_bet', {...args, p_expect: amt});
+      }
+      if (r.error) return toast(r.error.message);
+      if (!r.data?.ok) return toast('Kiasi kimebadilika tena. Jaribu tena.');
+      toast('Umepata TZS ' + fmt(r.data.amount)); refreshBal(); loadBets();
+    } finally { const x = $('#coBtn'); if (x) x.disabled = false; }
+  };
 }
 async function loadWallet() {
   if (!$('#phn').value && profile?.phone) $('#phn').value = profile.phone;
@@ -1178,7 +1206,7 @@ function renderBnAdmin() {
   });
 }
 $('#bnAdd').onclick = () => { bnAdmin.push({id: null, title: '', body: '', image_url: null, bonus: false, active: true, sort: bnAdmin.length}); renderBnAdmin(); };
-const SETF = [['min_deposit', 'Deposit ya chini (TZS)'], ['max_deposit', 'Deposit ya juu (TZS)'], ['min_bet', 'Dau la chini la mkeka (TZS)'], ['min_withdraw', 'Withdrawal ya chini (TZS)'], ['tax_pct', 'Kodi ya zuio (%)'], ['bonus_pct', 'Bonasi ya mkeka (%)'], ['bonus_min_legs', 'Mechi za chini kupata bonasi'], ['casino_min_bet', 'Dau la chini la Kasino (TZS)'], ['casino_max_bet', 'Dau la juu la Kasino (TZS)'], ['casino_max_win', 'Ushindi wa juu wa raundi moja ya Kasino (TZS)']];
+const SETF = [['min_deposit', 'Deposit ya chini (TZS)'], ['max_deposit', 'Deposit ya juu (TZS)'], ['min_bet', 'Dau la chini la mkeka (TZS)'], ['min_withdraw', 'Withdrawal ya chini (TZS)'], ['tax_pct', 'Kodi ya zuio (%)'], ['bonus_pct', 'Bonasi ya mkeka (%)'], ['bonus_min_legs', 'Mechi za chini kupata bonasi'], ['casino_min_bet', 'Dau la chini la Kasino (TZS)'], ['casino_max_bet', 'Dau la juu la Kasino (TZS)'], ['casino_max_win', 'Ushindi wa juu wa raundi moja ya Kasino (TZS)'], ['cashout_on', 'Cash Out (1 = washa, 0 = zima)'], ['cashout_margin', 'Margin ya Cash Out (%)'], ['cashout_margin_v', 'Margin ya Cash Out Virtual (%)']];
 async function loadAdminStats() {
   const {data, error} = await sb.rpc('admin_stats'); if (error) return $('#stats').innerHTML = `<p class="note">${esc(error.message)}</p>`;
   const c = (l, v) => `<div class="stat"><small>${l}</small><b>${v}</b></div>`, z = n => 'TZS ' + fmt(n);
