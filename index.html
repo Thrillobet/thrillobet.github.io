@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://thrillobet.github.io/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0e0a1a">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest?v=2">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -18,7 +18,7 @@
 <meta name="application-name" content="PawaBet">
 <meta property="og:title" content="PawaBet - Beti mechi, Live na Kasino">
 <meta property="og:description" content="Weka mkeka, cheza Kasino na Virtual. 18+ pekee.">
-<meta property="og:image" content="https://thrillobet.github.io/icon-512.png">
+<meta property="og:image" content="https://thrillobet.github.io/pb-512.png">
 <meta property="og:url" content="https://thrillobet.github.io/">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -505,7 +505,7 @@ setTimeout(function(){window.splashDone&&window.splashDone()},9000);
 <header><button id="menuBtn" type="button" aria-label="Menu"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><div class="logo" id="logo" aria-label="PawaBet"><svg class="lgm" viewBox="0 0 120 120" width="34" height="34" aria-hidden="true"><defs><linearGradient id="lgR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc233"/><stop offset=".6" stop-color="#d98e00"/><stop offset="1" stop-color="#5a3a00" stop-opacity=".6"/></linearGradient></defs><circle cx="60" cy="62" r="40" fill="none" stroke="url(#lgR)" stroke-width="17" stroke-linecap="round" stroke-dasharray="178 74" transform="rotate(-20 60 62)"/><g transform="translate(94 26)"><circle r="12" fill="#fff"/><path d="M0-5.5 5.5-1.5 3.3 4.5H-3.3L-5.5-1.5z" fill="#1a1426"/></g></svg><span>Pawa<em>Bet</em></span></div><div id="gbar"><button class="btn alt" id="gLogin" type="button">Ingia</button><button class="btn" id="gSignup" type="button">Jisajili</button></div><button class="lang" id="langBtn" type="button" aria-label="Switch to English">EN</button><div class="bal hide" id="bal"><span id="balTxt"></span><button class="plus" id="plus" aria-label="Weka pesa">+</button></div></header>
 <div id="topt"><button type="button" data-t="matches" class=on>Nyumbani</button><button type="button" data-t="live">Live</button><button type="button" data-t="casino">Kasino</button><button type="button" data-t="virtual">Virtual</button><button type="button" data-t="bets">Dau zangu</button></div>
 <div id="toast" role="status"></div>
-<div id="instBar" class="hide" role="dialog" aria-label="Sakinisha PawaBet"><img src="icon-192.png" alt=""><div class="it"><b>Sakinisha PawaBet</b>Fungua kama app, kwa haraka zaidi</div><button class="go" id="instGo" type="button">Sakinisha</button><button class="x" id="instX" type="button" aria-label="Funga">&times;</button></div>
+<div id="instBar" class="hide" role="dialog" aria-label="Sakinisha PawaBet"><img src="pb-192.png" alt=""><div class="it"><b>Sakinisha PawaBet</b>Fungua kama app, kwa haraka zaidi</div><button class="go" id="instGo" type="button">Sakinisha</button><button class="x" id="instX" type="button" aria-label="Funga">&times;</button></div>
 <div id="iosHelp" class="hide"><div class="box"><h3>Weka PawaBet kwenye simu</h3><ol><li>Bonyeza kitufe cha <b>Share</b> (mraba wenye mshale wa juu) chini ya Safari.</li><li>Chagua <b>Add to Home Screen</b> (Ongeza kwenye Skrini ya Nyumbani).</li><li>Bonyeza <b>Add</b>. Ikoni itaonekana kwenye simu yako.</li></ol><button id="iosOk" type="button">Sawa</button></div></div>
 <main>
 <!-- AUTH -->
@@ -2549,5 +2549,6 @@ b.onclick=()=>window.tbInstall&&window.tbInstall();
 if(!matchMedia('(display-mode: standalone)').matches)document.querySelector('#v-matches .sub').before(b);
 })();
 </script>
+<style>#nav button[data-v="wallet"]{display:flex!important;flex-direction:column;align-items:center}</style>
 </body>
 </html>
