@@ -2239,23 +2239,23 @@ row=function(e,live){
   let body;
   if(live) body=e.live_bet&&mw?(liveFresh(e)?o3:'<p class="note" style="margin:8px 0 0">⏳ Dau limesimamishwa kwa muda (inasubiri matokeo mapya).</p>'):'<p class="note" style="margin:8px 0 0">Mechi inaendelea. Dau limefungwa.</p>';
   else body='<div class="ow">'+o3+(e.markets?(more?`<details><summary>Markets</summary>${more}</details>`:''):(mw?`<details data-lz="${e.id}"><summary>Markets</summary><div class="lzb"><p class="note">Inapakia...</p></div></details>`:''))+'</div>';
-  return `<div class="ev" data-id="${e.id}"><div class="evh">${right}</div>${live?sc:`<div class="evn"><div>${esc(e.home)}</div><div>${esc(e.away)}</div></div>`}<div class="evl">${esc(e.league)}</div>${mw?'<div class="mk">1X2 | Muda wote</div>':''}${body}</div>`;
+  return `<div class="ev" data-id="${e.id}"><div class="evh">${right}</div>${live?sc:`<div class="evn"><div>${esc(e.home)}</div><div>${esc(e.away)}</div></div>`}<div class="evl">Mpira / ${esc(e.league)}</div>${mw?'<div class="mk">1X2 | Muda wote</div>':''}${body}</div>`;
 };
 function lgroups(list,fn,showDate){
   const g=new Map();
   list.forEach(e=>{const d=showDate?new Date(e.starts_at).toLocaleDateString('sw-TZ',{day:'numeric',month:'long'}):'';const k=e.league+'|'+d;if(!g.has(k))g.set(k,{l:e.league,d,a:[]});g.get(k).a.push(e)});
-  return [...g.values()].map(x=>`<div class="lh"><b>${esc(x.l)}</b>${x.d?`<small>${esc(x.d)}</small>`:''}</div>`+x.a.map(fn).join('')).join('');
+  return [...g.values()].map(x=>``+x.a.map(fn).join('')).join('');
 }
 function vrow(m,t=vTab){
   const O=m.odds, when=new Date(m.starts_at).toLocaleTimeString('sw-TZ',{hour:'2-digit',minute:'2-digit'});
   const right=t==='live'?`<span class="live">● LIVE ${gmLabel(m.gm)}</span>`:t==='done'?'<span>Imeisha</span>':`<span>${when}</span>`;
-  const vb=(p,o,s)=>`<button class="odd o3b" data-v="1" data-e="v${m.id}" data-p="${p}" data-o="${o}" data-t="${esc(m.home)} vs ${esc(m.away)} (Virtual)">${s==='d'?'<small>X</small><b>'+o+'</b>':'<b>'+o+'</b>'+crest(s==='h'?m.home:m.away)}</button>`;
+  const vb=(p,o,s)=>`<button class="odd o3b" data-v="1" data-e="v${m.id}" data-p="${p}" data-o="${o}" data-t="${esc(m.home)} vs ${esc(m.away)} (Virtual)"><small>${s==='h'?'1':s==='d'?'X':'2'}</small><b>${o}</b></button>`;
   const sc=t==='upcoming'?'':`<div class="lsc"><span>${esc(m.home)}</span><b>${m.hg} : ${m.ag}</b><span>${esc(m.away)}</span></div>`;
   const o3=t==='upcoming'&&O?`<div class="o3">${vb('home',O.home,'h')}${vb('draw',O.draw,'d')}${vb('away',O.away,'a')}</div>`:'';
   const more=t==='upcoming'&&O?`<details><summary>Markets</summary><div class="vgrid">${['1x','x2','12','o15','u15','o25','u25','o35','u35','gg','ng'].map(p=>VBTN(m,p,O[p],NAMES[p])).join('')}</div></details>`:'';
   const goals=(m.goals||[]).map(g=>`<div>⚽ ${gmLabel(g.m)} ${esc(g.t==='h'?m.home:m.away)}</div>`).join('');
   const tl=t==='upcoming'?'':`<div class="gl">${goals||'Hakuna goli'}${t==='done'?`<div style="margin-top:4px">Kipindi cha 1: ${m.hh}-${m.ha} · Mwisho: ${m.hg}-${m.ag}</div>`:'<div style="margin-top:4px">Dau limefungwa.</div>'}</div>`;
-  return `<div class="ev" data-id="v${m.id}"><div class="evh"><span class="evt"><span class="vtag">VIRTUAL</span>${esc(m.home)} vs ${esc(m.away)}</span>${right}</div>${sc}<div class="ow">${o3}${more}</div>${tl}</div>`;
+  return `<div class="ev" data-id="v${m.id}"><div class="evh">${right}<span class="vtag">Virtual</span></div>${sc||`<div class="evn"><div>${esc(m.home)}</div><div>${esc(m.away)}</div></div>`}<div class="evl">${esc(m.league)}</div>${o3?'<div class="mk">1X2 | Muda wote</div>':''}<div class="ow">${o3}${more}</div>${tl}</div>`;
 }
 const OPENM=new Set();
 document.addEventListener('toggle',ev=>{const d=ev.target,c=d.closest&&d.closest('.ev[data-id]');if(!c||d.tagName!=='DETAILS')return;d.open?OPENM.add(c.dataset.id):OPENM.delete(c.dataset.id)},true);
@@ -2488,5 +2488,27 @@ extras=function(){old();document.querySelectorAll('#chips .chip[data-l]').forEac
 </script>
 <style>.logo span{color:#fff!important}.logo em{color:#22c55e!important}.bbadge i{color:#22c55e}</style>
 <style>.logo .lgm,.gob .ring{display:none!important}</style>
+<style>
+.vtag{background:none!important;color:var(--mu)!important;opacity:.35;font-weight:400!important;margin:0 0 0 auto!important}
+.ev{margin-bottom:10px!important}.evh{font-size:14px!important}
+.ev .evn{margin-top:8px}.ev .mk{font-size:15px;margin:12px 0 8px}
+.ev .ow{margin-top:0}.ow>.o3{margin-right:50px!important}
+.ev .odd.o3b{height:48px!important;border-radius:10px}
+.ow>details>summary{width:42px!important;height:48px!important;font-size:0!important;border:1px solid var(--line)!important;background:var(--bg)!important;color:var(--tx)!important}
+.ow>details>summary::after{content:"\203A"!important;font-size:26px!important}
+.ow>details[open]>summary::after{content:"\2039"!important}
+#v-matches .sub{display:flex;justify-content:space-between;align-items:center;font-size:18px!important}
+#v-matches .sub em{font-style:normal;font-size:13px;background:#22c55e;color:#08210f;border-radius:999px;padding:4px 14px}
+</style>
+<script>
+(()=>{const old=extras;extras=function(){old();const h=document.querySelector('#v-matches .sub');if(h)h.innerHTML='<span>&#9917; Mpira</span><em>'+EV.length+'</em>'};})();
+</script>
+<style>
+:root{--bg:#171a1c!important;--card:#24292b!important;--line:#353b3e!important;--mu:#a4a9ac!important;--tx:#fff!important}
+.ev .odd.o3b,.ow>details>summary{background:#191d1f!important}
+.ev .odd.o3b.on{background:var(--gold)!important}
+.ev details>summary,.bd-box,.sh-foot .chips button{background:#191d1f!important}
+.slipbar{background:#1d2123!important}
+</style>
 </body>
 </html>
