@@ -2542,5 +2542,12 @@ nav.firstElementChild.onclick=()=>mn.classList.contains('hide')?open():mn.classL
 const h=nav.querySelector('[data-v=matches] span');if(h)h.textContent='Michezo';
 })();
 </script>
+<script>
+(()=>{
+const b=document.createElement('button');b.type='button';b.className='btn';b.style.marginBottom='12px';b.textContent='\u2B07 Pakua app ya PawaBet';
+b.onclick=()=>window.tbInstall&&window.tbInstall();
+if(!matchMedia('(display-mode: standalone)').matches)document.querySelector('#v-matches .sub').before(b);
+})();
+</script>
 </body>
 </html>
